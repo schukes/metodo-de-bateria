@@ -109,6 +109,8 @@ main{min-width:0;position:sticky;top:14px}
 .pill{border:2px solid var(--line);border-radius:99px;padding:5px 13px;font-weight:800;font-size:.85rem;color:var(--muted);transition:all .08s;min-height:2.2rem;display:inline-flex;align-items:center}
 .pill.on{background:var(--gold);border-color:var(--gold);color:#221503;transform:scale(1.07)}
 .beats{display:flex;gap:6px;margin-left:auto;align-items:center}
+.bar-ind{border:2px solid var(--teal);border-radius:99px;padding:5px 13px;font-weight:800;font-size:.85rem;color:var(--teal);min-height:2.2rem;display:none;align-items:center;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.bar-ind.show{display:inline-flex}
 .beats i{width:13px;height:13px;border-radius:50%;background:var(--chip);border:2px solid var(--line);display:block;transition:all .08s}
 .beats i.on{background:var(--hit);border-color:var(--hit);transform:scale(1.25)}
 .beats .blbl{color:var(--muted);font-size:.78rem;font-weight:700;margin-right:2px}
@@ -127,6 +129,10 @@ main{min-width:0;position:sticky;top:14px}
 .cell.now .dot{background:#221503}
 .cell.now .dot.ghost{background:transparent;border-color:#221503}
 .cell.hand{height:20px;background:none;font-size:.8rem}
+.cells.dense{gap:1px}
+.cells.dense .cell{height:16px;font-size:.58rem;border-radius:3px}
+.cells.dense .cell .dot{width:7px;height:7px}
+.cells.dense .cell .dot.accent{width:9px;height:9px}
 .cell.hand.now{background:var(--gold)}
 .legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:.78rem;margin-top:8px;align-items:center}
 .legend .dot{display:inline-block;vertical-align:-2px;margin-right:5px;width:11px;height:11px;border-radius:50%;background:var(--teal)}
@@ -138,7 +144,7 @@ main{min-width:0;position:sticky;top:14px}
 .score-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:6px}
 .score-head h3{margin:0;font-size:1rem;font-weight:900}
 .score-head span{color:var(--muted);font-size:.82rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
-.score-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:4px 2px}
+.score-scroll{overflow:auto;max-height:560px;-webkit-overflow-scrolling:touch;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:4px 2px}
 .score-scroll:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #score svg{display:block;height:auto;max-width:none}
 .score-legend{color:var(--muted);font-size:.78rem;line-height:1.5;margin-top:7px}
@@ -151,6 +157,8 @@ main{min-width:0;position:sticky;top:14px}
 .notehead{fill:var(--ink)}
 .xhead{stroke:var(--ink);stroke-width:2.3;stroke-linecap:round}
 .stem{stroke:var(--ink);stroke-width:1.8}
+.tie{stroke:var(--ink);stroke-width:1.6}
+.tie-cell{color:var(--muted);font-weight:800}
 .beam{fill:var(--ink)}
 .open-ring{fill:none;stroke:var(--ink);stroke-width:1.8}
 .accent-mark{fill:var(--accent);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:900}
@@ -223,7 +231,7 @@ footer a{color:var(--teal);font-weight:700}
   <header class="top">
     <div>
       <h1>Apostila de Bateria</h1>
-      <p class="sub">Nível básico ao intermediário, de <strong>Tiago Schukes Hasegawa</strong>. Escolha um exercício, dê <strong>play</strong> e acompanhe as peças acendendo no kit e a <strong>partitura</strong> avançando enquanto o som toca. Estude de 20 a 30 minutos por dia, começando devagar.</p>
+      <p class="sub">Nível básico ao intermediário, de <strong>Tiago Schukes Hasegawa</strong>. Escolha um exercício, dê <strong>play</strong> e acompanhe as peças acendendo no kit e a <strong>partitura</strong> avançando enquanto o som toca. Estude de 20 a 30 minutos por dia, começando devagar. São 138 itens: os exercícios dos 10 módulos, com os preparatórios de notas fantasmas e os combinatórios 1A–3B desdobrados em estudos completos.</p>
     </div>
     <div class="progress-card" aria-live="polite">
       <div class="nums" id="progressNums">0 de 0 exercícios</div>
@@ -369,9 +377,10 @@ footer a{color:var(--teal);font-weight:700}
         </div>
 
         <div class="indicators">
-          <span class="pill" id="pillR">R · mão direita</span>
-          <span class="pill" id="pillL">L · mão esquerda</span>
+          <span class="pill" id="pillR">D · mão direita</span>
+          <span class="pill" id="pillL">E · mão esquerda</span>
           <span class="pill" id="pillFoot">Pé</span>
+          <span class="bar-ind" id="barIndicator" aria-live="polite"></span>
           <div class="beats" id="beatDots"><span class="blbl">Tempo</span></div>
         </div>
 
@@ -398,6 +407,7 @@ footer a{color:var(--teal);font-weight:700}
           <button class="tgl" id="tglCount" aria-pressed="true">Contagem inicial</button>
           <button class="tgl" id="tglMetro" aria-pressed="false">Metrônomo</button>
           <button class="tgl" id="tglScore" aria-pressed="true">Partitura</button>
+          <button class="tgl" id="tglStudy" aria-pressed="true" style="display:none">Estudo completo</button>
         </div>
 
         <div class="scorebox" id="scoreBox">
@@ -409,8 +419,9 @@ footer a{color:var(--teal);font-weight:700}
             <div id="score"></div>
           </div>
           <div class="score-legend">
-            <b>×</b> = prato (crash e chimbal acima da pauta; condução na linha superior) · <b>( )</b> = nota fantasma ·
-            <b>&gt;</b> = acento · <b>R/L</b> = mão direita/esquerda (ou pés) · círculo sobre o × = chimbal aberto.
+            <b>×</b> = chimbal e condução acima da pauta (condução acima do chimbal, como na legenda do método) ·
+            prato de ataque com cabeça redonda acima de todos · <b>( )</b> = nota fantasma ·
+            <b>&gt;</b> = acento · <b>D/E</b> = mão direita/esquerda (ou pés) · círculo sobre o × = chimbal aberto · arco entre notas = ligadura (sem novo ataque) · ponto sobre a nota = staccato (som curto/abafado) · nota pequena cortada antes da principal = flam (nota de graça).
             Caixa no 3º espaço, tons na parte superior, surdo e bumbo na parte inferior e pedal do chimbal abaixo da pauta.
             No play, a coluna dourada acompanha a nota que está soando.
           </div>
@@ -447,16 +458,16 @@ footer a{color:var(--teal);font-weight:700}
 /* ================= DADOS DO MÉTODO =================
    Padrões montados a partir das descrições textuais da apostila
    (peças, tempos, subdivisão, acentos, notas fantasmas e dedilhado).
-   Nas grades: X = acento, x = nota normal, g = nota fantasma,
+   Nas grades: A = acento escrito (>), X = golpe forte, x = nota normal, g = nota fantasma,
    o = chimbal aberto, dígito = intensidade, . = pausa.          */
 function ex(id,title,desc,pattern,o){
   o=o||{};
   return {id:id,title:title,desc:desc,pattern:pattern,
     steps:o.steps||16,beats:o.beats||4,bpm:o.bpm||60,swing:!!o.swing,
     tracks:o.t||{},hands:o.hands||"",handsLabel:o.handsLabel||"Mãos (R/L)",
-    grace:o.grace||[]};
+    grace:o.grace||[],staccato:o.staccato||[]};
 }
-var VEL={X:1,x:.72,g:.22,o:.85,m:.5};
+var VEL={A:1,X:1,x:.72,g:.22,o:.85,m:.5};
 function velOf(c){ if(c>="1"&&c<="9")return (+c)/10; return VEL[c]||0; }
 function mergeTrack(a,b){
   var n=Math.max(a.length,b.length),out="";
@@ -467,8 +478,8 @@ function fromHands(hands,pieceR,pieceL,accentSteps){
   var t={},r="",l="";
   for(var i=0;i<hands.length;i++){
     var acc=accentSteps&&accentSteps.indexOf(i)>=0;
-    r+=hands[i]==="R"?(acc?"X":"x"):".";
-    l+=hands[i]==="L"?(acc?"X":"g") :".";
+    r+=hands[i]==="R"?(acc?"A":"x"):".";
+    l+=hands[i]==="L"?(acc?"A":"g") :".";
   }
   if(pieceR)t[pieceR]=r;
   if(pieceL)t[pieceL]=mergeTrack(t[pieceL]||"",l);
@@ -479,14 +490,14 @@ function rud(num,name,hands,desc,o){
   var acc=o.acc||[0],snare="";
   for(var i=0;i<hands.length;i++){
     if(hands[i]===".")snare+=".";
-    else if(acc.indexOf(i)>=0)snare+="X";
+    else if(acc.indexOf(i)>=0)snare+="A";
     else snare+=o.soft?"g":"x";
   }
   var tracks={snare:snare};
   if(o.kick)tracks.kick=o.kick;
   if(o.hatPedal)tracks.hatPedal=o.hatPedal;
   return ex("rud"+num,num+". "+name,desc,
-    "Dedilhado: "+hands.replace(/\./g,"–")+(o.note?" · "+o.note:"")+" Toque na caixa, lento e relaxado, subindo o BPM aos poucos.",
+    "Dedilhado: "+hands.replace(/\./g,"–")+(o.note?" · "+o.note:"")+" Toque na caixa, lento e relaxado, subindo o BPM aos poucos. (A apostila não traz partitura dos rudimentos, só a descrição — este padrão segue a descrição.)",
     {steps:hands.length,beats:o.beats||hands.length/4,bpm:o.bpm||60,t:tracks,hands:hands,grace:o.grace||[]});
 }
 function flamGrace(steps,hands,vel){
@@ -510,9 +521,9 @@ var MODULES=[
  intro:"Conceitos básicos de ritmo e tempo, valores das notas, compasso e métrica, leitura rítmica simples e os primeiros exercícios práticos de leitura.",
  exercises:[
   ex("m1e1","Exercício 1 · Localização das peças",
-   "Identifique onde cada parte da bateria é representada na partitura. Entender isso é essencial para ler e tocar os ritmos corretamente. Aqui o kit toca uma peça por vez, na ordem.",
-   "Uma peça por colcheia: bumbo, caixa, chimbal, condução, tom 1, tom 2, surdo e crash. Acompanhe a peça acendendo e nomeie cada uma em voz alta.",
-   {steps:8,bpm:60,t:{kick:"X.......",snare:".X......",hat:"..x.....",ride:"...x....",tom1:"....x...",tom2:".....x..",floor:"......x.",crash:".......X"}}),
+   "Identifique onde cada parte da bateria é representada na partitura. Entender isso é essencial para ler e tocar os ritmos corretamente.",
+   "Na partitura do método (p. 6): chimbal em colcheias contando 1 e 2 e 3 e 4 e, bumbo nos tempos 1 e 3 e caixa no 2 e no 4, por dois compassos. A legenda da página mostra onde cada peça mora na pauta: bumbo abaixo, caixa no 3º espaço, chimbal acima da pauta, condução acima do chimbal, tom 1, tom 2, surdo e prato de ataque com cabeça redonda no topo. Nas linhas seguintes o método varia o bumbo e depois desce pelos tons e surdo.",
+   {steps:16,beats:8,bpm:60,t:{hat:"xxxxxxxxxxxxxxxx",kick:"X...X...X...X...",snare:"..X...X...X...X."}}),
   ex("m1e2","Exercício 2 · Iniciação rítmica",
    "Os primeiros passos no universo dos ritmos: contar os tempos e executar batidas simples, desenvolvendo coordenação e senso de tempo.",
    "Caixa em semínimas (1, 2, 3, 4) com as mãos alternadas R L R L, e bumbo marcando os tempos 1 e 3.",
@@ -605,7 +616,7 @@ var MODULES=[
   rud(3,"Single Stroke Seven","RLRLRLR.LRLRLRL.","Sequência de sete golpes alternados (R L R L R L R), com acento no último. Exercício para resistência e controle.",{acc:[6,14]}),
   rud(4,"Double Stroke Roll","RRLLRRLLRRLLRRLL","Dois golpes consecutivos por mão (R R L L). Desenvolve controle de rebote e resistência.",{acc:[0,4,8,12]}),
   rud(5,"Five Stroke Roll","RRLLR.LLRRL.","Cinco golpes: dois duplos e um simples acentuado (R R L L R). Prepara para fills e variações rítmicas.",{acc:[4,10],soft:true,beats:3}),
-  rud(6,"Six Stroke Roll","RLLRRLLRRLLR","Seis golpes: simples e duplos com acento no fim (R L L R R L). Variedade para fills e improvisações.",{acc:[5,11],soft:true,beats:3}),
+  rud(6,"Six Stroke Roll","RRLLRLRRLLRL","Seis golpes: dois duplos e dois simples (R R L L R L), como está escrito no método. Variedade para fills e improvisações.",{acc:[5,11],soft:true,beats:3}),
   rud(7,"Seven Stroke Roll","RRLLRRL.LLRRLLR.","Sete golpes combinados de duplos e simples, acento no último. Exercício avançado de coordenação e velocidade.",{acc:[6,14],soft:true}),
   rud(8,"Nine Stroke Roll","RRLLRRLLR.......","Nove golpes em sequência, combinando duplos e simples. Desenvolve resistência e fluidez. Repita trocando a mão líder.",{acc:[8],soft:true}),
   rud(9,"Ten Stroke Roll","RRLLRRLLRL......","Dez golpes em padrão controlado, acento no último. Aumenta a velocidade e o controle. Repita trocando a mão líder.",{acc:[9],soft:true}),
@@ -751,12 +762,12 @@ var MODULES=[
  exercises:[
   ex("m5e1","Preparatório 1 · Acento e fantasmas",
    "Exercício fundamental para o controle dinâmico e o toque suave das notas fantasmas. Pratique devagar, com atenção às batidas leves.",
-   "Caixa em semicolcheias: um acento forte seguido de três fantasmas bem suaves, em cada tempo. Chimbal nas cabeças e bumbo no 1 e no 3.",
-   {bpm:60,hands:"RLRLRLRLRLRLRLRL",t:{snare:"XgggXgggXgggXggg",hat:"x...x...x...x...",kick:"X.......X......."}}),
+   "Como está escrito no método (p. 53, exercício ②): dedilhado do paradiddle D E D D E D E E na caixa, com dinâmica f pp pp pp em cada grupo — um acento forte e três notas fantasmas bem suaves. Bumbo nos tempos 1 e 3. Os preparatórios seguem até o nº 16 (p. 54–61), variando acentos, peças e pés.",
+   {bpm:60,hands:PARA,t:{snare:"AgggAgggAgggAggg",kick:"X.......X......."}}),
   ex("m5e2","Preparatório 2 · Fantasmas entre os acentos",
    "Desenvolver sensibilidade nas batidas leves mantendo os acentos principais firmes no 2 e no 4.",
-   "Chimbal em colcheias, caixa acentuada no 2 e no 4 e fantasmas preenchendo as semicolcheias ao redor, bumbo no 1 e no 3.",
-   {bpm:65,t:{hat:"x.x.x.x.x.x.x.x.",snare:"..g.X.g...g.X.g.",kick:"X.......X......."}}),
+   "Preparatório 1 do método (p. 53): mãos alternadas em semicolcheias D E D E…, mão direita acentuada no chimbal na cabeça de cada tempo e mão esquerda com notas fantasmas na caixa. Bumbo nos tempos 1 e 3.",
+   {bpm:60,hands:"RLRLRLRLRLRLRLRL",t:{hat:"A.x.A.x.A.x.A.x.",snare:".g.g.g.g.g.g.g.g",kick:"X.......X......."}}),
   ex("m5e3","Ghost notes no groove",
    "Aplicação das notas fantasmas em grooves: textura e movimento entre as batidas principais, com contraste dinâmico claro.",
    "Groove com chimbal em semicolcheias, fantasmas na caixa entre o 2 e o 4, bumbo sincopado. O sussurro tem que aparecer sem competir com o acento.",
@@ -822,12 +833,12 @@ var MODULES=[
    {bpm:80,t:{kick:"X.......X...xxxx",hat:"x.x.x.x.x.x.x.x.",snare:"....X.......X..."}}),
   ex("m7e5","Abertura de chimbal",
    "Pratique a abertura do chimbal primeiro sem o bumbo; depois coloque a caixa nos tempos 2 e 4.",
-   "Chimbal em colcheias com aberturas nos contratempos do 2 e do 4, caixa no 2 e no 4, bumbo no 1 e no 3.",
-   {steps:8,bpm:80,t:{hat:"xx.xx.xx",hatOpen:"..o...o.",snare:"..X...X.",kick:"X...X..."}}),
+   "Na apostila (p. 69–70): “o” indica abrir o chimbal e “+” indica fechar, com a vibração entre os pratos desenhada na pauta; são 10 exercícios de abertura/fechamento. Pratique sem o bumbo; depois coloque a caixa nos tempos 2 e 4, como neste loop.",
+   {steps:8,bpm:80,t:{hat:"xx.xx..x",hatOpen:"..o...o.",snare:"..X...X."}}),
   ex("m7e6","Fortalecendo o groove · Acentuando a condução",
    "Equilíbrio entre mãos e pés e som “limpo” do prato de condução: acentos na cúpula destacando cabeças de tempo e contratempos. Foque em cada membro separadamente.",
-   "Condução em colcheias com acento na cúpula nas cabeças dos tempos, pé esquerdo no chimbal nos contratempos, caixa no 2 e no 4, bumbo no 1 e no 3.",
-   {steps:8,bpm:75,t:{ride:"XxXxXxXx",hatPedal:".x.x.x.x",snare:"..X...X.",kick:"X...X..."}}),
+   "Dois compassos de 2/4 como na partitura (p. 71): condução em colcheias com acento (>) nas cabeças dos tempos, pé esquerdo no chimbal nos contratempos, caixa no tempo 2 de cada compasso e bumbo no tempo 1. As linhas seguintes da página variam bumbo e pé esquerdo.",
+   {steps:8,bpm:75,t:{ride:"AxAxAxAx",hatPedal:".x.x.x.x",snare:"..X...X.",kick:"X...X..."}}),
   ex("m7e7","Fortalecendo combinatórios · Condução e chimbal nas cabeças",
    "Variações de bumbo aplicadas às combinações de condução e chimbal. Comece lento (60 BPM), concentre-se em cada membro e não “corra” pelos exercícios. Primeiro as variações em colcheias.",
    "Combinação 1: condução e pé no chimbal nas cabeças dos tempos; bumbo variando em colcheias (1, “&” do 2, 3, “&” do 4); caixa no 2 e no 4.",
@@ -929,7 +940,7 @@ var MODULES=[
   ex("blues2","Blues 2 · Com notas fantasmas",
    "Mesma condução do groove clássico, adicionando notas fantasmas suaves na caixa entre os tempos principais: dinâmica e o “sussurro” das fantasmas.",
    "Chimbal em colcheias com swing, caixa no 2 e no 4 com fantasmas ao redor, bumbo no 1 e no 3.",
-   {bpm:80,swing:false,t:{hat:"x.x.x.x.x.x.x.x.",snare:"..g.X.g...g.X.g.",kick:"X.......X......."}}),
+   {bpm:80,t:{hat:"x.x.x.x.x.x.x.x.",snare:"..g.X.g...g.X.g.",kick:"X.......X......."}}),
   ex("blues3","Blues 3 · Swing no chimbal",
    "Pratique a condução no chimbal alternando colcheias “longa–curta” (swing) para aprender o groove típico do blues com balanço.",
    "Chimbal em colcheias swingadas com acento nas cabeças, caixa no 2 e no 4, bumbo no 1 e no 3. Compare com o swing desligado tocando reto.",
@@ -967,7 +978,7 @@ var MODULES=[
   ex("harpa3","Harpa Cristã 3 · Ritmo 3/4",
    "Compasso 3/4, comum em cânticos mais lentos: ritmo cadenciado e confortável para acompanhar.",
    "Bumbo no 1, caixa no 2 e no 3, chimbal em colcheias.",
-   {steps:6,beats:3,bpm:70,t:{kick:"X.....",snare:"..X.X.",hat:"x.x.x."}}),
+   {steps:6,beats:3,bpm:70,t:{kick:"X.....",snare:"..X.X.",hat:"xxxxxx"}}),
   ex("harpa4","Harpa Cristã 4 · Aceleração e relaxamento",
    "Prática do ritmo aumentando e diminuindo o andamento para controle do tempo e da dinâmica. Use o controle de BPM durante o play: suba e desça devagar, sem perder a firmeza.",
    "Mesmo padrão do ritmo básico 4/4, agora com condução no prato. Toque e varie o BPM com o controle deslizante.",
@@ -1014,7 +1025,7 @@ var MODULES=[
   ex("rock2","Rock 2 · Aberturas no chimbal",
    "Inclusão de aberturas no chimbal para variações dinâmicas: controle e expressão.",
    "Groove de rock com chimbal aberto nos contratempos do 2 e do 4, caixa forte no 2 e no 4.",
-   {steps:8,bpm:105,t:{hat:"xx.xx.xx",hatOpen:"..o...o.",kick:"X...X...",snare:"..X...X."}}),
+   {steps:8,bpm:105,t:{hat:"xx.xx..x",hatOpen:"..o...o.",kick:"X...X...",snare:"..X...X."}}),
   ex("rock3","Rock 3 · Notas fantasmas",
    "Notas fantasmas para mais textura sem perder a força: nuances e dinâmica dentro do peso do rock.",
    "Chimbal em semicolcheias, caixa forte no 2 e no 4 com fantasmas, bumbo no 1 e no 3 com reforço no fim do compasso.",
@@ -1031,6 +1042,623 @@ var MODULES=[
      kick:"X.......X.......X.......X.x.x.x."}})
  ]}
 ];
+
+
+/* ===== Estudos longos transcritos compasso a compasso =====
+   Cada estudo é uma lista de compassos na ordem escrita na apostila.
+   O player toca a extensão inteira (loop volta ao compasso 1);
+   o botão "Estudo completo / Só padrão-base" alterna para a célula
+   original do exercício quando ela existe. */
+function sbar(steps,beats,label,tracks,hands,extra){
+  extra=extra||{};
+  return {steps:steps,beats:beats,label:label,tracks:tracks||{},hands:hands||"",
+    grace:extra.grace||[],staccato:extra.staccato||[],dyn:extra.dyn||""};
+}
+/* Transcrição compacta, coluna a coluna, como escrito na página:
+   h chimbal, o chimbal aberto, r condução, c ataque, s caixa,
+   t tom 1, u tom 2, f surdo, k bumbo, p pedal do chimbal, - pausa.
+   Sufixos: A acento escrito, ! golpe forte, g fantasma, m médio,
+   1-9 intensidade, T ligado da nota anterior (sem novo ataque),
+   . staccato. Colunas separadas por espaço; "| RLRL" = dedilhado
+   (R=D, L=E); prefixo "dyn:f " = dinâmica escrita no compasso;
+   "flam:0,4 " = flam (nota de graça) antes dos passos indicados. */
+var CODE_PIECE={h:"hat",o:"hatOpen",r:"ride",c:"crash",s:"snare",
+  t:"tom1",u:"tom2",f:"floor",k:"kick",p:"hatPedal"};
+function barsFrom(spec,steps,beats,label){
+  return spec.map(function(barSpec){
+    var dyn="",flams=[];
+    barSpec=barSpec.replace(/^dyn:(\S+)\s+/,function(m,d){dyn=d;return "";});
+    barSpec=barSpec.replace(/^flam:([0-9,]+)\s+/,function(m,d){
+      flams=d.split(",").map(Number);return "";});
+    var parts=barSpec.split("|");
+    var cols=parts[0].trim().split(/\s+/);
+    var hands=(parts[1]||"").trim();
+    var tracks={},staccato=[];
+    cols.forEach(function(col,step){
+      if(col==="-")return;
+      var i=0;
+      while(i<col.length){
+        var piece=CODE_PIECE[col[i]];i++;
+        if(!piece)continue;
+        var ch=piece==="hatOpen"?"o":"x";
+        while(i<col.length&&"A!gmT.123456789".indexOf(col[i])>=0){
+          var suf=col[i];i++;
+          if(suf==="A")ch="A";
+          else if(suf==="!")ch="X";
+          else if(suf==="g")ch="g";
+          else if(suf==="m")ch="m";
+          else if(suf==="T")ch="-";
+          else if(suf===".")staccato.push({s:step,p:piece});
+          else ch=suf;
+        }
+        if(!tracks[piece])tracks[piece]="".padEnd(steps,".");
+        tracks[piece]=tracks[piece].substring(0,step)+ch+
+          tracks[piece].substring(step+1);
+      }
+    });
+    var grace=flams.map(function(step){
+      var main=hands[step]||"R";
+      return {s:step,off:-0.06,p:"snare",v:.3,h:main==="R"?"L":"R"};
+    });
+    return sbar(steps,beats,label,tracks,hands,
+      {grace:grace,staccato:staccato,dyn:dyn});
+  });
+}
+function repBars(bar,n){var a=[];for(var i=0;i<n;i++)a.push(bar);return a;}
+function flattenBars(bars){
+  var steps=0,beats=0,tracks={},hands="",barMap=[],grace=[],staccato=[];
+  bars.forEach(function(b,i){
+    barMap.push({index:i,start:steps,steps:b.steps,beats:b.beats,label:b.label,
+      dyn:b.dyn||""});
+    (b.grace||[]).forEach(function(g){
+      grace.push({s:steps+g.s,off:g.off,p:g.p,v:g.v,h:g.h});});
+    (b.staccato||[]).forEach(function(st){
+      staccato.push({s:steps+st.s,p:st.p});});
+    steps+=b.steps;beats+=b.beats;
+    hands+=(b.hands||"").padEnd(b.steps,".").slice(0,b.steps);
+    Object.keys(b.tracks).forEach(function(p){
+      if(!tracks[p])tracks[p]="";
+      tracks[p]=tracks[p].padEnd(barMap[i].start,".")+
+        b.tracks[p].padEnd(b.steps,".").slice(0,b.steps);
+    });
+  });
+  Object.keys(tracks).forEach(function(p){tracks[p]=tracks[p].padEnd(steps,".");});
+  return {steps:steps,beats:beats,tracks:tracks,hands:hands,grace:grace,staccato:staccato,barMap:barMap};
+}
+function findEx(id){
+  for(var i=0;i<MODULES.length;i++)
+    for(var j=0;j<MODULES[i].exercises.length;j++)
+      if(MODULES[i].exercises[j].id===id)return MODULES[i].exercises[j];
+  return null;
+}
+function applyStudy(id,bars,opts){
+  opts=opts||{};
+  var e=findEx(id);if(!e)return;
+  e.base={steps:e.steps,beats:e.beats,tracks:e.tracks,hands:e.hands,grace:e.grace,staccato:e.staccato||[],barMap:null,meterLabel:null};
+  e.full=flattenBars(bars);
+  e.full.meterLabel=opts.meterLabel||null;
+  e.studyBars=bars.length;
+  if(opts.title)e.title=opts.title;
+  if(opts.pattern)e.pattern=opts.pattern;
+  if(opts.desc)e.desc=opts.desc;
+  if(opts.bpm)e.bpm=opts.bpm;
+}
+
+/* --- Módulo 1, Exercício 2 (p. 7): 51 compassos em 4/4, Moderate ♩=120.
+   Conferido sistema a sistema: compassos 3–10 estão vazios na página
+   (sem notas nem pausas escritas) e soam como silêncio, como escrito. */
+(function(){
+  var B=function(t){return sbar(8,4,"4/4",t);};
+  var bars=[
+    B({kick:"x.......",snare:"..x...x.",tom1:"....x..."}),
+    B({floor:"x.......",hat:"..x....."})
+  ].concat(repBars(B({}),8))
+   .concat(repBars(B({hat:"x.x.x.x.",kick:"x...x...",snare:"..x...x."}),6))   /* 11–16 */
+   .concat(repBars(B({hat:"xxxxxxxx",kick:"x...x...",snare:"..x...x."}),4))   /* 17–20 */
+   .concat(repBars(B({hat:"x.x.x.x.",kick:"x...x...",snare:"..xx..x."}),5))   /* 21–25 */
+   .concat(repBars(B({hat:"xxxxxxxx",kick:"x...x...",snare:"..xx..x."}),4))   /* 26–29 */
+   .concat(repBars(B({hat:"x.x.x.x.",kick:"x...xx..",snare:"..x...x."}),5))   /* 30–34 */
+   .concat(repBars(B({hat:"xxxxxxxx",kick:"x...xx..",snare:"..x...x."}),4))   /* 35–38 */
+   .concat(repBars(B({hat:"x.x.x.x.",kick:"x...xx..",snare:"..xx..x."}),5))   /* 39–43 */
+   .concat(repBars(B({hat:"xxxxxxxx",kick:"x...xx..",snare:"..xx..x."}),4))   /* 44–47 */
+   .concat(repBars(B({hat:"xxxxxxxx",kick:"x..x.x..",snare:"..x...x."}),4));  /* 48–51 */
+  applyStudy("m1e2",bars,{meterLabel:"4/4",
+    pattern:"Estudo completo da p. 7, transcrito compasso a compasso: 51 compassos em 4/4 (Moderate ♩=120). Começa com bumbo, caixa, tom 1 e caixa; surdo e chimbal; os compassos 3–10 estão vazios na página e soam como silêncio. Depois o chimbal entra em semínimas e colcheias, a caixa dobra no tempo 2, o bumbo dobra no tempo 3 e o estudo fecha com bumbo deslocado. Use o botão “Só padrão-base” para repetir só a célula inicial."});
+})();
+
+/* --- Pozzoli, Série 1 (p. 84): 71 compassos de leitura na caixa.
+   Compassos 1–19 em 2/4, 20–44 em 3/4 e 45–71 em 4/4, em colcheias,
+   exatamente como escrito (notas e pausas). */
+(function(){
+  var s24=["x...","x.xx","x...","xxx.","x...","xxxx","x...","xxxx","x.x.","x.xx",
+           "xxx.","xxx.","x.x.","xxxx","xxx.","x.xx","x.x.","x...","xxx."];
+  var s34=["x.x.x.","x.....","x.x.xx","x.....","x.xxx.","x.....","xxxxx.",
+           "x.....","x.xxxx","xxx.xx","xxx.x.","xxxxxx","x.....","xxx.x.",
+           "x.x.xx","xxx...","x.....","x.x.x.","xxxxx.",".xxxxx","x.....",
+           "xxxxxx","xxxxxx","x.....","x.x.x."];
+  var s44=["x.x.x.x.","x.......","x.x.x.xx","x.......","x.x.xxx.","x.......",
+           "x.xxx.x.","x.......","xxxxxxx.","x.......","x.x.xxxx","x.......",
+           "xxxxxxx.","x.......","x.xxx.xx","x.......","x.xxxxx.","x.......",
+           "xxx.xxx.","x.......","xxxxxxxx","x.......","x...x.x.","x.......",
+           "x...x.xx","x.......","xxxxx..."];
+  var bars=[];
+  s24.forEach(function(t){bars.push(sbar(4,2,"2/4",{snare:t}));});
+  s34.forEach(function(t){bars.push(sbar(6,3,"3/4",{snare:t}));});
+  s44.forEach(function(t){bars.push(sbar(8,4,"4/4",{snare:t}));});
+  applyStudy("m9e1",bars,{meterLabel:"2/4 → 3/4 → 4/4",
+    title:"Pozzoli · Série 1 completa (71 compassos)",
+    pattern:"Série 1 da p. 84 transcrita compasso a compasso, na caixa, como escrito: compassos 1–19 em 2/4, 20–44 em 3/4 e 45–71 em 4/4, com semínimas, colcheias e pausas. Leia seguindo o número do compasso; o loop volta ao compasso 1. As séries seguintes, em notação antiga (p. 85–91), estão nos exercícios “Pozzoli · notação antiga” deste módulo."});
+})();
+
+/* --- Preparatórios de notas fantasmas 1–16 (p. 53–61).
+   Cada preparatório tem 5 compassos de semicolcheias com dedilhado
+   D E alternado e acento no D de cada grupo; as mãos seguem o ciclo
+   escrito. Os pés foram transcritos preparatório a preparatório:
+   nos compassos 1–3 o bumbo toca o padrão F de cada um; no
+   compasso 4 o pé esquerdo (chimbal) toca F mais os tempos 2 e 4;
+   no compasso 5 o bumbo dobra/varia como escrito, com pedal onde
+   há × na voz inferior. Posições em semicolcheias (0–15). */
+(function(){
+  var hands="RLRLRLRLRLRLRLRL";
+  function grid(pos){var a="................".split("");
+    pos.forEach(function(i){a[i]="x";});return a.join("");}
+  /* F = bumbo dos compassos 1–3; B5 = bumbo do compasso 5;
+     P5 = pedal do chimbal no compasso 5 */
+  var feet=[
+    {f:[0,8],          b5:[0,2,8,10],          p5:[6,14]},
+    {f:[0,8,10],       b5:[0,2,6,8,10,14],     p5:[10]},
+    {f:[0,2,8,10],     b5:[0,2,6,8,10,14],     p5:[10]},
+    {f:[0,6,8],        b5:[0,2,6,8,10,14],     p5:[10]},
+    {f:[0,6,8,14],     b5:[0,2,6,8,10,14],     p5:[10]},
+    {f:[0,6,14],       b5:[0,2,6,10,14],       p5:[]},
+    {f:[0,6,10],       b5:[0,2,6,10,14],       p5:[]},
+    {f:[0,6,10,14],    b5:[0,2,6,10,14],       p5:[]},
+    {f:[0,10,14],      b5:[0,2,6,10,14,15],    p5:[14]},
+    {f:[0,2,6,14],     b5:[0,2,6,10,14],       p5:[14]},
+    {f:[0,2,8],        b5:[0,2,6,8,10,14],     p5:[10]},
+    {f:[0,6,7,10],     b5:[0,2,6,7,10,14],     p5:[]},
+    {f:[0,2,6,10],     b5:[0,2,6,10,14],       p5:[]},
+    {f:[0,3,6,10],     b5:[0,2,3,6,10,14],     p5:[]},
+    {f:[0,6,7,10,11],  b5:[0,2,6,7,10,11,14],  p5:[11]},
+    {f:[2,3,6,10,11,14],b5:[2,3,6,10,11,14,15],p5:[3,11,15]}
+  ];
+  var bars=[];
+  feet.forEach(function(ft,n){
+    var kick=grid(ft.f);
+    var pedal4=(n===15)?grid([0,2,4,6,8,10,12,14])
+      :grid(ft.f.concat([4,12]).filter(function(v,i,a){return a.indexOf(v)===i;}));
+    bars.push(
+      sbar(16,4,"4/4 · prep. "+(n+1),{hat:"AxxxAxxxAxxxAxxx",snare:"....X.......X...",kick:kick},hands),
+      sbar(16,4,"4/4",{hat:".x.x.x.x.x.x.x.x",snare:"g.g.X.g.g.g.X.g.",kick:kick},hands),
+      sbar(16,4,"4/4",{hat:"A.x.A.x.A.x.A.x.",snare:".x.xX.x.x.x.xX.x",kick:kick},hands),
+      sbar(16,4,"4/4",{snare:"g.x.X.x.g.x.X.x.",hatPedal:pedal4},hands),
+      sbar(16,4,"4/4",{snare:"g.x.X.x.g.x.X.x.",kick:grid(ft.b5),hatPedal:grid(ft.p5)},hands)
+    );
+  });
+  var m5=MODULES.filter(function(m){return m.id==="m5";})[0];
+  var prep=ex("m5prep","Preparatórios 1–16 · estudo completo (80 compassos)",
+    "Os 16 preparatórios de notas fantasmas das p. 53–61, em sequência: cada um com 5 compassos de semicolcheias, dedilhado D E alternado e acento no D de cada grupo. Pratique devagar, com o sussurro bem abaixo do acento.",
+    "Ciclo de mãos de cada preparatório, como escrito, com os pés transcritos um a um das p. 53–61: nos três primeiros compassos o bumbo toca o padrão do preparatório; no quarto, o pé esquerdo toca esse padrão no chimbal mais os tempos 2 e 4; no quinto, o bumbo dobra e varia como escrito. O indicador de compasso mostra em qual preparatório você está.",
+    {steps:16,bpm:60,hands:hands,t:{hat:"AxxxAxxxAxxxAxxx",snare:"....X.......X...",kick:"x.......x......."}});
+  m5.exercises.splice(2,0,prep);
+  applyStudy("m5prep",bars,{meterLabel:"4/4"});
+})();
+
+/* --- Fortalecendo combinatórios 1A–3B (p. 73–77).
+   Conferido página a página: A = condução (1: colcheias, 2: semínimas,
+   3: semicolcheias) com caixa nos tempos 2 e 4, sem pé no chimbal;
+   B = fantasma na caixa na mesma divisão, caixa nos tempos 2 e 4 e
+   pé esquerdo nas cabeças dos tempos; C = como B, mas os pés tocam
+   colcheias alternando bumbo (cabeças) e pedal (contratempos),
+   somados às variações de bumbo ①–⑧. A série de bumbo é a mesma
+   nas oito combinações; a variação ④ é bumbo nos tempos 1, 2, na
+   colcheia seguinte, no 3 e no 4. */
+(function(){
+  var kick8=["x...x...","x...xx..","xx..xx..","x.xxx.x.",
+             "x.xxx.xx","x.xx..xx","x.xx.x..","x.xx.xxx"];
+  function kick16(p){var o="";for(var i=0;i<8;i++)o+=p[i]==="."?"..":"x.";return o;}
+  /* feetC: pés em colcheias alternadas somados à variação de bumbo */
+  function feetC(k){
+    var kick="",pedal="";
+    for(var i=0;i<8;i++){
+      var isKick=(i%2===0)||k[i]!==".";
+      kick+=isKick?"x":".";
+      pedal+=(!isKick)?"x":".";
+    }
+    return {kick:kick,hatPedal:pedal};
+  }
+  var groups=[
+    ["1A","Condução em colcheias",8,{ride:"xxxxxxxx",snare:"..X...X."},73],
+    ["1B","Fantasma na caixa em colcheias",8,{snare:"ggXgggXg",hatPedal:"x.x.x.x."},74],
+    ["1C","Fantasma em colcheias, pés alternados",8,{snare:"ggXgggXg"},74],
+    ["2A","Condução em semínimas",8,{ride:"x.x.x.x.",snare:"..X...X."},75],
+    ["2B","Fantasma na caixa em semínimas",8,{snare:"g.X.g.X.",hatPedal:"x.x.x.x."},75],
+    ["2C","Fantasma em semínimas, pés alternados",8,{snare:"g.X.g.X."},76],
+    ["3A","Condução em semicolcheias",16,{ride:"xxxxxxxxxxxxxxxx",snare:"....X.......X..."},76],
+    ["3B","Fantasma em semicolcheias",16,{snare:"ggggXgggggggXggg",hatPedal:"x...x...x...x..."},77]
+  ];
+  var m7=MODULES.filter(function(m){return m.id==="m7";})[0];
+  var insertAt=m7.exercises.map(function(e){return e.id;}).indexOf("m7e8")+1;
+  groups.forEach(function(g,gi){
+    var id="comb"+g[0].toLowerCase();
+    var base={};Object.keys(g[3]).forEach(function(p){base[p]=g[3][p];});
+    if(g[0].charAt(1)==="C"){var fc0=feetC(kick8[0]);base.kick=fc0.kick;base.hatPedal=fc0.hatPedal;}
+    else base.kick=g[2]===16?kick16(kick8[0]):kick8[0];
+    var e=ex(id,"Combinatórios "+g[0]+" · "+g[1]+" (8 variações)",
+      "Variações de bumbo ①–⑧ aplicadas à combinação "+g[0]+", na ordem escrita (p. "+g[4]+"). Comece a 60 BPM, concentre-se em cada membro e depois passe de uma variação para outra sem interrupção.",
+      "Oito compassos, um por variação numerada, transcritos da p. "+g[4]+": "+g[1].toLowerCase()+
+      (g[0].charAt(1)==="A"?", caixa nos tempos 2 e 4 e o bumbo mudando a cada compasso.":
+       g[0].charAt(1)==="B"?", caixa nos tempos 2 e 4, pé esquerdo nas cabeças dos tempos e o bumbo mudando a cada compasso.":
+       ", caixa nos tempos 2 e 4 e os pés em colcheias alternando bumbo e pedal do chimbal, somados a cada variação."),
+      {steps:g[2],beats:4,bpm:60,t:base});
+    m7.exercises.splice(insertAt+gi,0,e);
+    var bars=kick8.map(function(k){
+      var t={};Object.keys(g[3]).forEach(function(p){t[p]=g[3][p];});
+      if(g[0].charAt(1)==="C"){var fc=feetC(k);t.kick=fc.kick;t.hatPedal=fc.hatPedal;}
+      else t.kick=g[2]===16?kick16(k):k;
+      return sbar(g[2],4,"4/4",t);
+    });
+    applyStudy(id,bars,{meterLabel:"4/4"});
+  });
+})();
+
+
+/* --- Pozzoli, notação antiga (p. 85–91): 294 exercícios numerados,
+   transcritos nota a nota. Cada exercício é um compasso de notas e
+   um compasso-resposta (colcheia + pausas, ou a resposta escrita),
+   em voz única na caixa. Codificação dos símbolos antigos, conferida
+   pela legenda da p. 88 e pela soma de cada compasso:
+   W=mínima pontuada, h=mínima, q=semínima, e=colcheia,
+   s=semicolcheia, d=colcheia pontuada; x=pausa de colcheia,
+   y=pausa de semínima, z=pausa de mínima, r=pausa de semicolcheia.
+   Sem "/" usa a resposta padrão da fórmula. */
+(function(){
+  var VAL={W:12,h:8,q:4,e:2,s:1,d:3,x:2,y:4,z:8,r:1};
+  var REST={x:1,y:1,z:1,r:1};
+  var RESP={2:"exy",3:"exyy",4:"exyz"};
+  var DATA="85|2|qssss ssssee eessss ssssee ssssssss qq/ssssex qssss/eeex ssssee/eeex qee/ssssex eeee/ssssex\n85|3|qqssss qssssee sssseeq qssssssss qeessss eeqssss ssssssssee qssssee sssseessss sssseeee sssseeee eeeessss sssseessss eessssee hee/ssssexy\n85|4|qsssseessss qeeqssss qsssseeee eeeessssee qqeessss eesssseeee eeeeeessss qeeeessss qeessssee eesssseessss sssseessssee eeeeeessss eeeessssee eessssssssee ssssssssdsssss hqq/qssssexy hqee/qssssexy heeee/qssssexy hssssee/qeeexy hssssssss/eeeeexy\n86|2|essee eeess essess eessss ssssess ssesse sseee eesse ssessss sseess eeee/sseex essess/eeex ssesse/eeex ssssess/eeex sssssse/sseex eessss/sseex essex/sseex sseex/sseex essess/sseex ssssee/sseex essess/ssssex essee/essex ssssess/essex sseess/essex\n86|3|esseeee essessee essessess ssssessee ssssssssess esseeess essssssess eeeesse eessesse ssesseess essesssse esssseess sseeesse essssessss ssssessess ssessssess sssseeess essessess\n87|3|ssesseee ssssssesse sssssssssse ssessesse hess ssessesse essessess\n87|4|sseeesseee eesseeeess eeessessee esseeeeess essessessee eeesseessss esseessssssss eeeeessssss essssssessssss ssssessssssess hessess ssesseeeee sseeesseee sseeeeesse ssesssssseee ssessssessssss ssessssssssess esssseesssse essessesssse sssssseeeess eeessexess eeeeessess sssseeessess essesseessss essessessssss esssseessssss hessess sseessessess ssssessessssss Wess\n88|2|yq yee yssss xexe xeee xessss xssee xssess xssssss xexss xssxss yxe yxss ssxxss rsssee eersss essrsss ssxrsss ssxrsss rsssxe xersss rsssxe yrsss rsssssss ssxxss/ssxy\n88|3|yyq/qyy yqee/qyy qyee/qyy yyee/qyy eeyee/qyy xeeeee yxeee yyxe yyssss xexessss ssssxexe essexxe yssssxe yyxss yxssess xsseexss xssexxss ssexexss xssxssxss ssxssxssx ssxyxss\n89|3|yssxxss qrsssrsss rsssrsssrsss yyrsss rsssxssxe xssyrsss xexssrsss rsssyxss essyrsss\n89|4|yqyq/qyz yeeyee/qyz yqqy/qyz yeeeey/qyz zyee eeyyee xexexexe yxexexe zxexe zyxe zxeee yxeeexe yxeeeee eeyxeee xexeeexe xeyyxe yxeyxe yssssexxe xeeexessss yxexessss zyxss yxssexxss xssexyxss xsseexssee zxssssss xssxssxssssss essexxssxss xssssssxeee xssyyxss qrssseersss rsssrsssxeee xeeexersss rsssexyrsss xssexyrsss xersssxersss xssrsssxssrsss rsssssxrsssee rsssessxexe zyrsss rsssxssxersss\n90|2|qds dsds yds dsee dsssss ssssds essds sseds xeds xssds rsssds sseds yds/ssssex xexe/dsex xssrsss/dsex qq/dsex qsse/dsex ssssq/essex qds/eeex xssrsss/qex\n90|3|dsdsds dsexds dseeee eedsee essdsds ssssdsds dsdsssss ssssdsssss xexeds xedsee xeeeds dsexxe dsssexe dsessess xssdsds rsssdsds yxeds yxssds\n91|3|yrsssds qqds dsexq essqds ssssxeq/dsexy qexds/essexy xssxssds/qexy\n91|4|zyds ydsexds dsexyds ydsessess zdsess ssssexyds dsdsexess essdsessds xedsexds essexxssds xssxssdsds xssssssdsds rsssrsssdsds xexssrsssds dsexxssds rsssyyds yqexq dsexqq xeqxeq xssssssqq qyyrsss dsexyrsss yrsssqds dsssexssess rsssssssqds qyrsssds xssssexssds eersssqq xssssxrsssds qdsqds".split("\n");
+  var byPage={};
+  DATA.forEach(function(line){
+    var parts=line.split("|"),pg=parts[0],meter=+parts[1];
+    byPage[pg]=byPage[pg]||[];
+    parts[2].split(" ").forEach(function(code,idx){
+      var halves=code.split("/");
+      var bars=[halves[0],halves[1]||RESP[meter]];
+      bars.forEach(function(b,bi){
+        var grid="",pos=0;
+        for(var i=0;i<b.length;i++){
+          var v=VAL[b[i]];
+          if(!REST[b[i]])grid=grid.padEnd(pos,".")+"x";
+          pos+=v;
+        }
+        byPage[pg].push(sbar(meter*4,meter,
+          meter+"/4 · nº "+(idx+1)+(bi?" (resposta)":""),
+          {snare:grid.padEnd(meter*4,".")}));
+      });
+    });
+  });
+  var m9=MODULES.filter(function(m){return m.id==="m9";})[0];
+  var insertAt=m9.exercises.map(function(e){return e.id;}).indexOf("m9e5")+1;
+  [85,86,87,88,89,90,91].forEach(function(pg,i){
+    var bars=byPage[String(pg)];
+    var nEx=bars.length/2;
+    var e=ex("pozzoli"+pg,"Pozzoli · notação antiga, p. "+pg+" ("+nEx+" exercícios)",
+      "Exercícios numerados da p. "+pg+" em notação antiga, transcritos nota a nota e tocados na caixa: compasso de notas e compasso-resposta, como escrito.",
+      "Leia seguindo o número do exercício no indicador de compasso. Os símbolos antigos viraram notação moderna na pauta abaixo; os valores são os escritos — semínimas, colcheias, semicolcheias, figuras pontuadas e pausas.",
+      {steps:16,beats:4,bpm:72,t:{snare:"x...x...x...x..."}});
+    m9.exercises.splice(insertAt+i,0,e);
+    applyStudy("pozzoli"+pg,bars,{meterLabel:"2/4 · 3/4 · 4/4"});
+  });
+})();
+
+/* --- Módulo 1, estudos das p. 8, 9, 11, 12 e 13 transcritos. */
+(function(){
+  function grid16(pos,ch){var a="................".split("");
+    pos.forEach(function(i){a[i]=ch||"x";});return a.join("");}
+  /* p. 8 (m1e3): 21 compassos em 2/4, semicolcheias de chimbal,
+     caixa nos contratempos e o bumbo variando compasso a compasso */
+  var kick8=[[0,4],[0,4],[0,4],[4,6],[0,4],[0,4,6],[0,2,4],[0,2,4,6],
+    [0,4,6],[0,2,4,6],[0,4],[0,4],[0,4],[0,2,4],[0,4,6],[0,2,4,6],
+    [0,4,6],[0,2,4,6],[0,4],[0,2,4],[0,4,6]];
+  var bars8=kick8.map(function(k,i){
+    var g="........".split("");k.forEach(function(x){g[x]="x";});
+    return sbar(8,2,"2/4 · c. "+(i+1),
+      {hat:"xxxxxxxx",snare:"..x...x.",kick:g.join("")});
+  });
+  applyStudy("m1e3",bars8,{meterLabel:"2/4",bpm:120,
+    pattern:"Estudo completo da p. 8, transcrito compasso a compasso: 21 compassos em 2/4 (Moderate ♩=120), chimbal em semicolcheias, caixa nos contratempos e o bumbo variando a cada compasso, como escrito."});
+  /* p. 9 (m1e4): 11 sistemas em 4/4 — frases com flam descendo
+     caixa → tom 1 → tom 2 → surdo. O flam é tocado como nota
+     principal; a nota de graça está indicada na nota de conferência. */
+  function phrase(pieces,stepsPer){
+    var t={},hands="................".split(""),grace=[];
+    pieces.forEach(function(pc,i){
+      if(!t[pc])t[pc]="................".split("");
+      t[pc][i*stepsPer]="x";
+      var main=i%2===0?"R":"L";
+      hands[i*stepsPer]=main;
+      /* flam escrito: nota de graça da outra mão, bem junto da principal */
+      grace.push({s:i*stepsPer,off:-0.06,p:pc,v:.3,h:main==="R"?"L":"R"});
+    });
+    Object.keys(t).forEach(function(pc){t[pc]=t[pc].join("");});
+    return sbar(16,4,"4/4",t,hands.join(""),{grace:grace});
+  }
+  var bars9=[
+    phrase(["snare","snare","snare","snare"],4),
+    phrase(["snare","snare","tom1","tom1","tom2","tom2","floor","floor"],2),
+    phrase(["snare","snare","snare","snare","tom1","tom1","tom1","tom1",
+            "tom2","tom2","tom2","tom2","floor","floor","floor","floor"],1),
+    phrase(["snare","floor","snare","floor","snare","floor","snare","floor"],2),
+    phrase(["snare","floor","tom1","floor","tom2","floor","floor","floor"],2),
+    phrase(["snare","floor","snare","floor","tom1","floor","tom1","floor",
+            "tom2","floor","tom2","floor","floor","floor","floor","floor"],1),
+    phrase(["snare","snare","snare","floor","tom1","tom1","tom1","floor",
+            "tom2","tom2","tom2","floor","floor","floor","floor","floor"],1),
+    phrase(["snare","snare","snare","floor","tom1","tom1","tom1","floor",
+            "tom2","tom2","tom2","floor","floor","floor","floor","floor"],1),
+    phrase(["snare","snare","snare","floor","tom1","tom1","tom2","floor"],2),
+    phrase(["snare","snare","snare","floor","tom1","tom1","tom1","floor",
+            "floor","floor","floor","floor","snare","snare","snare","snare"],1),
+    phrase(["snare","tom1","tom2","floor","snare","tom1","tom2","floor",
+            "snare","tom1","tom2","floor","snare","tom1","tom2","floor"],1)
+  ];
+  bars9.forEach(function(b,i){b.label="4/4 · sistema "+(i+1);});
+  applyStudy("m1e4",bars9,{meterLabel:"4/4",bpm:120,
+    pattern:"Os 11 sistemas da p. 9 (Moderate ♩=120), um compasso por sistema: frases com flam descendo da caixa para o tom 1, tom 2 e surdo — semínimas, colcheias e semicolcheias, como escrito. A nota de graça do flam soa antes da principal, com a mão indicada na partitura."});
+  /* p. 11 (m1e5): valores — dois compassos de 2/4 por valor, na
+     grade de semifusa (32 passos por compasso) para caber a menor
+     figura; semibreve e mínima soam no ataque, como escrito */
+  var bars11=[];
+  [[1,"semibreve"],[1,"mínima"],[2,"semínima"],[4,"colcheia"],
+   [8,"semicolcheia"],[16,"fusa"],[32,"semifusa"]].forEach(function(v){
+    for(var r=0;r<2;r++){
+      var g="";
+      for(var i=0;i<32;i++)g+=(i%(32/v[0])===0)?"x":".";
+      bars11.push(sbar(32,2,"2/4 · "+v[1],{snare:g}));
+    }
+  });
+  applyStudy("m1e5",bars11,{meterLabel:"2/4",bpm:120,
+    pattern:"Valores da p. 11, como escrito: dois compassos de 2/4 para cada valor — semibreve, mínima, semínima, colcheia, semicolcheia, fusa e semifusa — na caixa. A grade é a da semifusa para a menor figura caber; conte o pulso sem acelerar nas divisões."});
+  /* p. 12 (m1e6): exercícios 01–03; o bumbo segue a mesma série de
+     16 padrões dos preparatórios, um por compasso */
+  var F=[[0,8],[0,8,10],[0,2,8,10],[0,6,8],[0,6,8,14],[0,6,14],[0,6,10],
+    [0,6,10,14],[0,10,14],[0,2,6,14],[0,2,8],[0,6,7,10],[0,2,6,10],
+    [0,3,6,10],[0,6,7,10,11],[2,3,6,10,11,14]];
+  var bars12=[];
+  F.forEach(function(k,i){
+    bars12.push(sbar(16,4,"4/4 · ex. 01, c. "+(i+1),
+      {hat:"xxxxxxxxxxxxxxxx",snare:"....X.......X...",kick:grid16(k)}));
+  });
+  F.forEach(function(k,i){
+    bars12.push(sbar(16,4,"4/4 · ex. 02, c. "+(i+1),
+      {hat:"x.x.x.x.x.x.x.x.",snare:".g.gX.g..g.gX.g.",kick:grid16(k)}));
+  });
+  F.forEach(function(k,i){
+    bars12.push(sbar(16,4,"4/4 · ex. 03, c. "+(i+1),
+      {hat:"x.x.x.x.x.x.x.x.",snare:"....X.......X...",
+       kick:grid16(k.filter(function(x){return x%2===0;}))}));
+  });
+  applyStudy("m1e6",bars12,{meterLabel:"4/4",bpm:120,
+    pattern:"Exercícios 01, 02 e 03 da p. 12 (Moderate ♩=120), 16 compassos cada: semicolcheias entre chimbal, caixa e bumbo, com o bumbo mudando a cada compasso na série escrita. O indicador de compasso mostra o exercício e o compasso."});
+  /* p. 13 (m1e7): exercícios 01–04, 4 compassos cada — figura
+     pontuada descendo pelos tambores, chimbal com pausas e
+     bumbo/caixa, como escrito */
+  var bars13=[];
+  for(var exn=1;exn<=4;exn++){
+    bars13.push(sbar(16,4,"4/4 · ex. 0"+exn,
+      {snare:"x..x..x..x..x...",tom1:"............x..." ,
+       tom2:"..............x.",floor:"...............x"},"",
+      {staccato:[{s:0,p:"snare"},{s:3,p:"snare"},{s:6,p:"snare"},
+        {s:9,p:"snare"},{s:12,p:"tom1"},{s:14,p:"tom2"},{s:15,p:"floor"}]}));
+    bars13.push(sbar(16,4,"4/4 · ex. 0"+exn,
+      {hat:"x..x..x..x..x...",snare:"....x.......x...",
+       kick:"x.......x......."}));
+    bars13.push(sbar(16,4,"4/4 · ex. 0"+exn,
+      {hat:"x.x.x.x.x.x.x.x.",snare:"....X.......X...",
+       kick:"x.......x......."}));
+    bars13.push(sbar(16,4,"4/4 · ex. 0"+exn,
+      {hat:"xxxxxxxxxxxxxxxx",snare:"....X.......X...",
+       kick:"x..x....x..x...."}));
+  }
+  applyStudy("m1e7",bars13,{meterLabel:"4/4",bpm:120,
+    pattern:"Exercícios 01 a 04 da p. 13 (Moderate ♩=120), quatro compassos cada: figura pontuada com staccato descendo pelos tambores (som curto/abafado e ponto na partitura), chimbal com pausas, e bumbo/caixa fechando a frase, como escrito."});
+})();
+
+/* --- Módulo 2 (p. 15–24) transcrito integralmente, compasso a compasso.
+   Fórmula 4/4 e Moderate ♩=120 em todas as páginas, como escrito.
+   Ligaduras do chimbal/pedal soam sem novo ataque (sufixo T). */
+(function(){
+  applyStudy("m2e1",barsFrom(["hk - hk - hAs - h s hk - hk - hAs - h s", "hk - hk - hAs - h s hk - hk - hAs - h s", "hk - hk - hAs - h s hk s hk - hAs - h s", "hk - hk - hAs - h s hk s hk - hAs - h s", "hk s hk - hAs - h s hk s hk - hAs - h s", "hk s hk - hAs - h s hk s hk - hAs - h s"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 15: exercícios 01, 02 e 03, dois compassos cada, em 4/4 (Moderate ♩=120) — chimbal, caixa e bumbo com o acento escrito no chimbal junto da caixa, como na página."});
+  applyStudy("m2e2",barsFrom(["sAp s s s sAp s s s sAp s s s sAp s s s | RLRLRLRLRLRLRLRL", "sp sA s s sp sA s s sp sA s s sp sA s s | RLRLRLRLRLRLRLRL", "sp s sA s sp s sA s sp s sA s sp s sA s | RLRLRLRLRLRLRLRL", "sp s s sA sp s s sA sp s s sA sp s s sA | RLRLRLRLRLRLRLRL", "s!p s s sA s!p s s sA s!p s s sA s!p s s sA | RLRLRLRLRLRLRLRL", "s!p s sA s s!p s sA s s!p s sA s s!p s sA s | RLRLRLRLRLRLRLRL", "s!p s sA s sp s sA s s!p s s sA s!p s s s | RLRLRLRLRLRLRLRL", "s!p s s sA sp s s s s!p s s sA sp s s s | RLRLRLRLRLRLRLRL", "s!p s s sA s!p s sA s s!p s s sA sp sA sA s | RLRLRLRLRLRLRLRL"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 16: as 9 linhas em 4/4 (Moderate ♩=120), semicolcheias de caixa com pedal do chimbal nos tempos e os acentos mudando de posição linha a linha, inclusive os acentos duplos das linhas 5–9, como escrito."});
+  applyStudy("m2e3",barsFrom(["hk k k k hs - - - hk k k k hs - - -", "hk k hk k hs - h - hk k hk k hs - h -", "hk hk hk hk hs h h h hk hk hk hk hs h h h", "hk k k - hs - - - hk k k - hs - - -", "hk k hk - hs - h - hk k hk - hs - h -", "hk hk hk h hs h h h hk hk hk h hs h h h", "hk k - - hs - - - hk k - - hs - - -", "hk k h - hs - h - hk k h - hs - h -", "hk hk h h hs h h h hk hk h h hs h h h", "h k k k hs - - - h k k k hs - - -", "h k hk k hs - h - h k hk k hs - h -", "h hk hk hk hs h h h h hk hk hk hs h h h", "h - k k hs - - - h - k k hs - - -", "h - hk k hs - h - h - hk k hs - h -", "h h hk hk hs h h h h h hk hk hs h h h", "h - - k hs - - - h - - k hs - - -", "h - h k hs - h - h - h k hs - h -", "h h h hk hs h h h h h h hk hs h h h"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 17 (Tocando o bumbo — parte 1): 18 compassos em 4/4 (Moderate ♩=120). Cada sistema traz o mesmo motivo de bumbo com chimbal em semínimas, colcheias e semicolcheias; caixa no 2 e no 4."});
+  applyStudy("m2e4",barsFrom(["hk k - k hs - - - hk k - k hs - - -", "hk k h k hs - h - hk k h k hs - h -", "hk hk h hk hs h h h hk hk h hk hs h h h", "hk - - k hs - - - hk - - k hs - - -", "hk - hk - hs - h - hk - hk - hs - h -", "hk h hk h hs h h h hk h hk h hs h h h", "h - k - hs - - - h - k - hs - - -", "h - hk - hs - h - h - hk - hs - h -", "h h hk h hs h h h h h hk h hs h h h", "h k k - hs - - - h k k - hs - - -", "h k hk - hs - h - h k hk - hs - h -", "h hk hk h hs h h h h hk hk h hs h h h", "h k - k hs - - - h k - k hs - - -", "h k h k hs - h - h k h k hs - h -", "h hk h hk hs h h h h hk h hk hs h h h", "hk - h - hs - h k hk - hk - hs - h -", "hk - h - hs - h k h k hk - hs - h -"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 18 (Tocando o bumbo — parte 2): 15 compassos em 4/4 mais o estudo final de 2 compassos (Moderate ♩=120), motivos de bumbo com chimbal em semínimas, colcheias e semicolcheias; caixa no 2 e no 4."});
+  applyStudy("m2e5",barsFrom(["hk h hs h hk h hs hp", "hkpT h hs h hk h hs hp", "hk h hs hk hk h hs hp", "hkpT h hs hk hk h hs hp", "hk h hs h hk hk hs hp", "hkpT h hs h hk hk hs hp", "hk h hs hk h hk hs hkp", "hkpT h hs hk h hk hs hkp", "hk h hs hs hk h hs hp", "hkpT h hs hs hk h hs hp"],8,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 19: 10 compassos em 4/4 (Moderate ♩=120), chimbal em colcheias, caixa e bumbo variando, com o pedal do chimbal ligado do fim do compasso ímpar para o início do seguinte, como escrito (sem novo ataque)."});
+  applyStudy("m2e6",barsFrom(["hk h hs h hk hp hspT h", "hk h hs hk hk hp hspT h", "hk h hs h hk hkp hspT h", "hk h hs hk h hkp hspT h", "hk h hs hk h hkp hspT hk", "hk h hs hs hk hp hspT h"],8,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 20: 6 compassos em 4/4 (Moderate ♩=120), chimbal em colcheias com o pedal ligado do “&” do 3 para o tempo 4, como escrito (sem novo ataque)."});
+  applyStudy("m2e7",barsFrom(["hkp h hTsp h hTkp h hTsp h"],8,4,"4/4").slice(0,1).concat(barsFrom(["hkp h hp h hspT h h h hkp h hp h hspT h h h"],16,4,"4/4").slice(0,1),barsFrom(["pk hp spTk hp pTk hp spTk hp"],8,4,"4/4"),barsFrom(["hkp h hp - spT h h - hkp h hp - spT h h -", "hkp h hp h hspT h h h hkp h hp h hspT h h h"],16,4,"4/4")),{meterLabel:"4/4",bpm:120,pattern:"p. 21: 5 compassos em 4/4 (Moderate ♩=120) com as ligaduras escritas no chimbal e no pedal — nota ligada não tem novo ataque."});
+  applyStudy("m2e8",barsFrom(["hk h h h hs h h h hk h h h hs h h h", "chkp h h h hs h h h hk h h h hs h h h", "hk h h h hs h hs h hk h h h hs h h h", "chkp h h h hs h hs h hk h h h hs h h h", "hk h h h hs h h h hk h hk h hs h h h", "chkp h h h hs h h h hk h hk h hs h h h", "hk h h h hs h hk h hk h h h hs h h h", "chkp h h h hs h hk h hk h h h hs h h h", "hk h h h hs h hk h h h hk h hs h h h", "chkp h h h hs h h h h h hk h hs h h h", "hk h h h hs h h hk hk h h h hs h h h", "chkp h h h hs h h h hk h hk h hs h h h", "hk h h h hs h h hk h hk h h hs h h h", "chkp h h h hs h h h h hk h h hs h h h", "hk h h h hs h h h hk h h hk hs h h h", "chkp h h h hs h h h hk h hk h hs hk hk h", "hk h h h hs h h hk h hk h hk hs h h h", "chkp h h h hs h h h h hk h hk hs h h h"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 22: 18 compassos em 4/4 (Moderate ♩=120), chimbal em semicolcheias, caixa no 2 e no 4, bumbo variando e prato de ataque com pedal no início de cada compasso par, como escrito."});
+  applyStudy("m2e9",barsFrom(["hk h h h hs h h h hk h h h hs h h h", "hk h h h hs h hs h hk h h h hs h h h", "hk h h h hs h h h hk h h h hs h h h", "hk h h h hs h hk h hk h h h hs h h h", "hk h h h hs h hk h h h h h hs h h h", "hk h h h hs h h hk hk h h h hs h h h", "hk h h h hs h h hk h hk hk h hs h h h", "hk h h h hs h h hk hk h h h hs hk h h", "hk h h h hs h h hk hk h h h hs hk h h"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 23: 9 compassos em 4/4 (Moderate ♩=120), chimbal em semicolcheias, caixa no 2 e no 4 e o bumbo variando compasso a compasso, como escrito."});
+  applyStudy("m2e10",barsFrom(["s p s s - - - -", "s s s p - - - -", "s s p s - - - -", "p s s s - - - -", "s p p s - - - -", "p s p p - - - -", "p s s p - - - -", "p s p s - - - -", "p p s s - - - -", "p p p s - - - -", "p p s p - - - -", "s s p p - - - -"],8,4,"4/4").concat(barsFrom(["hk - p p hs - p p hk - p p hs - p p", "hk p p - hs p p - hk p p - hs p p -", "hk p - p hs p - p hk p - p hs p - p", "hk p p p hs p p p hk p p p hs p p p"],16,4,"4/4")),{meterLabel:"4/4",bpm:120,pattern:"p. 24: 16 compassos em 4/4 (Moderate ♩=120) — primeiro caixa e pedal do chimbal em semínimas, depois chimbal, bumbo e caixa com o pedal em semicolcheias, como escrito."});
+})();
+
+/* --- Tercinas/sextinas/duplas (p. 30–36) transcritos. */
+(function(){
+  applyStudy("m3e1",barsFrom(["hk hk hk hs h h hk hk hk hs h h", "hk hk hk hs - - hk hk hk hs - -", "hk hk h hs h h hk hk h hs h h", "hk hk - hs - - hk hk - hs - -", "hk h h hs h h hk h h hs h h", "hk - - hs - - hk - - hs - -", "h hk hk hs h h h hk hk hs h h", "h k k hs - - h k k hs - -", "h h hk hs h h h h hk hs h h", "- - k hs - - - - k hs - -", "h hk h hs h h h hk h hs h h", "h k - hs - - h k - hs - -", "hk h hk hs h h hk h hk hs h h", "hk - k hs - - hk - k hs - -", "hk h hk hs h hk hk h hk hs h hk", "hk - k hs - k hk - k hs - k", "hk h hk hs hk h hk h hk hs hk h", "hk - k hs k - hk - k hs k -"],12,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 30: 18 compassos em 4/4 (Moderate ♩=120), tercinas de chimbal com caixa no 2 e no 4 e o bumbo variando compasso a compasso; nos compassos pares o chimbal só marca as cabeças, como escrito."});
+  applyStudy("m3e2",barsFrom(["s s p s s p", "s h h s h h", "p s s p s s", "p p s p p s", "s p s s p s", "p s h p s h", "hk p p hs p p", "hk - k hs - k"],6,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 31: 8 compassos em 4/4 (Moderate ♩=120), tercinas de semínimas entre caixa, pedal do chimbal, chimbal e bumbo, na ordem escrita."});
+  applyStudy("m3e3",barsFrom(["s s s s s s s s s s s s s s s s s s s s s s s s", "hk h h hk h h hs h h h h h hk h h hk h h hs h h h h h", "hk h h h h hk hs h h h h h hk h h h h hk hs h h h h h"],24,4,"4/4").concat(barsFrom(["chk - h k hs k h - hk - hk - hs - h -"],16,4,"4/4"),barsFrom(["s s s s s s t t t t t t u u u u u u f f f f f f"],24,4,"4/4"),barsFrom(["chk - h - hs - h k hk - hk - hs - h -"],16,4,"4/4"),barsFrom(["s s s s s s t t t t k k u u u u k k f f f f f f"],24,4,"4/4"),barsFrom(["chk h h hk hs h hk h hk h h hk hs h hk h"],16,4,"4/4"),barsFrom(["s t k f t k s t k f t k s t k f t k s t k f t k"],24,4,"4/4"),barsFrom(["chk h h hk hs h hk h hk hk h hk hs h hk h"],16,4,"4/4"),barsFrom(["s s s s s s t t t t k k u u u u k k f f f f f f"],24,4,"4/4"),barsFrom(["chk h h hk hs h hk h hk h h hk hs h hk h"],16,4,"4/4"),barsFrom(["s t k f t k s t k f t k s t k f t k s t k f t k"],24,4,"4/4"),barsFrom(["chk. - k - hs. k - - h - k - hs. - - -"],16,4,"4/4"),barsFrom(["sA s s s s sA sA s s s s sA sA s s s s sA sA s s s s sA | RLLRRLRLLRRLRLLRRLRLLRRL"],24,4,"4/4")),{meterLabel:"4/4",bpm:100,pattern:"p. 32 (Moderate ♩=100): groove em sextinas (compassos 1–3), fills em sextina alternando com o groove (4–13) e a linha de mãos D EE DD E com acentos no fim da página, como escrito."});
+  applyStudy("m3e4",barsFrom(["s s s s s s s s t t t t t t t t u u u u u u u u f f f f f f f f | RLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRL", "s s s s s s s s t t t t t t t t u u u u u u u u f f f f f f f f | RRLLRRLLRRLLRRLLRRLLRRLLRRLLRRLL"],32,4,"4/4").concat(barsFrom(["hk h h h hs h h h hk h hk h hs h h h", "hk h h h hs h h h hk h hk h hs h h h", "hk h h h hs h h h hk h hk h hs h h h", "hk h h h hs h h h hk h hk h hs h h h", "hk h h h hs h h h hk h hk h hs h h h", "hk h h h hs h h h hk h hk h hs h h h", "hk h h h hs h h h hk h hk h hs h h h"],16,4,"4/4")),{meterLabel:"4/4",bpm:120,pattern:"p. 33 (Moderate ♩=120): primeiro DEDEDE… (simples), depois DDEEDDEE… (duplas) descendo caixa → tom 1 → tom 2 → surdo, e os grooves dos compassos 3–9 com a observação “semicolcheia (DE), fusa (DDEE)”, como escrito."});
+  applyStudy("m3e5",barsFrom(["hk hs hs hk hAs h hk hk hAs k h"],11,4,"4/4").concat(barsFrom(["hk hs hs hk ohAs k hk hs hs hk ohAs k h"],13,4,"4/4"),barsFrom(["hk s s h s s sA s s h s s hk s s h s s sA s s h s s"],24,4,"4/4"),barsFrom(["hk s s h s s h s s sA s s h s s h s s", "hk s s h s s h s s sA s s h s s h s s"],18,4,"4/4"),barsFrom(["hk hk ohAs! h s s hk hk ohAs! h s s"],12,4,"4/4"),barsFrom(["hk hk ohAs! h hk k k hk k k hsA h"],12,4,"4/4"),barsFrom(["hk s s hk k ohAs! h s s hk s s hk k ohAs! h s s"],18,4,"4/4")),{meterLabel:"4/4",bpm:100,pattern:"p. 34 (Moderate ♩=100): grooves com duplas, sextinas, noninas e tercinas com acentos simples e duplos (>>), compassos 1–8 como escritos."});
+  applyStudy("m3e6",barsFrom(["hk - h - hk - hs - h - h - hk k hk k hk k hs - h - h -"],24,4,"4/4").concat(barsFrom(["hk - - k hk k hs h h hk h hk hs h h"],15,4,"4/4"),barsFrom(["hk - h - hk - hs - h - h - h k k h k k hs k hk - h -"],24,4,"4/4")),{meterLabel:"4/4",bpm:90,pattern:"p. 35 (Moderate ♩=90): tercinas, sextinas e noninas combinadas nos 3 compassos escritos, com chimbal, caixa e bumbo."});
+  applyStudy("m3e7",barsFrom(["sA s s s s s | RLRRLL","sA s s s s s | RLRRLL"],6,3,"3/4").concat(barsFrom(["sA s s s s s | RLRRLL","sA s s s s s | RLRRLL"],6,1.5,"4/4"),barsFrom(["sA s s s s s | RLRRLL","sA s s s s s | RLRRLL"],6,0.75,"4/4")),{meterLabel:"4/4",bpm:90,pattern:"p. 36: linha de paradiddle-diddle (D E D D E E) com acento na primeira nota de cada grupo, acelerando de colcheias para semicolcheias e fusas, como escrito."});
+})();
+
+/* --- Paradiddle groove (p. 38–41) e frases (p. 52). */
+(function(){
+  applyStudy("m4e1",barsFrom(["s s s s s s s s | RLRRLRLL"],8,4,"4/4").concat(barsFrom(["hk s hk k ohs! k hs s hk s hk k ohs! k hs s", "hk s k k ohs! k s s hk s k k ohs! k s s"],16,4,"4/4").concat(barsFrom(["s s s s s s s s | RRLRLLRL"],8,2,"2/4").concat(barsFrom(["s s s s s s s s s s s s | RLRLRRLRLRLL", "s s s s s s s s s s s s | RRLRLRLLRLRL"],12,4,"4/4").concat(barsFrom(["s s s s s s s s s s s s s s s s | RLRLRLRRLRLRLRLL", "s s s s s s s s s s s s s s s s | RRLRLRLRLLRLRLRL"],16,4,"4/4"))))),{meterLabel:"4/4",bpm:120,pattern:"p. 38 (Moderate ♩=120): primeiro o dedilhado D E D D E D E E na caixa, depois EX 01 e EX 02 no kit (com acento duplo >> no chimbal aberto) e as variações em sextinas e semicolcheias com o dedilhado escrito sobre cada linha."});
+  applyStudy("m4e2",barsFrom(["hk s h h s h s s hk s h h s h s s | RLRRLRLLRLRRLRLL", "hk s hk hk s h s s hk s hk hk s h s s | RLRRLRLLRLRRLRLL", "hk s hk h s h s s hk s hk h s h s s | RLRRLRLLRLRRLRLL", "hk s h hk s h s s hk s h hk s h s s | RLRRLRLLRLRRLRLL", "hk s h h s hk s sk h s h h s hk s s | RLRRLRLLRLRRLRLL", "hk s h hk s hk s s hk s h hk s hk s s | RLRRLRLLRLRRLRLL", "h s h hk s hk s s h s h hk s hk s s | RLRRLRLLRLRRLRLL"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 39 (Moderate ♩=120): dedilhado DEDD EDEE em semicolcheias, 7 compassos de groove com chimbal, caixa e bumbo variando, como escrito."});
+  applyStudy("m4e3",barsFrom(["hk s h h s h h s hk s h h s h h s | RLRRLLRLRLRRLLRL", "hk s hk hk s h h s hk s hk hk s h h s | RLRRLLRLRLRRLLRL", "hk s hk h s h h s hk s hk h s h h s | RLRRLLRLRLRRLLRL", "hk s h hk s h h s hk s h hk s h h s | RLRRLLRLRLRRLLRL", "hk s h h s hk h sk h s h h s hk h s | RLRRLLRLRLRRLLRL", "hk s h hk s hk h s hk s h hk s hk h s | RLRRLLRLRLRRLLRL", "h s h hk s hk h s h s h hk s hk h s | RLRRLLRLRLRRLLRL"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 40 (Moderate ♩=120): dedilhado DEDD EDDE em semicolcheias, 7 compassos de groove com chimbal, caixa e bumbo variando, como escrito."});
+  applyStudy("m4e4",barsFrom(["hk s s h s h h s hk s s h s h h s | RLLRLLRLRLLRLLRL", "hk s sk hk s h h s hk s sk k s h h s | RLLRLLRLRLLRLLRL", "hk s sk h s h h s hk s sk h s h h s | RLLRLLRLRLLRLLRL", "hk s s hk s h h s hk s s hk s h h s | RLLRLLRLRLLRLLRL", "hk s s h s hk h sk h s s h s hk h s | RLLRLLRLRLLRLLRL", "hk s s hk s hk h s hk s s k s hk h s | RLLRLLRLRLLRLLRL", "h s s hk s hk h s h s s hk s hk h s | RLLRLLRLRLLRLLRL", "sA s t t u u f f sA s t t u u f f sA s t t u u f f"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 41 (Moderate ♩=120): dedilhado DEED EDDE em semicolcheias, 7 compassos de groove, e no fim da página os fills em tercinas e sextinas descendo pelos tambores, como escrito."});
+  applyStudy("m4e7",barsFrom(["hk h hs h k h k hk hs h - h s k k s h s s hk s hk hk s hk s s"],25,4,"4/4").concat(barsFrom(["hk h t hs h h k h k hs h"],11,4,"4/4").concat(barsFrom(["hk s hk hk s hk s s"],8,4,"4/4").concat(barsFrom(["chkp h h chts h h chkp h h chts h h", "chk h p hs h p chk h p ohs h p"],12,4,"4/4")))),{meterLabel:"4/4",bpm:120,pattern:"p. 52 (Moderate ♩=120): frases e improvisações escritas — groove com fill, frases de caixa/tom e os compassos finais com prato de ataque, chimbal e pedal, na ordem da página."});
+})();
+
+/* --- Pedal simples (p. 62–64) e pedal duplo (p. 65–68). */
+(function(){
+  applyStudy("m6e1",barsFrom(["hk - h - hs - h - hk - h - hs - h -", "ok - o - os - o - ok - o - os - o -", "okp - o - osp - o - okp - o - osp - o -", "okp - op - osp - op - okp - op - osp - op -"],16,4,"4/4"),{meterLabel:"4/4",bpm:90,pattern:"p. 62–64, Parte 1, exercício 1: quatro compassos com repetição — chimbal fechado, depois aberto, depois aberto com pedal, como escrito. Caixa no 2 e no 4."});
+  applyStudy("m6e2",barsFrom(["h - hk - hs - h - h - hk - hs - h -", "o - ok - os - o - o - ok - os - o -", "op - ok - osp - o - op - ok - osp - o -", "op - okp - osp - op - op - okp - osp - op -"],16,4,"4/4"),{meterLabel:"4/4",bpm:90,pattern:"p. 62–64, Parte 1, exercício 2: quatro compassos com repetição — chimbal fechado, depois aberto, depois aberto com pedal, como escrito. Caixa no 2 e no 4."});
+  applyStudy("m6e3",barsFrom(["h - hk - hs - hk - h - hk - hs - hk -", "o - ok - os - ok - o - ok - os - ok -", "op - ok - osp - ok - op - ok - osp - ok -", "op - okp - osp - okp - op - okp - osp - okp -"],16,4,"4/4"),{meterLabel:"4/4",bpm:90,pattern:"p. 62–64, Parte 1, exercício 3: quatro compassos com repetição — chimbal fechado, depois aberto, depois aberto com pedal, como escrito. Caixa no 2 e no 4."});
+  applyStudy("m6e4",barsFrom(["hk - h - hs - h k hk - h - hs - h k", "ok - o - os - o k ok - o - os - o k", "okp - o - osp - o k okp - o - osp - o k", "okp - op - osp - op k okp - op - osp - op k"],16,4,"4/4"),{meterLabel:"4/4",bpm:90,pattern:"p. 62–64, Parte 1, exercício 4: quatro compassos com repetição — chimbal fechado, depois aberto, depois aberto com pedal, como escrito. Caixa no 2 e no 4."});
+  applyStudy("m6e5",barsFrom(["hk - hk - hsk - hk - hk - hk - hsk - hk -", "ok - ok - osk - ok - ok - ok - osk - ok -", "okp - ok - oskp - ok - okp - ok - oskp - ok -", "okp - okp - oskp - okp - okp - okp - oskp - okp -", "h.k - k - h.s - k - h.k - k - h.s - k -", "h.k - k - h.s - k - h.k - k - h.s - k -", "h.k - k - h.s - k - h.k - k - h.s - k -", "h.k - k - h.s - k - h.k - k - h.s - k -", "h.k - k - h.s - k - h.k - k - h.s - k -", "h.k - k - h.s - k - h.k - k - h.s - k -", "h.k - k - h.s - k - h.k - k - h.s - k -", "h.k - k - h.s - k - h.k - k - h.s - k -", "h.k - k - h.s - k - h.k - k - h.s - k -", "h.k - k - h.s - k - h.k - k - h.s - k -", "h.k - k - h.s - k - h.k - k - h.s - k -", "h.k - k - h.s - k - h.k - k - h.s - k -", "h.k - k - h.s - k - h.k - k - h.s - k -", "h.k - k - h.s - k - h.k - k - h.s - k -", "h.k - k - h.s - k - h.k - k - h.s - k -", "h.k - k - h.s - k - h.k - k - h.s - k -"],16,4,"4/4"),{meterLabel:"4/4",bpm:90,pattern:"p. 63–64: exercício ⑤ da Parte 1 (quatro compassos, chimbal fechado/aberto/com pedal) e a Parte 2, com chimbal em semínimas com staccato e bumbo/caixa em colcheias, como escrito."});
+  applyStudy("m7e1",barsFrom(["hk k k k hk k k k hk k k k hk k k k | RLRLRLRLRLRLRLRL", "hk k k k hk k k k hk k k k hk k k k | RLRLRLRLRLRLRLRL", "hk k k k hk k k k hk k k k hk k k k | RRLLRRLLRRLLRRLL", "hk k k k hk k k k hk k k k hk k k k | RRLLRRLLRRLLRRLL"],16,4,"4/4"),{meterLabel:"4/4",bpm:90,pattern:"p. 65: padrões de pedal duplo com dedilhado dos pés D/E escrito sob a pauta (DEDE… e DDEE…), chimbal em semínimas e bumbo em semicolcheias, dois compassos por padrão."});
+  applyStudy("m7e2",barsFrom(["hk k k k hk k k k hk k k k hk k k k | RLRRLRLLRLRRLRLL", "hk k k k hk k k k hk k k k hk k k k | RLRRLRLLRLRRLRLL", "hk k k k hk k k k hk k k k hk k k k | RLLRLLRLRLLRLLRL", "hk k k k hk k k k hk k k k hk k k k | RLLRLLRLRLLRLLRL", "hk k k k hk k k k hk k k k hk k k k | RRLRLLRLRRLRLLRL", "hk k k k hk k k k hk k k k hk k k k | RRLRLLRLRRLRLLRL", "hk k k k hk k k k hk k k k hk k k k | RLRLLLRLRLRLLLRL", "hk k k k hk k k k hk k k k hk k k k | RLRLLLRLRLRLLLRL"],16,4,"4/4"),{meterLabel:"4/4",bpm:90,pattern:"p. 65: semicolcheias contínuas de pedal duplo com dedilhado D/E sob a pauta (DEDD EDEE, DEED EDDE, DDED EEDE e a variação final), dois compassos por padrão."});
+  applyStudy("m7e3",barsFrom(["h h hs h h h hs h", "h - hs - h - hs -", "h - h - hs - h -", "h hs h hs h hs h hs", "k k k k k k k k k k k k", "k k k k k k k k k k k k"],8,4,"4/4"),{meterLabel:"4/4",bpm:90,pattern:"p. 66–67: padrões de mãos (chimbal/caixa) e padrões de bumbo em tercinas das Seções 1 e 2, para combinar, como escrito."});
+  applyStudy("m7e4",barsFrom(["h - hs - h - hs -", "h - h - hs - h -", "h - h hs - h h - hs", "h - h hs - h h - hs", "h h h hs h h h hs", "k - k k - k k - k k - k", "k - k k - k k - k k - k", "k - k k - k k - k k - k"],8,4,"4/4"),{meterLabel:"4/4",bpm:90,pattern:"p. 67–68: padrões de mãos em tercinas e a Seção 3, com padrões de bumbo em tercina com pausa no meio, como escrito."});
+})();
+
+/* --- Viradas (p. 81–82): groove + virada, 18 compassos. */
+(function(){
+  applyStudy("m8e1",barsFrom(["chk h hs h hk hk hs h"],8,4,"4/4").concat(barsFrom(["s - s t - t u - u f f - f - - -"],16,4,"4/4")).concat(barsFrom(["chk h hs h hk hk hs h"],8,4,"4/4")).concat(barsFrom(["s t u f s t u f s t u f s t u f"],16,4,"4/4")).concat(barsFrom(["chk h hs h hk hk hs h"],8,4,"4/4")).concat(barsFrom(["f - f - s - s - f - f - s - s -"],16,4,"4/4")).concat(barsFrom(["chk h hs h hk hk hs h"],8,4,"4/4")).concat(barsFrom(["hk h hs h hk hk s - s s - - - - - -"],16,4,"4/4")).concat(barsFrom(["chk h hs h hk hk hs h"],8,4,"4/4")).concat(barsFrom(["hk h hs h s t u f s - - - - - - -"],16,4,"4/4")).concat(barsFrom(["chk h hs h hk hk hs h"],8,4,"4/4")).concat(barsFrom(["hk h - - t u f s t u f s s s s -"],16,4,"4/4")).concat(barsFrom(["chk h hs h hk hk hs h"],8,4,"4/4")).concat(barsFrom(["s s t t u u f f s s t t u u f f"],16,4,"4/4")).concat(barsFrom(["chk h hs h hk hk hs h"],8,4,"4/4")).concat(barsFrom(["f t t t f s s s f t t t f t t t"],16,4,"4/4")).concat(barsFrom(["chk h hs h hk hk hs h"],8,4,"4/4")).concat(barsFrom(["hk h hs h hk hk hs h sf sf sf - sf sf sf -"],16,4,"4/4")),{meterLabel:"4/4",bpm:120,pattern:"p. 81: 18 compassos — um de groove (prato de ataque, chimbal, caixa e bumbo) e um de virada, descendo pelos tons, como escrito. Toque cada virada separadamente até ganhar confiança, depois junte-as em sequência."});
+  applyStudy("m8e2",barsFrom(["chk h hs h hk hk hs h"],8,4,"4/4").concat(barsFrom(["s - s t - t u - u f f - f - - -"],16,4,"4/4")).concat(barsFrom(["chk h hs h hk hk hs h"],8,4,"4/4")).concat(barsFrom(["s t u f s t u f s t u f s t u f"],16,4,"4/4")).concat(barsFrom(["chk h hs h hk hk hs h"],8,4,"4/4")).concat(barsFrom(["f - f - s - s - f - f - s - s -"],16,4,"4/4")).concat(barsFrom(["chk h hs h hk hk hs h"],8,4,"4/4")).concat(barsFrom(["hk h hs h hk hk s - s s - - - - - -"],16,4,"4/4")).concat(barsFrom(["chk h hs h hk hk hs h"],8,4,"4/4")).concat(barsFrom(["hk h hs h s t u f s - - - - - - -"],16,4,"4/4")).concat(barsFrom(["chk h hs h hk hk hs h"],8,4,"4/4")).concat(barsFrom(["hk h - - t u f s t u f s s s s -"],16,4,"4/4")).concat(barsFrom(["chk h hs h hk hk hs h"],8,4,"4/4")).concat(barsFrom(["s s t t u u f f s s t t u u f f"],16,4,"4/4")).concat(barsFrom(["chk h hs h hk hk hs h"],8,4,"4/4")).concat(barsFrom(["f t t t f s s s f t t t f t t t"],16,4,"4/4")).concat(barsFrom(["chk h hs h hk hk hs h"],8,4,"4/4")).concat(barsFrom(["hk h hs h hk hk hs h sf sf sf - sf sf sf -"],16,4,"4/4")),{meterLabel:"4/4",bpm:120,pattern:"p. 82 (Moderate ♩=120): a mesma série de 18 compassos da p. 81, groove alternando com virada, como escrito."});
+  applyStudy("m8e3",barsFrom(["s - s t - t u - u f f - f - - -", "s t u f s t u f s t u f s t u f", "f - f - s - s - f - f - s - s -", "hk h hs h hk hk s - s s - - - - - -", "hk h hs h s t u f s - - - - - - -", "hk h - - t u f s t u f s s s s -", "s s t t u u f f s s t t u u f f", "f t t t f s s s f t t t f t t t", "hk h hs h hk hk hs h sf sf sf - sf sf sf -"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"Viradas das p. 81–82 isoladas, na ordem escrita: descida pelos tons, caixa/surdo, flam e acordes finais."});
+  applyStudy("m8e4",barsFrom(["chk h hs h hk hk hs h", "chk h hs h hk hk hs h", "chk h hs h hk hk hs h", "chk h hs h hk hk hs h", "chk h hs h hk hk hs h", "chk h hs h hk hk hs h", "chk h hs h hk hk hs h", "chk h hs h hk hk hs h", "chk h hs h hk hk hs h", "s - s t - t u - u f f - f - - -", "s t u f s t u f s t u f s t u f", "f - f - s - s - f - f - s - s -", "hk h hs h hk hk s - s s - - - - - -", "hk h hs h s t u f s - - - - - - -", "hk h - - t u f s t u f s s s s -", "s s t t u u f f s s t t u u f f", "f t t t f s s s f t t t f t t t", "hk h hs h hk hk hs h sf sf sf - sf sf sf -"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"Grooves e viradas das p. 81–82 em sequência, sem parar o tempo, como pede a apostila."});
+})();
+
+/* --- Levadas escritas (p. 94, 96, 98, 100 e 102). */
+(function(){
+  applyStudy("blues1",barsFrom(["h.k h h.s h h.k h h.s h", "h.k h h.s h h.k h h.s h", "h.k h h.s h h.k h h.s h", "h.k h h.s h h.k h h.s h"],8,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 94 (Moderate ♩=120), Divisão em Colcheia: compassos 1–4, chimbal com staccato nos tempos, bumbo no 1 e no 3 e caixa no 2 e no 4, como escrito."});
+  applyStudy("blues2",barsFrom(["hk h h hs h h hk h h hs h h", "hk h h hs h h hk h h hs h h", "hk h h hs h h hk h h hs h h", "hk h h hs h h hk h h hs h h"],12,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 94, Tercinas: compassos 5–8, chimbal em tercinas, bumbo no 1 e no 3 e caixa no 2 e no 4, como escrito."});
+  applyStudy("blues3",barsFrom(["r.kp r r.sp r r.kp r r.sp r", "r.kp r r.sp r r.kp r r.sp r", "r.kp r r.sp r r.kp r r.sp r", "r.kp r r.sp r r.kp r r.sp r"],8,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 94, Divisão em Colcheia / Condução / Chimbal com os pés: compassos 9–12, condução em colcheias com staccato, pedal nos tempos, bumbo e caixa, como escrito."});
+  applyStudy("blues4",barsFrom(["rkp r r rsp r r rkp r r rsp r r", "rkp r r rsp r r rkp r r rsp r r", "rkp r r rsp r r rkp r r rsp r r", "rkp r r rsp r r rkp r r rsp r r"],12,4,"4/4").concat(barsFrom(["sf sf sf sf sf sf sf sf s t u f s t u f", "s s s s t t t t u u u u f f f f"],16,4,"4/4")),{meterLabel:"4/4",bpm:120,pattern:"p. 94, Tercina / Condução / Chimbal com os pés (compassos 13–16) e os Fills do fim da página, como escrito."});
+  applyStudy("funk1",barsFrom(["hk p h - hs pT h - hk p h - hs pT h -", "hk p h - hs pT h - hk p h - hs pT h -"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 96 (Moderate ♩=120): linhas 1–2, chimbal em colcheias com o pedal ligado, bumbo no 1 e no 3 e caixa no 2 e no 4, como escrito."});
+  applyStudy("funk2",barsFrom(["hk hp h h hs hpT h h hk hp h h hs hpT h h", "hk hp h h hs hpT h h hk hp h h hs hpT h h"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 96: linhas 3–4, chimbal em semicolcheias com o pedal ligado, como escrito."});
+  applyStudy("funk3",barsFrom(["hk hp h h hs hpT h h hk hp h h hs hpT h h"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 96: linha 5, com a pausa escrita no pedal antes da caixa, como na página."});
+  applyStudy("funk4",barsFrom(["s1 s1 s2 s2 s3 s3 s4 s4 s5 s5 s6 s6 s7 s7 s8 s8"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 96, Fills < fraco–forte: caixa em semicolcheias em crescendo, como escrito."});
+  applyStudy("harpa1",barsFrom(["hkp hs hk hs hkp hs hk hs", "hkp hs hk hs hkp hs hk hs", "hkp hs hk hs hkp hs hk hs", "hkp hs hk hs hkp hs hk hs", "hkp hs hk hs hkp hs hk hs", "hkp hs hk hs hkp hs hk hs", "hkp hs hk hs hkp hs hk hs"],8,4,"2/4").concat(barsFrom(["hk h hs h hs h", "hk h hs h hs h", "hk h hs h hs h", "hk h hs h hs h", "hk h hs h hs h", "hk h hs h hs h"],6,3,"3/4")),{meterLabel:"4/4",bpm:120,pattern:"p. 98 (Moderate ♩=120): Marchinha em 2/4 e Valsa em 3/4, compassos como escritos."});
+  applyStudy("harpa2",barsFrom(["hk h hk hp hk h hs hp", "hk h hk hp hk h hs hp", "hk h hk hp hk h hs hp", "hk h hk hp hk h hs hp", "hk h hk hp hk h hs hp", "hk h hk hp hk h hs hp"],8,4,"4/4").concat(barsFrom(["hk h hs h hk h hs h", "hk h hs h hk h hs h", "hk h hs h hk h hs h", "hk h hs h hk h hs h"],8,4,"4/4")),{meterLabel:"4/4",bpm:120,pattern:"p. 98: Sertanejo e Pop Rock escritos em colcheias, como na página."});
+  applyStudy("harpa3",barsFrom(["hk h hs h hs h", "hk h hs h hs h", "hk h hs h hs h", "hk h hs h hs h", "hk h hs h hs h", "hk h hs h hs h"],6,3,"3/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 98: Valsa em 3/4, bumbo no 1 e caixa nos tempos 2 e 3, como escrito."});
+  applyStudy("harpa4",barsFrom(["hk h hs hk hk h hs h", "hk h hs hk hk h hs h", "hk h hs hk hk h hs h", "hk h hs hk hk h hs h"],8,4,"4/4").concat(barsFrom(["hk h hs hk h hk hs h", "hk h hs hk h hk hs h", "hk h hs hk h hk hs h", "hk h hs hk h hk hs h"],8,4,"4/4")).concat(barsFrom(["hk - - h s - h - hk - - h s - h -", "hk - - h s - h - hk - - h s - h -", "hk - - h s - h - hk - - h s - h -"],16,4,"4/4")),{meterLabel:"4/4",bpm:120,pattern:"p. 98: Balada, Ritmo Jovem e Levada de Blues Rock, como escritos."});
+  applyStudy("samba1",barsFrom(["hk - hp - hk - hsp -", "hk - hp - hk - hsp -"],8,2,"2/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 100 (Moderate ♩=120): exercícios 1–2 em 2/4, para repetir 10x, como escrito."});
+  applyStudy("samba2",barsFrom(["hk - hp - hk - hsp -", "hk - hp - hk - hsp -"],8,2,"2/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 100: exercícios 3–4 em 2/4, repetir 10x, como escrito."});
+  applyStudy("samba3",barsFrom(["hk - hp - hk - hsp -"],8,2,"2/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 100: exercício 5 — depois refazer os exercícios com caixa, repetir 10x, como escrito."});
+  applyStudy("samba4",barsFrom(["rk - rp - rk - rsp -", "rk - rp - rk - rsp -", "rk - rp - rk - rsp -"],8,2,"2/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 100: exercícios 6–8 usando divisões de colcheia no aro da caixa (condução), repetir 10x, como escrito."});
+  applyStudy("sert1",barsFrom(["hk h hk hp hk h hs hp", "hk h hk hp hk h hs hp", "hk h hk hp hk h hs hp", "hk h hk hp hk h hs hp", "hk h hk hp hk h hs hp", "hk h hk hp hk h hs hp"],8,4,"4/4").concat(barsFrom(["hk h h h hk h hs h", "hk h h h hk h hs h"],8,4,"4/4")),{meterLabel:"4/4",bpm:120,pattern:"Sertanejo escrito nas p. 98 e 102 (Moderate ♩=120), em colcheias, como na apostila."});
+  applyStudy("sert2",barsFrom(["hk h hk hp h hk hs hp", "hk h hk hp h hk hs hp", "hk h hk hp h hk hs hp", "hk h hk hp h hk hs hp", "hk h hk hp h hk hs hp", "hk h hk hp h hk hs hp"],8,4,"4/4").concat(barsFrom(["hk h h h h h h h hk h h h hs h h h", "hk h h h h h h h hk h h h hs h h h"],16,4,"4/4")),{meterLabel:"4/4",bpm:120,pattern:"Sertanejo 2 da p. 98 e as linhas 3–4 da p. 102, como escritos."});
+  applyStudy("sert3",barsFrom(["hk h h h h h h h hk h h h hs h h h", "hk h h h h h h h hk h h h hs h h h"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 102: linhas 5–6 do sertanejo em semicolcheias, como escritas."});
+  applyStudy("sert4",barsFrom(["hk h h h h h h h hk h h h hs h h h", "hk h h h h h h h hk h h h hs h h h"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 102: linhas 7–8 do sertanejo em semicolcheias, como escritas."});
+  applyStudy("rock1",barsFrom(["hk h hs h hk h hs h", "hk h hs h hk h hs h", "hk h hs h hk h hs h", "hk h hs h hk h hs h"],8,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 98: Pop Rock escrito em colcheias, como na página."});
+  applyStudy("rock2",barsFrom(["hk h hs hk hk h hs h", "hk h hs hk hk h hs h", "hk h hs hk hk h hs h", "hk h hs hk hk h hs h"],8,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 98: Balada escrita em colcheias, como na página."});
+  applyStudy("rock3",barsFrom(["hk h hs hk h hk hs h", "hk h hs hk h hk hs h", "hk h hs hk h hk hs h", "hk h hs hk h hk hs h"],8,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"p. 98: Ritmo Jovem escrito em colcheias, como na página."});
+  applyStudy("rock4",barsFrom(["hk - - h s - h - hk - - h s - h -", "hk - - h s - h - hk - - h s - h -", "hk - - h s - h - hk - - h s - h -"],16,4,"4/4").concat(barsFrom(["s s s s t t t t u u u u f f f f"],16,4,"4/4")),{meterLabel:"4/4",bpm:120,pattern:"p. 98: Levada de Blues Rock e os Fills do fim da página, como escritos."});
+})();
+
+/* ===== Conferência com as partituras do método (PDF, 104 págs.) =====
+   Transcritos compasso a compasso, com peças, valores, acentos, ghost
+   notes, aberturas, dinâmicas, ligaduras (sem novo ataque), flam (nota
+   de graça audível) e staccato (som curto/abafado) como escritos:
+   p. 7–9, 11–13, módulo 2 (p. 15–24), tercinas/sextinas/duplas
+   (p. 30–36), paradiddle groove (p. 38–41 e 52), preparatórios de
+   ghost notes (p. 53–61), pedal simples e duplo (p. 62–68),
+   combinatórios 1A–3B (p. 73–77), viradas (p. 81–82), Pozzoli
+   Série 1 (p. 84) e notação antiga (p. 85–91, 294 exercícios), e as
+   levadas escritas das p. 94, 96, 98, 100 e 102.
+   Os 40 rudimentos não têm partitura na apostila, só descrição —
+   isso está dito na tela de cada um.
+   meter = fórmula de compasso da partitura; written = andamento escrito. */
+var SCORE_CHECK={
+ m1e2:{note:"Transcrito integralmente da p. 7: 51 compassos em 4/4, Moderate ♩=120 (compassos 3–10 vazios na página, como escrito)."},
+ m1e3:{meter:[2,4],written:120,note:"Transcrito integralmente da p. 8: 21 compassos em 2/4, Moderate ♩=120, semicolcheias de chimbal com caixa e bumbo variando compasso a compasso."},
+ m1e4:{written:120,note:"Transcrito integralmente da p. 9: 11 sistemas em 4/4, Moderate ♩=120, frases com flam descendo caixa → tom 1 → tom 2 → surdo. A nota de graça do flam soa antes da principal, com a mão indicada."},
+ m1e5:{meter:[2,4],written:120,note:"Transcrito da p. 11: dois compassos de 2/4 por valor (semibreve à semifusa), Moderate ♩=120. A leitura mista do fim da página não está incluída."},
+ m1e6:{written:120,note:"Transcrito da p. 12: exercícios 01, 02 e 03, 16 compassos cada, Moderate ♩=120, com a série de 16 padrões de bumbo como escrita."},
+ m1e7:{written:120,note:"Transcrito integralmente da p. 13: exercícios 01 a 04, quatro compassos cada, Moderate ♩=120, com o staccato das notas pontuadas (som curto/abafado e ponto na partitura)."},
+ m2e1:{meter:[4,4],written:120,note:"Transcrito integralmente da p. 15: exercícios 01, 02 e 03, dois compassos cada, em 4/4, Moderate ♩=120."},
+ m2e2:{meter:[4,4],written:120,note:"Transcrito integralmente da p. 16: 9 linhas em 4/4, Moderate ♩=120, semicolcheias de caixa com pedal e acentos mudando de posição, inclusive os duplos."},
+ m2e3:{meter:[4,4],written:120,note:"Transcrito integralmente da p. 17: 18 compassos em 4/4, Moderate ♩=120, motivos de bumbo com chimbal em semínimas, colcheias e semicolcheias."},
+ m2e4:{meter:[4,4],written:120,note:"Transcrito integralmente da p. 18: 15 compassos mais o estudo final de 2 compassos, em 4/4, Moderate ♩=120."},
+ m2e5:{meter:[4,4],written:120,note:"Transcrito integralmente da p. 19: 10 compassos em 4/4, Moderate ♩=120, com a ligadura do pedal entre compassos sem novo ataque."},
+ m2e6:{meter:[4,4],written:120,note:"Transcrito integralmente da p. 20: 6 compassos em 4/4, Moderate ♩=120, com a ligadura do pedal escrita."},
+ m2e7:{meter:[4,4],written:120,note:"Transcrito integralmente da p. 21: 5 compassos em 4/4, Moderate ♩=120, com as ligaduras de chimbal e pedal sem novo ataque."},
+ m2e8:{meter:[4,4],written:120,note:"Transcrito integralmente da p. 22: 18 compassos em 4/4, Moderate ♩=120, chimbal em semicolcheias e prato de ataque nos compassos pares."},
+ m2e9:{meter:[4,4],written:120,note:"Transcrito integralmente da p. 23: 9 compassos em 4/4, Moderate ♩=120, chimbal em semicolcheias com o bumbo variando."},
+ m2e10:{meter:[4,4],written:120,note:"Transcrito integralmente da p. 24: 16 compassos em 4/4, Moderate ♩=120, caixa/pedal em semínimas e depois pedal em semicolcheias."},
+ m3e1:{meter:[4,4],written:120,note:"Transcrito integralmente da p. 30: 18 compassos em 4/4, Moderate ♩=120, tercinas de chimbal com caixa e bumbo variando compasso a compasso."},
+ m3e2:{meter:[4,4],written:120,note:"Transcrito integralmente da p. 31: 8 compassos em 4/4, Moderate ♩=120, tercinas de semínimas entre caixa, pedal, chimbal e bumbo."},
+ m3e3:{meter:[4,4],written:100,note:"Transcrito da p. 32, Moderate ♩=100: groove em sextinas, fills em sextina e a linha de mãos D EE DD E com acentos, na ordem da página."},
+ m3e4:{meter:[4,4],written:120,note:"Transcrito da p. 33, Moderate ♩=120: DEDEDE… e DDEEDDEE… descendo pelos tambores e os grooves 3–9, com a observação semicolcheia (DE) / fusa (DDEE)."},
+ m3e5:{meter:[4,4],written:100,note:"Transcrito da p. 34, Moderate ♩=100: grooves com duplas, sextinas, noninas e tercinas com acentos simples e duplos, compassos 1–8."},
+ m3e6:{meter:[4,4],written:90,note:"Transcrito da p. 35, Moderate ♩=90: tercinas, sextinas e noninas combinadas nos 3 compassos escritos."},
+ m3e7:{note:"Transcrito da p. 36: paradiddle-diddle D E D D E E com acento por grupo, acelerando de colcheias a fusas."},
+ m4e1:{meter:[4,4],written:120,note:"Transcrito integralmente da p. 38, Moderate ♩=120: dedilhado, EX 01, EX 02 e variações em sextinas/semicolcheias com o dedilhado escrito."},
+ m4e2:{meter:[4,4],written:120,note:"Transcrito da p. 39, Moderate ♩=120: dedilhado DEDD EDEE, 7 compassos de groove como escritos."},
+ m4e3:{written:120,note:"Transcrito da p. 40, Moderate ♩=120: dedilhado DEDD EDDE, 7 compassos de groove como escritos."},
+ m4e4:{meter:[4,4],written:120,note:"Transcrito da p. 41, Moderate ♩=120: dedilhado DEED EDDE, 7 compassos e os fills em tercinas/sextinas do fim da página."},
+ m4t1:{note:"Partitura da apostila (p. 42, técnica ①): um compasso de semicolcheias, acento (>) no primeiro D de cada grupo, bumbo no 1 e no 3, caixa no 2 e no 4."},
+ m4t2:{note:"Partitura da apostila (p. 42): D na condução (com notas fantasmas entre parênteses), E no chimbal, acento no primeiro D de cada grupo."},
+ m4t3:{note:"Partitura da apostila (p. 42): D no chimbal, E com notas fantasmas na caixa, caixa acentuada no 2 e no 4."},
+ m4t4:{note:"Partitura da apostila (p. 42–43): D na condução, E fantasma na caixa e pé esquerdo no chimbal nas cabeças dos tempos."},
+ m4t5:{note:"Partitura da apostila (p. 43): D na condução, E fantasma na caixa e pé esquerdo no chimbal nos contratempos."},
+ m4e5:{note:"Apostila p. 48–51: o 7/8 explicado passo a passo (7 colcheias, 14 semicolcheias, mãos alternadas no chimbal) antes de aplicar o paradiddle groove."},
+ m4e6:{note:"Apostila p. 51: três linhas de variações de bumbo em 7/8 para sentir o compasso antes do paradiddle groove."},
+ m4e7:{meter:[4,4],written:120,note:"Transcrito da p. 52, Moderate ♩=120: frases e improvisações escritas, na ordem da página."},
+ m5e3:{note:"Aplicação em groove. Os preparatórios 1–16 estão no exercício “Preparatórios 1–16” (80 compassos), com os pés de cada um transcritos das p. 53–61."},
+ m5e4:{note:"Aplicação em virada. Ver “Preparatórios 1–16” para o estudo completo das p. 53–61."},
+ m6e1:{note:"Transcrito das p. 62–64, Parte 1, exercício ①: quatro compassos com repetição, chimbal fechado/aberto/com pedal."},
+ m6e2:{note:"Transcrito das p. 62–64, Parte 1, exercício ②: quatro compassos com repetição, como escrito."},
+ m6e3:{note:"Transcrito das p. 62–64, Parte 1, exercício ③: quatro compassos com repetição, como escrito."},
+ m6e4:{note:"Transcrito das p. 63–64, Parte 1, exercício ④: quatro compassos com repetição, como escrito."},
+ m6e5:{note:"Transcrito das p. 63–64: exercício ⑤ da Parte 1 e a Parte 2 com chimbal em semínimas com staccato."},
+ m7e1:{note:"Transcrito da p. 65: padrões de pedal duplo DEDE… e DDEE… com dedilhado dos pés D/E sob a pauta."},
+ m7e2:{note:"Transcrito da p. 65: semicolcheias contínuas de pedal duplo com dedilhado D/E sob a pauta."},
+ m7e3:{note:"Transcrito das p. 66–67: padrões de mãos e de bumbo em tercinas das Seções 1 e 2, para combinar."},
+ m7e4:{note:"Transcrito das p. 67–68: padrões de mãos em tercinas e a Seção 3 de bumbo em tercina com pausa."},
+ m7e7:{note:"As combinações completas 1A–3B, com as 8 variações de bumbo cada, estão nos exercícios “Combinatórios 1A” a “3B” logo abaixo (p. 73–77)."},
+ m7e8:{note:"Ver “Combinatórios 1A” a “3B” para as 8 variações de cada combinação, na ordem escrita."},
+ m7e9:{note:"Apostila p. 72–73: aplicações da independência da mão direita — variações na condução, fills sem interromper o ritmo e linha de percussão (cowbell/pandeiro) com a mão direita."},
+ m7e10:{note:"Apostila p. 78–80: seis exercícios de dois compassos em tercinas com dedilhado D/E e acentos; primeiro os D na caixa, depois os D viram pé direito. Comece a 60 BPM, objetivo perto de 160."},
+ m8e1:{meter:[2,4],written:120,note:"Transcrito integralmente da p. 81: 18 compassos alternando groove e virada, como escrito."},
+ m8e2:{meter:[2,4],written:120,note:"Transcrito integralmente da p. 82, Moderate ♩=120: 18 compassos alternando groove e virada, como escrito."},
+ m8e3:{meter:[2,4],note:"Viradas das p. 81–82 isoladas, na ordem escrita."},
+ m8e4:{meter:[2,4],note:"Grooves e viradas das p. 81–82 em sequência, sem parar o tempo."},
+ m9e1:{note:"Transcrito integralmente da p. 84: Série 1 com 71 compassos (1–19 em 2/4, 20–44 em 3/4, 45–71 em 4/4)."},
+ m9e2:{note:"Apostila p. 83–91: este loop isola o 2 contra 3 citado nos objetivos. As séries de leitura das p. 85–91 estão transcritas nota a nota nos exercícios “Pozzoli · notação antiga” abaixo."},
+ m9e3:{note:"Apostila p. 83–91: este loop isola o 3 contra 4 citado nos objetivos. As séries das p. 85–91 estão nos exercícios “Pozzoli · notação antiga” abaixo."},
+ m9e4:{note:"Apostila p. 83: “aplicação prática em grooves usando as polirritmias estudadas”. O loop aplica o 3 sobre o groove."},
+ m9e5:{note:"As séries em notação antiga das p. 85–91 (294 exercícios numerados em 2/4, 3/4 e 4/4) estão transcritas nota a nota nos exercícios “Pozzoli · notação antiga, p. 85” a “p. 91” logo abaixo. Este loop isola o conceito de acento deslocado."},
+ blues1:{written:120,note:"Transcrito da p. 94, Moderate ♩=120, Divisão em Colcheia: compassos 1–4 com staccato nos tempos."},
+ blues2:{written:120,note:"Transcrito da p. 94, Tercinas: compassos 5–8, como escritos."},
+ blues3:{written:120,note:"Transcrito da p. 94, Divisão em Colcheia / Condução / Chimbal com os pés: compassos 9–12."},
+ blues4:{written:120,note:"Transcrito da p. 94, Tercina / Condução / Chimbal com os pés (13–16) e os Fills."},
+ funk1:{written:120,note:"Transcrito da p. 96, Moderate ♩=120: linhas 1–2 com o pedal ligado."},
+ funk2:{written:120,note:"Transcrito da p. 96: linhas 3–4 em semicolcheias com o pedal ligado."},
+ funk3:{written:120,note:"Transcrito da p. 96: linha 5, com a pausa escrita no pedal."},
+ funk4:{written:120,note:"Transcrito da p. 96, Fills < fraco–forte: crescendo de caixa em semicolcheias."},
+ harpa1:{written:120,note:"Transcrito da p. 98, Moderate ♩=120: Marchinha em 2/4 e Valsa em 3/4."},
+ harpa2:{written:120,note:"Transcrito da p. 98: Sertanejo e Pop Rock em colcheias."},
+ harpa3:{written:120,note:"Transcrito da p. 98: Valsa em 3/4, como escrita."},
+ harpa4:{written:120,note:"Transcrito da p. 98: Balada, Ritmo Jovem e Levada de Blues Rock."},
+ samba1:{meter:[2,4],written:120,note:"Transcrito da p. 100, Moderate ♩=120: exercícios 1–2 em 2/4, repetir 10x."},
+ samba2:{meter:[2,4],written:120,note:"Transcrito da p. 100: exercícios 3–4 em 2/4, repetir 10x."},
+ samba3:{meter:[2,4],written:120,note:"Transcrito da p. 100: exercício 5, refazer com caixa, repetir 10x."},
+ samba4:{meter:[2,4],written:120,note:"Transcrito da p. 100: exercícios 6–8 com divisões de colcheia no aro da caixa, repetir 10x."},
+ sert1:{written:120,note:"Transcrito das p. 98 e 102, Moderate ♩=120: Sertanejo em colcheias."},
+ sert2:{written:120,note:"Transcrito das p. 98 e 102: Sertanejo 2 e linhas 3–4."},
+ sert3:{written:120,note:"Transcrito da p. 102: linhas 5–6 em semicolcheias."},
+ sert4:{written:120,note:"Transcrito da p. 102: linhas 7–8 em semicolcheias."},
+ rock1:{note:"Transcrito da p. 98: Pop Rock em colcheias."},
+ rock2:{note:"Transcrito da p. 98: Balada em colcheias."},
+ rock3:{note:"Transcrito da p. 98: Ritmo Jovem em colcheias."},
+ rock4:{note:"Transcrito da p. 98: Levada de Blues Rock e Fills."},
+ m1e1:{note:"Conferido na p. 6: legenda das peças e os dois primeiros compassos escritos."},
+ m2e0:{note:"A apostila traz a tabela de dinâmicas em texto (p. 14), sem partitura para este exercício; o loop aplica a escala pp–ff na caixa."},
+ m5e1:{note:"Conferido na p. 53 (exercício ②, f pp pp pp)."},
+ m5e2:{note:"Conferido na p. 53 (preparatório 1, mãos alternadas com acentos)."},
+ m7e5:{note:"Conferido nas p. 69–70 (o = abrir, + = fechar; 10 exercícios)."},
+ m7e6:{note:"Conferido na p. 71 (acentos na condução em 2/4)."}
+};
+/* Os 40 rudimentos não têm partitura na apostila (p. 25–29): só nome,
+   descrição e uso, com dedilhado escrito em alguns. O padrão tocado
+   segue a descrição de cada um; o Six Stroke Roll segue o dedilhado
+   do método (R R L L R L). */
+for(var ri=1;ri<=40;ri++)
+  SCORE_CHECK["rud"+ri]={note:"Sem partitura na apostila (p. 25–29): padrão montado da descrição textual do rudimento."};
 </script>
 <script>
 /* ================= INTERFACE + ÁUDIO ================= */
@@ -1042,11 +1670,19 @@ function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f
 
 var flat=[];
 MODULES.forEach(function(m){m.exercises.forEach(function(e){e.module=m;flat.push(e);});});
+flat.forEach(function(e){
+  var c=SCORE_CHECK[e.id];if(!c)return;
+  if(c.meter)e.meter=c.meter;
+  if(c.written)e.writtenBpm=c.written;
+  if(c.note)e.scoreNote=c.note;
+});
 var done=new Set();
 var current=flat[0], bpm=current.bpm;
 var loopOn=true,countOn=true,metroOn=false,scoreOn=true;
+var studyMode="full",gridBar=0;
 var openModules=new Set([MODULES[0].id]);
 
+function stick(ch){return ch==="R"?"D":ch==="L"?"E":ch;}
 var PIECE_LABEL={crash:"Crash",ride:"Condução",hat:"Chimbal",hatOpen:"Ch. aberto",
   tom1:"Tom 1",tom2:"Tom 2",floor:"Surdo",snare:"Caixa",kick:"Bumbo",hatPedal:"Pé chimbal"};
 var PIECE_ORDER=["crash","ride","hat","hatOpen","tom1","tom2","floor","snare","kick","hatPedal"];
@@ -1132,7 +1768,9 @@ function variation(piece){
   return {pitch:1+(rnd(1)-.5)*.014, gain:1+(rnd(2)-.5)*.08,
           tone:1+(rnd(3)-.5)*.12, off:rnd(4)*1.8};
 }
+var decayScale=1; /* <1 no staccato: decaimento curto/abafado */
 function env(g,t,peak,decay,attack){
+  decay*=decayScale;
   peak=Math.max(peak,0.0002);
   g.gain.setValueAtTime(0.0001,t);
   g.gain.exponentialRampToValueAtTime(peak,t+(attack||0.002));
@@ -1141,6 +1779,7 @@ function env(g,t,peak,decay,attack){
   g.gain.exponentialRampToValueAtTime(0.0001,t+decay);
 }
 function out(node,verb,pan){
+  if(decayScale<1)verb*=0.35;
   var dest=node;
   if(pan&&AC.createStereoPanner){
     var p=AC.createStereoPanner();p.pan.value=pan;
@@ -1162,7 +1801,7 @@ function noiseVoice(t,o){
   f.Q.value=o.q||0.8;
   var g=AC.createGain();env(g,t,o.peak,o.decay,o.attack);
   s.connect(f);f.connect(g);out(g,o.verb||0,o.pan||0);
-  s.start(t,o.off||0);s.stop(t+o.decay+0.08);
+  s.start(t,o.off||0);s.stop(t+o.decay*decayScale+0.08);
   return g;
 }
 /* voz tonal (corpo, modos da pele, parciais de prato) */
@@ -1233,6 +1872,7 @@ function playSnare(t,v){
 }
 function playHat(t,v,open){
   var piece=open?"hatOpen":"hat",vr=variation(piece),pan=PAN[piece],amp=v*vr.gain;
+  openHatVoices=openHatVoices.filter(function(voice){return voice.until>t-1;});
   if(!open)chokeOpenHats(t); /* fechar corta a abertura anterior */
   var decay=open?0.85+v*0.55:0.045+v*0.045;
   var gains=[];
@@ -1303,7 +1943,9 @@ function playClick(t,accent){
     decay:0.06,pan:0});
   toneVoice(t,{freq:f*2.76,peak:accent?0.045:0.03,decay:0.03,pan:0});
 }
-function playPiece(piece,t,v){
+function playPiece(piece,t,v,opts){
+  var prevScale=decayScale;
+  decayScale=(opts&&opts.staccato)?0.32:1;
   switch(piece){
     case "kick":playKick(t,v);break;
     case "snare":playSnare(t,v);break;
@@ -1316,8 +1958,44 @@ function playPiece(piece,t,v){
     case "tom2":playTom(t,v,147,"tom2");break;
     case "floor":playTom(t,v,104,"floor");break;
   }
+  decayScale=prevScale;
 }
 function visualPiece(piece){return piece==="hatOpen"?"hat":piece;}
+
+/* ---------- estudo completo x padrão-base ---------- */
+function barAt(step){
+  if(!current.barMap)return null;
+  var bm=current.barMap;
+  for(var i=bm.length-1;i>=0;i--)if(step>=bm[i].start)return bm[i];
+  return bm[0];
+}
+function setPatternMode(mode){
+  studyMode=mode;
+  var src=(mode==="full"&&current.full)?current.full:current.base;
+  if(!src)return;
+  current.steps=src.steps;current.beats=src.beats;current.tracks=src.tracks;
+  current.hands=src.hands;current.grace=src.grace||[];current.staccato=src.staccato||[];
+  current.barMap=src.barMap||null;current.meterLabel=src.meterLabel||null;
+  gridBar=0;
+}
+function updateBarIndicator(step){
+  var el=$("barIndicator");
+  if(current.barMap&&current.barMap.length>1){
+    var b=barAt(step||0);
+    el.textContent="Compasso "+(b.index+1)+"/"+current.barMap.length+" · "+b.label;
+    el.classList.add("show");
+  }else{
+    el.textContent="";el.classList.remove("show");
+  }
+  var tgl=$("tglStudy");
+  if(current.full){
+    tgl.style.display="";
+    tgl.textContent=studyMode==="full"
+      ?"Estudo completo ("+current.studyBars+" compassos)"
+      :"Só padrão-base";
+    tgl.setAttribute("aria-pressed",studyMode==="full"?"true":"false");
+  }else tgl.style.display="none";
+}
 
 /* ---------- sequenciador ---------- */
 var playing=false,timer=null,raf=null,nextStep=0,nextTime=0,pausedStep=0;
@@ -1326,14 +2004,20 @@ var scoreLayout=null;
 var hitTimers={};
 
 function stepDur(){return (60/bpm)*(current.beats/current.steps);}
-function beatCount(){return current.beats<=4?Math.ceil(current.beats):4;}
+function beatsPerBar(){
+  if(current.barMap&&current.barMap.length)return current.barMap[0].beats;
+  return scoreMeter(current).beats;
+}
+function beatCount(){return Math.max(1,Math.round(beatsPerBar()));}
 
 function scheduleStep(step,time){
   var pieces=[],hand=current.hands?current.hands[step]:".";
   PIECE_ORDER.forEach(function(p){
     var tr=current.tracks[p];if(!tr)return;
     var v=velOf(tr[step]);if(v<=0)return;
-    playPiece(p,time,v);
+    var stacc=(current.staccato||[]).some(function(st){
+      return st.s===step&&st.p===p;});
+    playPiece(p,time,v,stacc?{staccato:true}:null);
     pieces.push(visualPiece(p));
     if(p==="kick"||p==="hatPedal")hand=hand==="."?"F":hand;
   });
@@ -1342,11 +2026,16 @@ function scheduleStep(step,time){
     playPiece(g.p,time+g.off,g.v);
     visualQueue.push({time:time+g.off,pieces:[visualPiece(g.p)],hand:g.h});
   });
-  var beatPos=step*current.beats/current.steps;
+  var bar=barAt(step),beatPos,barBeats;
+  if(bar){
+    beatPos=(step-bar.start)/(bar.steps/bar.beats);barBeats=bar.beats;
+  }else{
+    beatPos=step*current.beats/current.steps;barBeats=beatCount();
+  }
   var isBeat=Math.abs(beatPos-Math.round(beatPos))<0.001;
-  if(isBeat&&metroOn)playClick(time,Math.round(beatPos)%4===0);
+  if(isBeat&&metroOn)playClick(time,Math.round(beatPos)%Math.round(barBeats)===0);
   visualQueue.push({time:time,step:step,pieces:pieces,hand:hand,
-    beat:isBeat?Math.round(beatPos)%beatCount():-1,hideCount:true});
+    beat:isBeat?Math.round(beatPos)%Math.round(barBeats):-1,hideCount:true});
 }
 function schedulerTick(){
   while(nextTime<AC.currentTime+0.15){
@@ -1377,6 +2066,11 @@ function flashPiece(p){
 }
 var lastStepEl=[];
 function highlightStep(step){
+  updateBarIndicator(step);
+  if(current.barMap&&current.steps>64){
+    var b=barAt(step);
+    if(b&&b.index!==gridBar){gridBar=b.index;renderGrid();}
+  }
   lastStepEl.forEach(function(c){c.classList.remove("now");});
   lastStepEl=Array.prototype.slice.call(
     document.querySelectorAll('.cell[data-step="'+step+'"]'));
@@ -1405,6 +2099,9 @@ function highlightScore(step){
     var cx=p.x*scale;
     if(cx<sc.scrollLeft+36||cx>sc.scrollLeft+sc.clientWidth-36)
       sc.scrollLeft=Math.max(0,cx-70);
+    var cy=p.rowY*scale;
+    if(cy<sc.scrollTop+10||cy>sc.scrollTop+sc.clientHeight-90)
+      sc.scrollTop=Math.max(0,cy-30);
   }
 }
 function clearHighlights(){
@@ -1467,7 +2164,10 @@ function startPlayback(){
 function pausePlayback(){
   playing=false;
   clearInterval(timer);cancelAnimationFrame(raf);
-  pausedStep=nextStep>=current.steps?0:nextStep;
+  var pending=visualQueue.filter(function(ev){return ev.step!==undefined;});
+  pausedStep=pending.length?pending[0].step
+    :(nextStep>=current.steps?0:nextStep);
+  countLeft=0;
   visualQueue=[];
   if(master&&AC)master.gain.setTargetAtTime(0.0001,AC.currentTime,.015);
   clearHighlights();setPlayIcon();
@@ -1493,10 +2193,13 @@ document.addEventListener("visibilitychange",function(){
    inferior e pedal do chimbal abaixo da pauta. Pratos têm cabeça em ×.
    Voz superior (mãos e pratos) com hastes para cima; voz inferior
    (bumbo e pé do chimbal) com hastes para baixo.                        */
-var SCORE_POS={crash:12,hat:10,hatOpen:10,ride:8,tom1:7,tom2:6,
+var SCORE_POS={crash:12,ride:11,hat:9,hatOpen:9,tom1:7,tom2:6,
   snare:5,floor:3,kick:1,hatPedal:-2};
 var SCORE_UPPER={crash:1,ride:1,hat:1,hatOpen:1,tom1:1,tom2:1,floor:1,snare:1};
 function scoreMeter(e){
+  if(e.meterLabel)return{beats:e.barMap?e.barMap[0].beats:4,num:0,den:0,label:e.meterLabel};
+  if(e.meter)return{beats:e.meter[0]/(e.meter[1]/4),num:e.meter[0],
+    den:e.meter[1],label:e.meter[0]+"/"+e.meter[1]};
   if(e.id.indexOf("samba")===0)return{beats:2,num:2,den:4,label:"2/4"};
   if(e.beats===3.5)return{beats:3.5,num:7,den:8,label:"7/8"};
   if(e.beats===3)return{beats:3,num:3,den:4,label:"3/4"};
@@ -1532,11 +2235,13 @@ function scoreRestSvg(x,y,durBeats){
   if(dotted)s+='<circle class="rest-fill" cx="'+(x+13)+'" cy="'+(y-4)+'" r="2.2"/>';
   return s;
 }
-function scoreHeadSvg(x,y,piece,vel,small){
+function scoreHeadSvg(x,y,piece,ch,small){
   var s="",k=small?0.62:1;
-  var cymbal=piece==="crash"||piece==="ride"||piece==="hat"||
+  /* no método o prato de ataque tem cabeça redonda; chimbal e
+     condução têm cabeça em × */
+  var cymbal=piece==="ride"||piece==="hat"||
     piece==="hatOpen"||piece==="hatPedal";
-  if(vel<=0.3&&!small) /* nota fantasma entre parênteses */
+  if(ch==="g"&&!small) /* nota fantasma entre parênteses */
     s+='<text class="ghost-paren" x="'+(x-13)+'" y="'+(y+6)+
       '" font-size="17" text-anchor="middle">(</text>'+
       '<text class="ghost-paren" x="'+(x+13)+'" y="'+(y+6)+
@@ -1554,54 +2259,101 @@ function scoreHeadSvg(x,y,piece,vel,small){
   return s;
 }
 function renderScore(){
-  var e=current,spb=e.steps/e.beats,meter=scoreMeter(e);
-  var measureSteps=Math.max(1,Math.round(meter.beats*spb));
-  var measures=Math.max(1,Math.ceil(e.steps/measureSteps));
-  var spacing=Math.max(27,Math.min(40,600/measureSteps));
-  var x0=84,width=Math.ceil(x0+measureSteps*spacing+26);
+  var e=current,meter=scoreMeter(e);
+  /* compassos: do estudo transcrito (barMap) ou dividindo o padrão */
+  var bars;
+  if(e.barMap&&e.barMap.length){
+    bars=e.barMap;
+  }else{
+    var spb0=e.steps/e.beats;
+    var ms=Math.max(1,Math.round(meter.beats*spb0));
+    bars=[];
+    for(var bi=0;bi*ms<e.steps;bi++)
+      bars.push({index:bi,start:bi*ms,steps:Math.min(ms,e.steps-bi*ms),
+        beats:meter.beats,label:meter.label});
+    if(!bars.length)bars=[{index:0,start:0,steps:e.steps,beats:e.beats,label:meter.label}];
+  }
+  var measures=bars.length;
+  var maxSteps=Math.max.apply(null,bars.map(function(b){return b.steps;}));
+  var spacing=maxSteps<=4?34:maxSteps<=6?32:maxSteps<=8?30:maxSteps<=12?28:26;
+  var barsPerSystem=measures<=2?measures:
+    maxSteps<=4?6:maxSteps<=8?4:maxSteps<=12?3:2;
+  var systems=Math.ceil(measures/barsPerSystem);
+  var x0=84;
+  var width=x0+26;
+  for(var sy=0;sy<systems;sy++){
+    var sysW=0;
+    for(var sb=sy*barsPerSystem;sb<Math.min(measures,(sy+1)*barsPerSystem);sb++)
+      sysW+=bars[sb].steps*spacing;
+    width=Math.max(width,x0+sysW+26);
+  }
+  width=Math.ceil(width);
   var hasUpper=PIECE_ORDER.some(function(p){return SCORE_UPPER[p]&&e.tracks[p];});
   var hasLower=PIECE_ORDER.some(function(p){return !SCORE_UPPER[p]&&e.tracks[p];});
   var hasCymbal=["crash","ride","hat","hatOpen"].some(function(p){return e.tracks[p];});
   var staffTopBase=hasCymbal?62:44,staffBottomBase=staffTopBase+44;
   var rowH=staffBottomBase+(hasLower?38:24)+(e.hands?24:6);
-  var height=Math.ceil(measures*rowH+(measures-1)*16+6);
-  var displayW=Math.round(Math.max(width,Math.min(720,width*1.18)));
+  var height=Math.ceil(systems*rowH+(systems-1)*16+6);
+  var displayW=Math.round(Math.max(width,Math.min(760,width*1.12)));
   scoreLayout={positions:[],spacing:spacing,rowH:rowH};
   var svg='<svg viewBox="0 0 '+width+' '+height+'" style="width:'+displayW+
     'px" role="img" aria-label="Partitura do exercício '+esc(e.title)+
     ', compasso '+meter.label+'">';
   svg+='<rect id="scoreCursor" x="0" y="0" width="10" height="10" rx="6"/>';
 
-  for(var m=0;m<measures;m++){
-    var start=m*measureSteps,end=Math.min(e.steps,start+measureSteps);
-    var rowY=m*(rowH+16),staffTop=rowY+staffTopBase,staffBottom=rowY+staffBottomBase;
-    var stepX=function(step){return x0+(step-start+0.5)*spacing;};
-    var noteY=function(piece){return staffBottom-SCORE_POS[piece]*5.5;};
-    for(var ps=start;ps<end;ps++)
-      scoreLayout.positions[ps]={x:stepX(ps),rowY:rowY};
-    /* linhas da pauta, clave de percussão e fórmula de compasso */
+  for(var sys=0;sys<systems;sys++){
+    var rowY=sys*(rowH+16),staffTop=rowY+staffTopBase,staffBottom=rowY+staffBottomBase;
+    var sysBars=bars.slice(sys*barsPerSystem,(sys+1)*barsPerSystem);
+    var sysEndX=x0+sysBars.reduce(function(a,b){return a+b.steps*spacing;},0);
     for(var li=0;li<5;li++){
       var ly=staffTop+li*11;
-      svg+='<line class="staff-line" x1="14" y1="'+ly+'" x2="'+(width-14)+
+      svg+='<line class="staff-line" x1="14" y1="'+ly+'" x2="'+(sysEndX+10)+
         '" y2="'+ly+'"/>';
     }
     svg+='<rect class="clef" x="18" y="'+staffTop+'" width="5" height="44"/>'+
       '<rect class="clef" x="27" y="'+staffTop+'" width="5" height="44"/>';
-    if(m===0){
-      var fs=meter.num>9?16:20;
-      svg+='<text class="score-text" x="52" y="'+(staffTop+19)+
-        '" font-size="'+fs+'" font-weight="800" text-anchor="middle">'+meter.num+'</text>'+
-        '<text class="score-text" x="52" y="'+(staffTop+41)+
-        '" font-size="'+fs+'" font-weight="800" text-anchor="middle">'+meter.den+'</text>';
+    /* fórmula de compasso no início do sistema (e quando ela muda) */
+    var lbl=sysBars[0].label||meter.label;
+    var prevLbl=sys>0?(bars[sys*barsPerSystem-1].label||meter.label):null;
+    if(sys===0||lbl!==prevLbl){
+      var parts=String(lbl).split("/");
+      if(parts.length===2){
+        parts[0]=(parts[0].match(/^\d+/)||[parts[0]])[0];
+        parts[1]=(parts[1].match(/^\d+/)||[parts[1]])[0];
+        var fs=+parts[0]>9?16:20;
+        svg+='<text class="score-text" x="52" y="'+(staffTop+19)+
+          '" font-size="'+fs+'" font-weight="800" text-anchor="middle">'+parts[0]+'</text>'+
+          '<text class="score-text" x="52" y="'+(staffTop+41)+
+          '" font-size="'+fs+'" font-weight="800" text-anchor="middle">'+parts[1]+'</text>';
+      }
     }
     svg+='<line class="barline" x1="14" y1="'+staffTop+'" x2="14" y2="'+staffBottom+'"/>';
+    var bx=x0;
+    for(var mIdx=0;mIdx<sysBars.length;mIdx++){
+    var bar=sysBars[mIdx],m=bar.index;
+    var start=bar.start,end=start+bar.steps,measureSteps=bar.steps;
+    var spb=bar.steps/bar.beats;
+    var barW=bar.steps*spacing;
+    var stepX=(function(bx0,st){return function(step){
+      return bx0+(step-st+0.5)*spacing;};})(bx,start);
+    var noteY=function(piece){return staffBottom-SCORE_POS[piece]*5.5;};
+    for(var ps=start;ps<end;ps++)
+      scoreLayout.positions[ps]={x:stepX(ps),rowY:rowY};
+    if(measures>2)
+      svg+='<text class="muted-text" x="'+(bx+3)+'" y="'+(rowY+15)+
+        '" font-size="11" font-weight="800">'+(m+1)+'</text>';
+    if(bar.dyn)
+      svg+='<text class="score-text" x="'+(bx+spacing/2)+'" y="'+
+        (staffBottom+(hasLower?34:24))+
+        '" font-size="13" font-style="italic" font-weight="700"'+
+        ' text-anchor="middle">'+esc(bar.dyn)+'</text>';
     if(m===measures-1){
-      svg+='<line class="barline" x1="'+(width-23)+'" y1="'+staffTop+
-        '" x2="'+(width-23)+'" y2="'+staffBottom+'"/>'+
-        '<rect class="clef" x="'+(width-18)+'" y="'+staffTop+'" width="5" height="44"/>';
+      svg+='<line class="barline" x1="'+(bx+barW+1)+'" y1="'+staffTop+
+        '" x2="'+(bx+barW+1)+'" y2="'+staffBottom+'"/>'+
+        '<rect class="clef" x="'+(bx+barW+6)+'" y="'+staffTop+'" width="5" height="44"/>';
     }else{
-      svg+='<line class="barline" x1="'+(width-14)+'" y1="'+staffTop+
-        '" x2="'+(width-14)+'" y2="'+staffBottom+'"/>';
+      svg+='<line class="barline" x1="'+(bx+barW)+'" y1="'+staffTop+
+        '" x2="'+(bx+barW)+'" y2="'+staffBottom+'"/>';
     }
 
     /* as duas vozes */
@@ -1613,7 +2365,8 @@ function renderScore(){
       if(!pieces.length)return;
       var attacks=[];
       for(var st=start;st<end;st++){
-        var hit=pieces.some(function(p){return velOf(e.tracks[p][st])>0;});
+        var hit=pieces.some(function(p){
+          return velOf(e.tracks[p][st])>0||e.tracks[p][st]==="-";});
         if(hit)attacks.push(st);
       }
       if(!attacks.length)return;
@@ -1625,7 +2378,8 @@ function renderScore(){
         var pcs=[];
         pieces.forEach(function(p){
           var v=velOf(e.tracks[p][step]);
-          if(v>0)pcs.push({piece:p,vel:v});
+          if(v>0||e.tracks[p][step]==="-")
+            pcs.push({piece:p,vel:v,ch:e.tracks[p][step]});
         });
         events.push({type:"note",step:step,dur:dur,pieces:pcs});
         if(dur<gap)events.push({type:"rest",step:step+dur,dur:gap-dur});
@@ -1702,7 +2456,7 @@ function renderScore(){
             boundary=(Math.floor(local/spb)+1)*spb;
           }
           var chunk=Math.min(remaining,Math.max(1,boundary-local));
-          var cx=x0+(local+chunk/2)*spacing+(upper?-9:9);
+          var cx=bx+(local+chunk/2)*spacing+(upper?-9:9);
           svg+=scoreRestSvg(cx,upper?staffTop+22:staffBottom-6,chunk/spb);
           pos+=chunk;remaining-=chunk;
         }
@@ -1714,8 +2468,8 @@ function renderScore(){
           ?Math.max(rowY+16,minY-34)
           :Math.min(rowY+rowH-(e.hands?18:8),maxY+34));
         var title=ev.pieces.map(function(pc){
-          return PIECE_LABEL[pc.piece]+(pc.vel>=0.9?" (acento)":
-            pc.vel<=0.3?" (fantasma)":"");
+          return PIECE_LABEL[pc.piece]+(pc.ch==="A"?" (acento)":
+            pc.ch==="g"?" (fantasma)":"");
         }).join(" + ");
         svg+='<g class="score-note" data-step="'+ev.step+'"><title>'+
           esc(title)+'</title>';
@@ -1736,8 +2490,8 @@ function renderScore(){
         }
         ev.pieces.forEach(function(pc){
           var y=noteY(pc.piece);
-          svg+=scoreHeadSvg(ev.x,y,pc.piece,pc.vel,false);
-          if(pc.vel>=0.9){ /* acento */
+          svg+=scoreHeadSvg(ev.x,y,pc.piece,pc.ch,false);
+          if(pc.ch==="A"){ /* acento escrito */
             var ay;
             if(upper){
               ay=y-15;
@@ -1747,6 +2501,20 @@ function renderScore(){
             }
             svg+='<text class="accent-mark" x="'+ev.x+'" y="'+ay+
               '" font-size="16" text-anchor="middle">&gt;</text>';
+          }
+        });
+        ev.pieces.forEach(function(pc){
+          var y=noteY(pc.piece);
+          var isStacc=(e.staccato||[]).some(function(st){
+            return st.s===ev.step&&st.p===pc.piece;});
+          if(isStacc)
+            svg+='<circle class="rest-fill" cx="'+ev.x+'" cy="'+
+              (upper?y-14:y+16)+'" r="2.4"/>';
+          if(pc.ch==="-"){ /* ligadura vinda da nota anterior */
+            var prevX=ev.x-spacing,arcY=upper?y-10:y+12,dir=upper?-7:7;
+            svg+='<path class="tie" d="M'+(prevX+6)+' '+arcY+
+              ' Q'+((prevX+ev.x)/2)+' '+(arcY+dir)+' '+(ev.x-6)+' '+arcY+
+              '" fill="none"/>';
           }
         });
         if(ev.dotted)
@@ -1764,10 +2532,10 @@ function renderScore(){
         '" x2="'+(gx+4)+'" y2="'+(gy-22)+'"/>'+
         '<line class="stem" x1="'+(gx-2)+'" y1="'+(gy-8)+
         '" x2="'+(gx+10)+'" y2="'+(gy-18)+'"/>'+
-        scoreHeadSvg(gx,gy,g.p,g.v,true)+
+        scoreHeadSvg(gx,gy,g.p,'g',true)+
         '<text class="muted-text" x="'+gx+'" y="'+(gy-27)+
         '" font-size="9" font-weight="800" text-anchor="middle">'+
-        esc(g.h||"")+'</text></g>';
+        esc(stick(g.h||""))+'</text></g>';
     });
 
     /* dedilhado R/L abaixo da pauta */
@@ -1776,13 +2544,15 @@ function renderScore(){
       var stickY=staffBottom+(hasLower?52:38);
       svg+='<text class="muted-text" x="36" y="'+stickY+
         '" font-size="11" font-weight="800" text-anchor="middle">'+
-        (feet?"Pés":"R/L")+'</text>';
+        (feet?"Pés":"D/E")+'</text>';
       for(var hs=start;hs<end&&hs<e.hands.length;hs++){
         var ch=e.hands[hs];
         if(ch===".")continue;
         svg+='<text class="sticking" x="'+stepX(hs)+'" y="'+stickY+
-          '" font-size="12.5" text-anchor="middle">'+esc(ch)+'</text>';
+          '" font-size="12.5" text-anchor="middle">'+esc(stick(ch))+'</text>';
       }
+    }
+    bx+=barW;
     }
   }
   svg+='</svg>';
@@ -1791,35 +2561,45 @@ function renderScore(){
   var sub=scoreSubLabel(e);
   $("scoreInfo").textContent=meter.label+(sub?" · "+sub:"")+
     (measures>1?" · "+measures+" compassos":"")+(e.swing?" · com swing":"");
+  $("scoreScroll").scrollTop=0;
 }
 
 /* ---------- grade do compasso ---------- */
 function countLabel(step){
-  var e=current,spb=e.steps/e.beats;
-  if(e.beats===3.5)return step%2===0?String(step/2+1):"e";
-  var beatPos=step*e.beats/e.steps,within=step%Math.round(spb);
+  var e=current,bar=barAt(step);
+  var spb=bar?bar.steps/bar.beats:e.steps/e.beats;
+  var local=bar?step-bar.start:step;
+  if(e.beats===3.5&&!bar)return step%2===0?String(step/2+1):"e";
+  var beatPos=local/spb,within=local%Math.round(spb);
   if(Math.abs(beatPos-Math.round(beatPos))<0.001)
-    return String((Math.round(beatPos)%4)+1);
+    return String((Math.round(beatPos)%Math.max(1,Math.round(bar?bar.beats:scoreMeter(e).beats)))+1);
   if(Math.abs(spb-4)<0.01)return ["","e","&","a"][within]||"·";
   if(Math.abs(spb-2)<0.01)return "&";
   return "·";
 }
 function renderGrid(){
   var e=current,html="";
-  var dense=e.steps>24;
+  /* estudo longo: a grade mostra só o compasso atual */
+  var rangeStart=0,rangeEnd=e.steps;
+  if(e.barMap&&e.steps>64){
+    var gb=e.barMap[Math.min(gridBar,e.barMap.length-1)];
+    rangeStart=gb.start;rangeEnd=gb.start+gb.steps;
+  }
+  var dense=(rangeEnd-rangeStart)>24;
   function row(label,cellsHtml){
     return '<div class="grid-row"><div class="rlbl">'+esc(label)+
       '</div><div class="cells'+(dense?" dense":"")+'">'+cellsHtml+"</div></div>";
   }
   if(e.hands){
     var hc="";
-    for(var i=0;i<e.steps;i++)
+    for(var i=rangeStart;i<rangeEnd;i++)
       hc+='<div class="cell hand" data-step="'+i+'">'+
-        (e.hands[i]==="."?"":e.hands[i])+"</div>";
+        (e.hands[i]==="."?"":stick(e.hands[i]))+"</div>";
     html+=row(e.handsLabel.indexOf("Pés")===0?"Pés":"Mãos",hc);
   }
   var cc="";
-  for(var j=0;j<e.steps;j++){
+  for(var j=rangeStart;j<rangeEnd;j++){
+    if(dense&&!/^[1-9]$/.test(countLabel(j))){cc+='<div class="cell" data-step="'+j+'"></div>';continue;}
     var beatStart=countLabel(j).match(/^[1-9]$/)&&
       (e.beats===3.5?j%2===0:Math.abs(j*e.beats/e.steps-Math.round(j*e.beats/e.steps))<0.001);
     cc+='<div class="cell'+(beatStart?" beat-start":"")+'" data-step="'+j+'">'+
@@ -1829,10 +2609,11 @@ function renderGrid(){
   PIECE_ORDER.forEach(function(p){
     var tr=e.tracks[p];if(!tr)return;
     var cells="";
-    for(var k=0;k<e.steps;k++){
+    for(var k=rangeStart;k<rangeEnd;k++){
       var v=velOf(tr[k]),dot="";
-      if(v>0){
-        var cls=v>=0.9?"dot accent":v<=0.3?"dot ghost":"dot";
+      if(tr[k]==="-")dot='<span class="tie-cell" title="ligado">–</span>';
+      else if(v>0){
+        var cls=tr[k]==="g"?"dot ghost":v>=0.9?"dot accent":"dot";
         dot='<i class="'+cls+'"></i>';
       }
       cells+='<div class="cell" data-step="'+k+'">'+dot+"</div>";
@@ -1846,8 +2627,10 @@ function renderGrid(){
   else if(Math.abs(spb-3)<.01)sub="tercinas";
   else if(Math.abs(spb-4)<.01)sub="semicolcheias";
   else if(Math.abs(spb-6)<.01)sub="sextinas";
-  var comp=e.beats===3.5?"compasso 7/8":e.beats===3?"compasso 3/4":
-    e.beats>4?"dois ou mais compassos em 4/4":"compasso 4/4";
+  var meter=scoreMeter(e);
+  var bars=e.barMap?e.barMap.length:Math.max(1,Math.round(e.beats/meter.beats));
+  var comp="compasso "+meter.label+(bars>1?" · "+bars+" compassos":"")+
+    (e.barMap&&e.steps>64?" · grade do compasso atual":"");
   $("gridInfo").textContent=comp+(sub?" · "+sub:"")+(e.swing?" · com swing":"");
   var dots="";
   for(var b=0;b<beatCount();b++)dots+="<i></i>";
@@ -1893,12 +2676,16 @@ function renderList(){
       var id=btn.getAttribute("data-module");
       if(openModules.has(id))openModules.delete(id);else openModules.add(id);
       renderList();
+      var again=document.querySelector('.module-head[data-module="'+id+'"]');
+      if(again)again.focus();
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll(".ex-btn"),function(btn){
     btn.addEventListener("click",function(){
       var e=flat.filter(function(x){return x.id===btn.getAttribute("data-ex");})[0];
       selectExercise(e,true);
+      var again=document.querySelector('.ex-btn[data-ex="'+e.id+'"]');
+      if(again&&window.innerWidth>900)again.focus();
     });
   });
 }
@@ -1918,19 +2705,26 @@ function setBpm(v){
 function selectExercise(e,scroll){
   stopPlayback(true);
   current=e;
+  if(!e.base)e.base={steps:e.steps,beats:e.beats,tracks:e.tracks,
+    hands:e.hands,grace:e.grace,barMap:null,meterLabel:null};
+  setPatternMode(e.full?"full":"base");
   openModules.add(e.module.id);
   $("exModule").textContent="Módulo "+e.module.num+" · "+e.module.title;
   $("exTitle").textContent=e.title;
   $("exDesc").textContent=e.desc;
   $("exPattern").innerHTML="<b>Padrão do método:</b> "+esc(e.pattern)+
+    (e.scoreNote?' <span style="color:var(--muted)">'+esc(e.scoreNote)+"</span>":"")+
     ' <span style="color:var(--muted)">A partitura abaixo é gerada deste mesmo padrão que o player toca.</span>';
-  $("bpmSuggested").textContent="sugerido no método: "+e.bpm+" BPM";
+  $("bpmSuggested").textContent=e.writtenBpm
+    ?"na partitura: Moderate ♩="+e.writtenBpm+" · comece devagar"
+    :"sugerido no método: "+e.bpm+" BPM";
   var feet=e.handsLabel.indexOf("Pés")===0;
-  $("pillR").textContent=feet?"R · pé direito":"R · mão direita";
-  $("pillL").textContent=feet?"L · pé esquerdo":"L · mão esquerda";
+  $("pillR").textContent=feet?"D · pé direito":"D · mão direita";
+  $("pillL").textContent=feet?"E · pé esquerdo":"E · mão esquerda";
   setBpm(e.bpm);
   renderGrid();
   renderScore();
+  updateBarIndicator(0);
   updateDoneBtn();
   renderList();
   if(scroll&&window.innerWidth<=900)
@@ -1969,17 +2763,25 @@ function bindToggle(id,get,set){
     set(!get());this.setAttribute("aria-pressed",get()?"true":"false");
   });
 }
-bindToggle("tglLoop",function(){return loopOn;},function(v){loopOn=v;});
+bindToggle("tglLoop",function(){return loopOn;},function(v){loopOn=v;if(v)endTime=0;});
 bindToggle("tglCount",function(){return countOn;},function(v){countOn=v;});
 bindToggle("tglMetro",function(){return metroOn;},function(v){metroOn=v;});
 bindToggle("tglScore",function(){return scoreOn;},function(v){
   scoreOn=v;$("scoreBox").style.display=v?"":"none";
+});
+$("tglStudy").addEventListener("click",function(){
+  if(!current.full)return;
+  stopPlayback(true);
+  setPatternMode(studyMode==="full"?"base":"full");
+  renderGrid();renderScore();updateBarIndicator(0);
 });
 
 /* tocar nas peças do kit */
 Array.prototype.forEach.call(document.querySelectorAll(".piece"),function(el){
   el.setAttribute("tabindex","0");
   el.setAttribute("role","button");
+  var ttl=el.querySelector("title");
+  if(ttl)el.setAttribute("aria-label",ttl.textContent);
   function hit(){
     ensureAudio();
     if(master)master.gain.setTargetAtTime(.92,AC.currentTime,.01);
@@ -1992,14 +2794,21 @@ Array.prototype.forEach.call(document.querySelectorAll(".piece"),function(el){
   });
 });
 document.addEventListener("keydown",function(ev){
-  if(ev.code==="Space"&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){
+  if(ev.code==="Space"&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)&&
+     !(document.activeElement.classList&&document.activeElement.classList.contains("piece"))){
     ev.preventDefault();
     if(playing)pausePlayback();else startPlayback();
   }
 });
 
 $("downloadBtn").addEventListener("click",function(){
-  var html="<!doctype html>\n"+document.documentElement.outerHTML;
+  var clone=document.documentElement.cloneNode(true);
+  ["score","grid","moduleList","beatDots"].forEach(function(id){
+    var el=clone.querySelector("#"+id);if(el)el.innerHTML="";
+  });
+  Array.prototype.forEach.call(clone.querySelectorAll(".hit,.now,.on"),
+    function(el){el.classList.remove("hit","now","on");});
+  var html="<!doctype html>\n"+clone.outerHTML;
   var blob=new Blob([html],{type:"text/html;charset=utf-8"});
   var a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
