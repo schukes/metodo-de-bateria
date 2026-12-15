@@ -92,6 +92,15 @@ main{min-width:0;position:sticky;top:14px}
 .pattern-note{margin:10px 18px 0;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:.9rem;line-height:1.45}
 .pattern-note b{color:var(--accent)}
 
+.piece-map{margin:12px 18px 0;border:1px solid var(--line);border-radius:14px;padding:10px 12px 6px;background:var(--panel2)}
+.piece-map h3{margin:0 0 2px;font-size:1rem;font-weight:900}
+.piece-map p{margin:0 0 4px;color:var(--muted);font-size:.86rem;line-height:1.45}
+.piece-map svg{width:100%;height:auto;display:block}
+.piece-map .pm-line{stroke:var(--muted);stroke-width:1.2;opacity:.85}
+.piece-map .pm-head{fill:var(--ink)}
+.piece-map .pm-x{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.piece-map .pm-stem{stroke:var(--ink);stroke-width:1.8}
+.piece-map text{fill:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700}
 .stage{margin:14px 18px 0;background:radial-gradient(120% 130% at 50% 0%,var(--stage2),var(--stage) 70%);border-radius:16px;padding:6px 6px 2px;position:relative}
 .stage svg{width:100%;height:auto;display:block}
 .piece{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .07s ease}
@@ -216,7 +225,7 @@ footer a{color:var(--teal);font-weight:700}
   main{position:static;order:-1}
   .wrap{padding:14px 10px 34px}
   .player-head{padding:14px 14px 2px}
-  .pattern-note,.stage,.gridbox,.scorebox{margin-left:12px;margin-right:12px}
+  .pattern-note,.piece-map,.stage,.gridbox,.scorebox{margin-left:12px;margin-right:12px}
   .indicators,.controls,.toggles,.player-foot{padding-left:14px;padding-right:14px}
   .grid-row .rlbl{width:56px;font-size:.68rem}
   .cell{height:19px}
@@ -261,6 +270,30 @@ footer a{color:var(--teal);font-weight:700}
           <p id="exDesc"></p>
         </div>
         <div class="pattern-note" id="exPattern"></div>
+
+        <div class="piece-map" id="pieceMap" hidden>
+          <h3>Localização das peças na pauta</h3>
+          <p>Legenda do método (Exercício 1): é nesta posição que cada peça aparece na partitura abaixo e nas dos próximos exercícios.</p>
+          <svg viewBox="0 0 760 162" role="img" aria-label="Legenda da pauta: bumbo na parte inferior, surdo, caixa, tom 2, tom 1, chimbal em x acima da pauta, prato de ataque com cabeça redonda e prato de condução em x acima do chimbal.">
+            <g class="pm-line"><path d="M16 74H744M16 85H744M16 96H744M16 107H744M16 118H744"/></g>
+            <g class="pm-stem"><path d="M86 112V76M176 102V66M266 90V54M356 85V49M446 80V44M626 63V27M716 58V22"/></g>
+            <ellipse class="pm-head" cx="80" cy="112" rx="8" ry="5.6" transform="rotate(-18 80 112)"/>
+            <ellipse class="pm-head" cx="170" cy="102" rx="8" ry="5.6" transform="rotate(-18 170 102)"/>
+            <ellipse class="pm-head" cx="260" cy="90" rx="8" ry="5.6" transform="rotate(-18 260 90)"/>
+            <ellipse class="pm-head" cx="350" cy="85" rx="8" ry="5.6" transform="rotate(-18 350 85)"/>
+            <ellipse class="pm-head" cx="440" cy="80" rx="8" ry="5.6" transform="rotate(-18 440 80)"/>
+            <path class="pm-x" d="M524 63l12 12M536 63l-12 12"/>
+            <ellipse class="pm-head" cx="620" cy="63" rx="8" ry="5.6" transform="rotate(-18 620 63)"/>
+            <path class="pm-x" d="M704 52l12 12M716 52l-12 12"/>
+            <g font-size="14" text-anchor="middle">
+              <text x="80" y="142">Bumbo</text><text x="170" y="142">Surdo</text>
+              <text x="260" y="142">Caixa</text><text x="350" y="142">Tom 2</text>
+              <text x="440" y="142">Tom 1</text><text x="525" y="142">Chimbal</text>
+              <text x="618" y="134">Prato de</text><text x="618" y="151">ataque</text>
+              <text x="708" y="142">Condução</text>
+            </g>
+          </svg>
+        </div>
 
         <div class="stage">
           <svg id="kit" viewBox="0 0 640 372" role="img" aria-label="Bateria desenhada: as peças acendem quando soam. Toque numa peça para ouvir o som dela.">
@@ -422,7 +455,7 @@ footer a{color:var(--teal);font-weight:700}
           </div>
           <div class="score-legend">
             <b>×</b> = chimbal e condução acima da pauta (condução acima do chimbal, como na legenda do método) ·
-            prato de ataque com cabeça redonda acima de todos · <b>( )</b> = nota fantasma ·
+            prato de ataque com cabeça redonda acima da pauta e condução em × acima do chimbal · <b>( )</b> = nota fantasma ·
             <b>&gt;</b> = acento · <b>D/E</b> = mão direita/esquerda (ou pés) · círculo sobre o × = chimbal aberto · arco entre notas = ligadura (sem novo ataque) · ponto sobre a nota = staccato (som curto/abafado) · nota pequena cortada antes da principal = flam (nota de graça).
             Caixa no 3º espaço, tons na parte superior, surdo e bumbo na parte inferior e pedal do chimbal abaixo da pauta.
             No play, a coluna dourada acompanha a nota que está soando.
@@ -521,14 +554,14 @@ var MODULES=[
 {id:"m1",num:1,title:"Fundamentos e Introdução à Partitura",
  intro:"Conceitos básicos de ritmo e tempo, valores das notas, compasso e métrica, leitura rítmica simples e os primeiros exercícios práticos de leitura.",
  exercises:[
-  ex("m1e1","Exercício 1 · Localização das peças",
-   "Identifique onde cada parte da bateria é representada na partitura. Entender isso é essencial para ler e tocar os ritmos corretamente.",
+  ex("m1e1","Exercício 1 · Aprendendo a localização das peças na partitura",
+   "Neste exercício, você vai identificar onde cada parte da bateria (como caixa, bumbo, chimbal, etc.) é representada na partitura. Entender isso é essencial para conseguir ler e tocar os ritmos corretamente.",
    "Na partitura do método (p. 6): chimbal em colcheias contando 1 e 2 e 3 e 4 e, bumbo nos tempos 1 e 3 e caixa no 2 e no 4, por dois compassos. A legenda da página mostra onde cada peça mora na pauta: bumbo abaixo, caixa no 3º espaço, chimbal acima da pauta, condução acima do chimbal, tom 1, tom 2, surdo e prato de ataque com cabeça redonda no topo. Nas linhas seguintes o método varia o bumbo e depois desce pelos tons e surdo.",
    {steps:16,beats:8,bpm:60,t:{hat:"xxxxxxxxxxxxxxxx",kick:"X...X...X...X...",snare:"..X...X...X...X."}}),
   ex("m1e2","Exercício 2 · Iniciação rítmica",
    "Os primeiros passos no universo dos ritmos: contar os tempos e executar batidas simples, desenvolvendo coordenação e senso de tempo.",
-   "Caixa em semínimas (1, 2, 3, 4) com as mãos alternadas R L R L, e bumbo marcando os tempos 1 e 3.",
-   {steps:4,bpm:60,t:{snare:"xxxx",kick:"X.X."},hands:"RLRL"}),
+   "Padrão-base escrito nos compassos 11–16: chimbal em semínimas, bumbo nos tempos 1 e 3 (na grade de colcheias do compasso 2/4) e caixa no contratempo. O estudo completo toca os 51 compassos da página.",
+   {steps:8,beats:2,bpm:120,t:{hat:"x.x.x.x.",kick:"x...x...",snare:"..x...x."}}),
   ex("m1e3","Exercício 3 · Iniciação rítmica — parte 2",
    "Continuidade da introdução aos ritmos, com variações simples usando mãos alternadas e novas figuras rítmicas, para ampliar a percepção e o controle das mãos.",
    "Caixa em colcheias (1 & 2 & 3 & 4 &) com mãos alternadas, chimbal marcando as cabeças dos tempos e bumbo no 1 e no 3.",
@@ -544,15 +577,15 @@ var MODULES=[
      tom1:"..........................xx....",
      tom2:"............................xx..",
      floor:"..............................xx"}}),
-  ex("m1e5","Exercício 5 · Valores musicais",
+  ex("m1e5","Exercício 5 · Aprendendo os valores musicais na bateria",
    "Os valores determinam a duração de cada batida: semibreve (4 tempos), mínima (2), semínima (1), colcheia (½), semicolcheia (¼), fusa e semifusa (valores muito curtos).",
    "Subdivisão crescendo dentro do compasso no chimbal: tempo 1 em semínima, tempo 2 em colcheias, tempos 3 e 4 em semicolcheias, com caixa no 2 e no 4 e bumbo no 1 e no 3.",
    {bpm:60,t:{hat:"x...x.x.xxxxxxxxxxxxxxxx".slice(0,16),snare:"....X.......X...",kick:"X.......X......."},hands:"R...RLRLRLRLRLRL"}),
-  ex("m1e6","Exercício 6 · Semicolcheias — parte 1",
+  ex("m1e6","Exercício 6 · Divisão em semicolcheia — parte 1",
    "Início do estudo da subdivisão em semicolcheias: cada tempo dividido em quatro notas rápidas e iguais (1 e & a). Essencial para ritmos dinâmicos e viradas rápidas. Comece devagar, com metrônomo.",
    "Caixa em semicolcheias contínuas com mãos alternadas, acento na cabeça de cada tempo e bumbo marcando os tempos.",
    {bpm:60,t:{snare:"XxxxXxxxXxxxXxxx",kick:"X...X...X...X..."},hands:"RLRLRLRLRLRLRLRL"}),
-  ex("m1e7","Exercício 7 · Semicolcheias — parte 2 (acentos)",
+  ex("m1e7","Exercício 7 · Divisão em semicolcheia — parte 2",
    "Variações de acentuação dentro da subdivisão: destacar diferentes notas do grupo de quatro cria novas texturas. A clareza é mais importante que a velocidade.",
    "Semicolcheias na caixa com o acento deslocando a cada tempo: primeiro no “1”, depois no “e”, depois no “&” e por fim no “a”. As outras notas ficam suaves.",
    {bpm:60,t:{snare:"Xggg gXgg ggXg gggX".replace(/ /g,""),kick:"X...X...X...X..."},hands:"RLRLRLRLRLRLRLRL"})
@@ -1178,7 +1211,7 @@ function applyStudy(id,bars,opts){
     "k k s s k k t t","k k s s k k f f"],8,4,"4/4");
   bars.forEach(function(b){b.voice="up";});
   applyStudy("m1e1",bars,{meterLabel:"4/4",bpm:60,baseBars:bars.slice(0,2),
-    pattern:"Os 10 compassos escritos na p. 6, contando 1 e 2 e 3 e 4 e: groove de chimbal com bumbo no 1/3 e caixa no 2/4; depois o bumbo dobra, caixa e bumbo dobram juntos, e a frase desce caixa → tom 1 → tom 2 → surdo e bumbo → caixa → bumbo → tom/surdo. A legenda da página mostra onde cada peça mora na pauta — é essa posição que a partitura abaixo usa."});
+    pattern:"Comece pela legenda logo abaixo: bumbo na parte inferior da pauta, surdo, caixa, tom 2 e tom 1 subindo, chimbal em × acima da pauta, prato de ataque com cabeça redonda e prato de condução em × acima do chimbal. Depois vêm os 10 compassos escritos na p. 6, contando 1 e 2 e 3 e 4 e: groove de chimbal com bumbo no 1/3 e caixa no 2/4; o bumbo dobra, caixa e bumbo dobram juntos, e a frase desce caixa → tom 1 → tom 2 → surdo e bumbo → caixa → bumbo → tom/surdo — sempre nas posições da legenda."});
 })();
 
 /* --- Módulo 1, Exercício 2 (p. 7): 51 compassos em 2/4, Moderate ♩=120.
@@ -1197,8 +1230,8 @@ function applyStudy(id,bars,opts){
    .concat(repBars(B({hat:"x.x.x.x.",kick:"x...xx..",snare:"..xx..x."}),5))   /* 39–43 */
    .concat(repBars(B({hat:"xxxxxxxx",kick:"x...xx..",snare:"..xx..x."}),4))   /* 44–47 */
    .concat(repBars(B({hat:"xxxxxxxx",kick:"x..x.x..",snare:"..x...x."}),4));  /* 48–51 */
-  applyStudy("m1e2",bars,{meterLabel:"2/4",bpm:120,
-    pattern:"Estudo completo da p. 7, transcrito compasso a compasso: 51 compassos em 2/4 (Moderate ♩=120). Começa com bumbo, caixa, tom 1 e caixa; surdo e chimbal; os compassos 3–10 estão vazios na página e soam como silêncio. Depois o chimbal entra em semínimas e colcheias, a caixa dobra no tempo 2, o bumbo dobra no tempo 3 e o estudo fecha com bumbo deslocado. Use o botão “Só padrão-base” para repetir só a célula inicial."});
+  applyStudy("m1e2",bars,{meterLabel:"2/4",bpm:120,baseBars:bars.slice(10,16),
+    pattern:"Iniciação rítmica da p. 7, transcrita compasso a compasso: 51 compassos em 2/4 (Moderate ♩=120). Abre com bumbo, caixa, tom 1 e caixa; surdo e chimbal; os compassos 3–10 estão vazios na página e soam como silêncio. A partir do compasso 11 entra o padrão rítmico inicial — chimbal em semínimas, bumbo e caixa — que depois passa a colcheias, dobra a caixa, dobra o bumbo e fecha com o bumbo deslocado. Use o botão “Só padrão-base” para repetir só os compassos 11–16."});
 })();
 
 /* --- Pozzoli, Série 1 (p. 84): 71 compassos de leitura na caixa.
@@ -1305,7 +1338,7 @@ function applyStudy(id,bars,opts){
     if(i===4)for(var e2=0;e2<10;e2++)
       bars8.push(sbar(16,4,"2/4 · c. "+(6+e2)+" (vazio na página)",{}));
   });
-  applyStudy("m1e3",bars8,{meterLabel:"2/4",bpm:120,
+  applyStudy("m1e3",bars8,{meterLabel:"2/4",bpm:120,baseBars:bars8.slice(0,2),
     pattern:"Estudo da p. 8 como escrito: compassos 1–5 com sinal de repetição (cada um toca duas vezes), compassos 6–15 vazios na página (silêncio, para preencher) e compassos 16–20 também com repetição. Chimbal em semicolcheias, caixa no 2 e no 4 e o bumbo variando compasso a compasso. A fórmula escrita é 2/4, mas cada compasso escrito tem 16 semicolcheias (4 tempos) — o player segue o conteúdo escrito."});
   /* p. 9 (m1e4): 11 sistemas em 4/4 — frases com flam descendo
      caixa → tom 1 → tom 2 → surdo. O flam é tocado como nota
@@ -1343,7 +1376,7 @@ function applyStudy(id,bars,opts){
             "snare","tom1","tom2","floor","snare","tom1","tom2","floor"],1)
   ];
   bars9.forEach(function(b,i){b.label="4/4 · sistema "+(i+1);});
-  applyStudy("m1e4",bars9,{meterLabel:"4/4",bpm:120,
+  applyStudy("m1e4",bars9,{meterLabel:"4/4",bpm:120,baseBars:bars9.slice(0,2),
     pattern:"Os 11 sistemas da p. 9 (Moderate ♩=120), um compasso por sistema: frases com flam descendo da caixa para o tom 1, tom 2 e surdo — semínimas, colcheias e semicolcheias, como escrito. A nota de graça do flam soa antes da principal, com a mão indicada na partitura."});
   /* p. 11 (m1e5): valores — dois compassos de 2/4 por valor, na
      grade de semifusa (32 passos por compasso) para caber a menor
@@ -1377,7 +1410,7 @@ function applyStudy(id,bars,opts){
   ].forEach(function(spec,i){
     bars11.push(timedBar(spec,"leitura mista · c. "+(15+i)));
   });
-  applyStudy("m1e5",bars11,{meterLabel:"2/4",bpm:120,
+  applyStudy("m1e5",bars11,{meterLabel:"2/4",bpm:120,baseBars:bars11.slice(4,6),
     pattern:"Valores da p. 11 como escrito (Moderate ♩=120): para cada valor — semibreve, mínima, semínima, colcheia, semicolcheia, fusa e semifusa — um compasso de notas e um compasso de pausas do mesmo valor, na caixa; depois a leitura mista dos compassos 15–28. A fórmula escrita é 2/4, mas a demonstração usa compassos de 4 tempos; o player segue os valores escritos."});
   /* p. 12 (m1e6) e p. 13 (m1e7): cada exercício tem 4 compassos —
      figura na caixa, figura descendo caixa→tom1→tom2→surdo, figura
@@ -1410,11 +1443,11 @@ function applyStudy(id,bars,opts){
   }
   var bars12=[].concat(figBars([0,1,2],"ex. 01"),figBars([0,2,3],"ex. 02"),
     figBars([0,1,3],"ex. 03"));
-  applyStudy("m1e6",bars12,{meterLabel:"2/4",bpm:120,
+  applyStudy("m1e6",bars12,{meterLabel:"2/4",bpm:120,baseBars:bars12.slice(0,4),
     pattern:"Exercícios 01–03 da p. 12 (Moderate ♩=120), 4 compassos cada, como escrito: 01 = semicolcheia, semicolcheia, colcheia; 02 = colcheia, semicolcheia, semicolcheia; 03 = semicolcheia, colcheia, semicolcheia — primeiro na caixa, depois descendo pelos tambores, no chimbal e no groove com bumbo e caixa. A fórmula escrita é 2/4, mas cada compasso tem 4 tempos de figura."});
   var bars13=[].concat(figBars([0,3],"ex. 01"),figBars([0,1],"ex. 02"),
     figBars([1,2],"ex. 03"),figBars([1,2,3],"ex. 04"));
-  applyStudy("m1e7",bars13,{meterLabel:"2/4",bpm:120,
+  applyStudy("m1e7",bars13,{meterLabel:"2/4",bpm:120,baseBars:bars13.slice(0,4),
     pattern:"Exercícios 01–04 da p. 13 (Moderate ♩=120), 4 compassos cada, como escrito: 01 = colcheia pontuada + semicolcheia; 02 = semicolcheia + colcheia pontuada; 03 = pausa e duas semicolcheias; 04 = pausa e três semicolcheias — na caixa, descendo pelos tambores, no chimbal e no groove. O ponto ao lado da nota é ponto de aumento (dura metade a mais), não staccato."});
 })();
 
@@ -1687,12 +1720,12 @@ function applyStudy(id,bars,opts){
 })();
 
 var SCORE_CHECK={
- m1e2:{note:"Transcrito integralmente da p. 7: 51 compassos em 4/4, Moderate ♩=120 (compassos 3–10 vazios na página, como escrito)."},
- m1e3:{meter:[2,4],written:120,note:"Transcrito integralmente da p. 8: 21 compassos em 2/4, Moderate ♩=120, semicolcheias de chimbal com caixa e bumbo variando compasso a compasso."},
+ m1e2:{meter:[2,4],written:120,note:"Conferido no Word (Exercício 2, Iniciação Rítmica): 51 compassos em 2/4, Moderate ♩=120, compassos 3–10 vazios na página, como escrito."},
+ m1e3:{meter:[2,4],written:120,note:"Conferido no Word (Exercício 3, Iniciação Rítmica – Parte 2): compassos 1–20 em 2/4 com repetições e compassos vazios, Moderate ♩=120, semicolcheias de chimbal com caixa e bumbo variando."},
  m1e4:{written:120,note:"Transcrito integralmente da p. 9: 11 sistemas em 4/4, Moderate ♩=120, frases com flam descendo caixa → tom 1 → tom 2 → surdo. A nota de graça do flam soa antes da principal, com a mão indicada."},
- m1e5:{meter:[2,4],written:120,note:"Transcrito da p. 11: dois compassos de 2/4 por valor (semibreve à semifusa), Moderate ♩=120. A leitura mista do fim da página não está incluída."},
- m1e6:{written:120,note:"Transcrito da p. 12: exercícios 01, 02 e 03, 16 compassos cada, Moderate ♩=120, com a série de 16 padrões de bumbo como escrita."},
- m1e7:{written:120,note:"Transcrito integralmente da p. 13: exercícios 01 a 04, quatro compassos cada, Moderate ♩=120, com o staccato das notas pontuadas (som curto/abafado e ponto na partitura)."},
+ m1e5:{meter:[2,4],written:120,note:"Conferido no Word (Exercício 5, Valores Musicais): um compasso de notas e um de pausas por valor (semibreve à semifusa) e a leitura mista do fim da página, Moderate ♩=120."},
+ m1e6:{written:120,note:"Conferido no Word (Exercício 6, Divisão em Semicolcheia – Parte 1): exercícios 01, 02 e 03, quatro compassos cada, Moderate ♩=120."},
+ m1e7:{written:120,note:"Conferido no Word (Exercício 7, Divisão em Semicolcheia – Parte 2): exercícios 01 a 04, quatro compassos cada, Moderate ♩=120; o ponto é ponto de aumento."},
  m2e1:{meter:[4,4],written:120,note:"Transcrito integralmente da p. 15: exercícios 01, 02 e 03, dois compassos cada, em 4/4, Moderate ♩=120."},
  m2e2:{meter:[4,4],written:120,note:"Transcrito integralmente da p. 16: 9 linhas em 4/4, Moderate ♩=120, semicolcheias de caixa com pedal e acentos mudando de posição, inclusive os duplos."},
  m2e3:{meter:[4,4],written:120,note:"Transcrito integralmente da p. 17: 18 compassos em 4/4, Moderate ♩=120, motivos de bumbo com chimbal em semínimas, colcheias e semicolcheias."},
@@ -1770,7 +1803,7 @@ var SCORE_CHECK={
  rock2:{note:"Transcrito da p. 98: Balada em colcheias."},
  rock3:{note:"Transcrito da p. 98: Ritmo Jovem em colcheias."},
  rock4:{note:"Transcrito da p. 98: Levada de Blues Rock e Fills."},
- m1e1:{note:"Revisado pelo Word: legenda das peças e os 10 compassos conferidos na imagem original."},
+ m1e1:{note:"Conferido no Word (Exercício 1, Localização das Peças): legenda nomeada logo abaixo e os 10 compassos conferidos na imagem original — não confundir com o Exercício 2, Iniciação Rítmica."},
  m2e0:{note:"A apostila traz a tabela de dinâmicas em texto (p. 14), sem partitura para este exercício; o loop aplica a escala pp–ff na caixa."},
  m5e1:{note:"Conferido na p. 53 (exercício ②, f pp pp pp)."},
  m5e2:{note:"Conferido na p. 53 (preparatório 1, mãos alternadas com acentos)."},
@@ -2320,17 +2353,17 @@ document.addEventListener("visibilitychange",function(){
 /* ---------- partitura (gerada do mesmo padrão que o player toca) ---------- */
 /* Posições na pauta de 5 linhas (cada linha/espaço = 1, a partir da
    linha inferior), medidas na legenda do método (Exercício 1, Módulo 1):
-   bumbo 1, surdo 3, caixa 5, tom 2 = 6, tom 1 = 7, chimbal e condução
-   em × na posição 9 (a condução leva o círculo, como nas páginas de
-   combinatórios/ghost notes), prato de ataque com cabeça redonda na
-   posição 10 e pedal do chimbal em × abaixo da pauta (-2).
+   bumbo 1, surdo 3, caixa 5, tom 2 = 6, tom 1 = 7, chimbal em × na
+   posição 9, prato de ataque com cabeça redonda na posição 10, prato
+   de condução em × na posição 11 (acima do chimbal, como na legenda)
+   e pedal do chimbal em × abaixo da pauta (-2).
    Voz: a maioria dos grooves do método é escrita numa voz só, com
    hastes para baixo (chimbal/caixa/bumbo no mesmo acorde); páginas de
    ghost notes, paradiddle e combinatórios separam mãos (hastes para
    cima) e pés (hastes para baixo); caixa sozinha usa hastes para cima.
    A voz de cada compasso pode ser forçada com o prefixo v:down/v:up/
    v:two na transcrição. */
-var SCORE_POS={crash:10,ride:9,hat:9,hatOpen:9,tom1:7,tom2:6,
+var SCORE_POS={crash:10,ride:11,hat:9,hatOpen:9,tom1:7,tom2:6,
   snare:5,floor:3,kick:1,hatPedal:-2};
 var SCORE_UPPER={crash:1,ride:1,hat:1,hatOpen:1,tom1:1,tom2:1,floor:1,snare:1};
 function scoreMeter(e){
@@ -2385,7 +2418,7 @@ function scoreRestSvg(x,y,durBeats){
 function scoreHeadSvg(x,y,piece,ch,small,hollow){
   var s="",k=small?0.62:1;
   /* no método o prato de ataque tem cabeça redonda; chimbal, condução
-     (com círculo) e pedal têm cabeça em × */
+     (× acima do chimbal) e pedal têm cabeça em × */
   var cymbal=piece==="ride"||piece==="hat"||
     piece==="hatOpen"||piece==="hatPedal";
   if(ch==="g"&&!small) /* nota fantasma entre parênteses */
@@ -2395,8 +2428,6 @@ function scoreHeadSvg(x,y,piece,ch,small,hollow){
       '" font-size="17" text-anchor="middle">)</text>';
   if(cymbal){
     var r=5.6*k;
-    if(piece==="ride")
-      s+='<circle class="open-ring" cx="'+x+'" cy="'+y+'" r="'+(8.2*k)+'"/>';
     s+='<path class="xhead" d="M'+(x-r)+' '+(y-r)+' L'+(x+r)+' '+(y+r)+
       ' M'+(x-r)+' '+(y+r)+' L'+(x+r)+' '+(y-r)+'"/>';
     if(piece==="hatOpen")
@@ -2917,6 +2948,7 @@ function selectExercise(e,scroll){
   $("exModule").textContent="Módulo "+e.module.num+" · "+e.module.title;
   $("exTitle").textContent=e.title;
   $("exDesc").textContent=e.desc;
+  $("pieceMap").hidden=e.id!=="m1e1";
   $("exPattern").innerHTML="<b>Padrão do método:</b> "+esc(e.pattern)+
     (e.scoreNote?' <span style="color:var(--muted)">'+esc(e.scoreNote)+"</span>":"")+
     ' <span style="color:var(--muted)">A partitura abaixo é gerada deste mesmo padrão que o player toca.</span>';
@@ -3008,6 +3040,7 @@ document.addEventListener("keydown",function(ev){
 
 $("downloadBtn").addEventListener("click",function(){
   var clone=document.documentElement.cloneNode(true);
+  var pm=clone.querySelector("#pieceMap");if(pm)pm.removeAttribute("hidden");
   ["score","grid","moduleList","beatDots"].forEach(function(id){
     var el=clone.querySelector("#"+id);if(el)el.innerHTML="";
   });
