@@ -1,6 +1,6 @@
-# 🥁 Método de Bateria — Tiago Schukes Hasegawa
+# 🥁 Método de Bateria
 
-Site interativo da **Apostila de Bateria — Nível Básico ao Intermediário**, de Tiago Schukes Hasegawa. Os exercícios do método ganham som, partitura sincronizada e uma bateria visual que acende peça por peça enquanto o exercício toca.
+Site interativo da **Apostila de Bateria — Nível Básico ao Intermediário**, Os exercícios do método ganham som, partitura sincronizada e uma bateria visual que acende peça por peça enquanto o exercício toca.
 
 👉 **Acesse o site:** https://schukes.github.io/metodo-de-bateria/
 
@@ -32,9 +32,4 @@ Abra o link do site no celular ou no computador, escolha um módulo e um exercí
 
 Página única e autocontida (`index.html`), sem dependências externas: HTML, CSS e JavaScript com Web Audio API para a síntese dos sons da bateria. Publicada com GitHub Pages.
 
-## Autor e contato
-
-**Tiago Schukes Hasegawa**
-📧 tiagoschukes@gmail.com
-
-© 2025 Tiago Schukes. Material de uso exclusivo para estudo pessoal. Todos os direitos reservados.
+© 2025. Material de uso exclusivo para estudo pessoal. Todos os direitos reservados.
