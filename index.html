@@ -609,7 +609,7 @@ var MODULES=[
    {steps:16,beats:8,bpm:60,t:{hat:"xxxxxxxxxxxxxxxx",kick:"X...X...X...X...",snare:"..X...X...X...X."}}),
   ex("m1e2","Exercício 2 · Iniciação rítmica",
    "Os primeiros passos no universo dos ritmos: contar os tempos e executar batidas simples, desenvolvendo coordenação e senso de tempo.",
-   "Padrão-base escrito nos compassos 11–16: chimbal em semínimas, bumbo nos tempos 1 e 3 (na grade de colcheias do compasso 2/4) e caixa no contratempo. O estudo completo toca os 51 compassos da página.",
+   "Padrão-base escrito nos compassos 3–8: chimbal em semínimas, bumbo nos tempos 1 e 3 (na grade de colcheias do compasso 2/4) e caixa no contratempo. O estudo completo toca os 43 compassos com notas da página (compassos vazios removidos a pedido do autor).",
    {steps:8,beats:2,bpm:120,t:{hat:"x.x.x.x.",kick:"x...x...",snare:"..x...x."}}),
   ex("m1e3","Exercício 3 · Iniciação rítmica — parte 2",
    "Continuidade da introdução aos ritmos, com variações simples usando mãos alternadas e novas figuras rítmicas, para ampliar a percepção e o controle das mãos.",
@@ -988,7 +988,7 @@ var MODULES=[
  ]},
 
 {id:"m9",num:9,title:"Pozzoli · Leitura e Polirritmia",
- intro:"Inspirado nos estudos de Pozzoli: fluência na leitura de ritmos complexos, controle e coordenação para tocar polirritmias com clareza e independência dos membros. A Série 1 e a primeira página em notação antiga (p. 85) estão transcritas da apostila; depois delas vêm 4 níveis extras de consolidação e polirritmia, marcados como material complementar (não estão na apostila original).",
+ intro:"Inspirado nos estudos de Pozzoli: fluência na leitura de ritmos complexos, controle e coordenação para tocar polirritmias com clareza e independência dos membros. A Série 1 e todas as páginas em notação antiga (p. 85–91: grupos derivados, séries com pausas e valores pontuados, 294 exercícios numerados) estão transcritas da apostila; depois delas vêm 4 níveis extras de consolidação e polirritmia, marcados como material complementar (não estão na apostila original).",
  exercises:[
   ex("m9e1","Leitura rítmica progressiva",
    "Leitura de padrões rítmicos simples aumentando gradativamente a complexidade, como nos estudos de Pozzoli.",
@@ -1251,32 +1251,31 @@ function applyStudy(id,bars,opts){
   var bars=barsFrom([
     "hk h hs h hk h hs h","hk h hs h hk h hs h",
     "hk hk hs h hk hk hs h","hk hk hs h hk hk hs h",
-    "hk h hsk hsk hk h hsk hsk","hk h hsk hsk hk h hsk hsk",
+    "hk h hs hs hk h hs hs","hk h hs hs hk h hs hs",
     "s s t t u u f f","s s t t u u f f",
     "k k s s k k t t","k k s s k k f f"],8,4,"4/4");
   bars.forEach(function(b){b.voice="up";});
   applyStudy("m1e1",bars,{meterLabel:"4/4",bpm:60,baseBars:bars.slice(0,2),
-    pattern:"Comece pela legenda logo abaixo: bumbo na parte inferior da pauta, surdo, caixa, tom 2 e tom 1 subindo, chimbal em × acima da pauta, prato de ataque com cabeça redonda e prato de condução em × acima do chimbal. Depois vêm os 10 compassos escritos na p. 6, contando 1 e 2 e 3 e 4 e: groove de chimbal com bumbo no 1/3 e caixa no 2/4; o bumbo dobra, caixa e bumbo dobram juntos, e a frase desce caixa → tom 1 → tom 2 → surdo e bumbo → caixa → bumbo → tom/surdo — sempre nas posições da legenda."});
+    pattern:"Comece pela legenda logo abaixo: bumbo na parte inferior da pauta, surdo, caixa, tom 2 e tom 1 subindo, chimbal em × acima da pauta, prato de ataque com cabeça redonda e prato de condução em × acima do chimbal. Depois vêm os 10 compassos escritos na p. 6, contando 1 e 2 e 3 e 4 e: groove de chimbal com bumbo no 1/3 e caixa no 2/4; o bumbo dobra, depois só caixa e chimbal com o bumbo apenas no início de cada grupo, e a frase desce caixa → tom 1 → tom 2 → surdo e bumbo → caixa → bumbo → tom/surdo — sempre nas posições da legenda."});
 })();
 
-/* --- Módulo 1, Exercício 2 (p. 7): 51 compassos em 2/4, Moderate ♩=120.
-   Conferido sistema a sistema: compassos 3–10 estão vazios na página
-   (sem notas nem pausas escritas) e soam como silêncio, como escrito. */
+/* --- Módulo 1, Exercício 2 (p. 7): 43 compassos em 2/4, Moderate ♩=120.
+   Os 8 compassos vazios da página (3–10 no original) foram removidos
+   a pedido do autor; ficam só os compassos com notas, renumerados. */
 (function(){
   var B=function(t){return sbar(8,2,"2/4",t);};
   var bars=barsFrom(["k@.5 s@.5 t@.5 s@.5","f@.5 h@.5 -@1"],8,2,"2/4")
-   .concat(repBars(B({}),8))
-   .concat(repBars(B({hat:"x.x.x.x.",kick:"x...x...",snare:"..x...x."}),6))   /* 11–16 */
-   .concat(repBars(B({hat:"xxxxxxxx",kick:"x...x...",snare:"..x...x."}),4))   /* 17–20 */
-   .concat(repBars(B({hat:"x.x.x.x.",kick:"x...x...",snare:"..xx..x."}),5))   /* 21–25 */
-   .concat(repBars(B({hat:"xxxxxxxx",kick:"x...x...",snare:"..xx..x."}),4))   /* 26–29 */
-   .concat(repBars(B({hat:"x.x.x.x.",kick:"x...xx..",snare:"..x...x."}),5))   /* 30–34 */
-   .concat(repBars(B({hat:"xxxxxxxx",kick:"x...xx..",snare:"..x...x."}),4))   /* 35–38 */
-   .concat(repBars(B({hat:"x.x.x.x.",kick:"x...xx..",snare:"..xx..x."}),5))   /* 39–43 */
-   .concat(repBars(B({hat:"xxxxxxxx",kick:"x...xx..",snare:"..xx..x."}),4))   /* 44–47 */
-   .concat(repBars(B({hat:"xxxxxxxx",kick:"x..x.x..",snare:"..x...x."}),4));  /* 48–51 */
-  applyStudy("m1e2",bars,{meterLabel:"2/4",bpm:120,baseBars:bars.slice(10,16),
-    pattern:"Iniciação rítmica da p. 7, transcrita compasso a compasso: 51 compassos em 2/4 (Moderate ♩=120). Abre com bumbo, caixa, tom 1 e caixa; surdo e chimbal; os compassos 3–10 estão vazios na página e soam como silêncio. A partir do compasso 11 entra o padrão rítmico inicial — chimbal em semínimas, bumbo e caixa — que depois passa a colcheias, dobra a caixa, dobra o bumbo e fecha com o bumbo deslocado. Use o botão “Só padrão-base” para repetir só os compassos 11–16."});
+   .concat(repBars(B({hat:"x.x.x.x.",kick:"x...x...",snare:"..x...x."}),6))   /* 3–8 */
+   .concat(repBars(B({hat:"xxxxxxxx",kick:"x...x...",snare:"..x...x."}),4))   /* 9–12 */
+   .concat(repBars(B({hat:"x.x.x.x.",kick:"x...x...",snare:"..xx..x."}),5))   /* 13–17 */
+   .concat(repBars(B({hat:"xxxxxxxx",kick:"x...x...",snare:"..xx..x."}),4))   /* 18–21 */
+   .concat(repBars(B({hat:"x.x.x.x.",kick:"x...xx..",snare:"..x...x."}),5))   /* 22–26 */
+   .concat(repBars(B({hat:"xxxxxxxx",kick:"x...xx..",snare:"..x...x."}),4))   /* 27–30 */
+   .concat(repBars(B({hat:"x.x.x.x.",kick:"x...xx..",snare:"..xx..x."}),5))   /* 31–35 */
+   .concat(repBars(B({hat:"xxxxxxxx",kick:"x...xx..",snare:"..xx..x."}),4))   /* 36–39 */
+   .concat(repBars(B({hat:"xxxxxxxx",kick:"x..x.x..",snare:"..x...x."}),4));  /* 40–43 */
+  applyStudy("m1e2",bars,{meterLabel:"2/4",bpm:120,baseBars:bars.slice(2,8),
+    pattern:"Iniciação rítmica da p. 7, transcrita compasso a compasso: 43 compassos em 2/4 (Moderate ♩=120). Abre com bumbo, caixa, tom 1 e caixa; surdo e chimbal. Os compassos vazios da apostila foram removidos a pedido do autor. A partir do compasso 3 entra o padrão rítmico inicial — chimbal em semínimas, bumbo e caixa — que depois passa a colcheias, dobra a caixa, dobra o bumbo e fecha com o bumbo deslocado. Use o botão “Só padrão-base” para repetir só os compassos 3–8."});
 })();
 
 /* --- Pozzoli, Série 1 (p. 84): 71 compassos de leitura na caixa.
@@ -1380,11 +1379,10 @@ function applyStudy(id,bars,opts){
       {hat:"xxxxxxxxxxxxxxxx",snare:sg.join(""),kick:g.join("")},
       "",{voice:"down"});
     bars8.push(bar,bar);
-    if(i===4)for(var e2=0;e2<10;e2++)
-      bars8.push(sbar(16,4,"2/4 · c. "+(6+e2)+" (vazio na página)",{}));
+    /* compassos 6–15 vazios na página: removidos a pedido do autor */
   });
   applyStudy("m1e3",bars8,{meterLabel:"2/4",bpm:120,baseBars:bars8.slice(0,2),
-    pattern:"Estudo da p. 8 como escrito: compassos 1–5 com sinal de repetição (cada um toca duas vezes), compassos 6–15 vazios na página (silêncio, para preencher) e compassos 16–20 também com repetição. Chimbal em semicolcheias, caixa no 2 e no 4 e o bumbo variando compasso a compasso. A fórmula escrita é 2/4, mas cada compasso escrito tem 16 semicolcheias (4 tempos) — o player segue o conteúdo escrito."});
+    pattern:"Estudo da p. 8: compassos 1–5 com sinal de repetição (cada um toca duas vezes) e compassos 16–20 também com repetição; os compassos vazios da apostila (6–15) foram removidos a pedido do autor. Chimbal em semicolcheias, caixa no 2 e no 4 e o bumbo variando compasso a compasso. A fórmula escrita é 2/4, mas cada compasso escrito tem 16 semicolcheias (4 tempos) — o player segue o conteúdo escrito."});
   /* p. 9 (m1e4): 11 sistemas em 4/4 — frases com flam descendo
      caixa → tom 1 → tom 2 → surdo. O flam é tocado como nota
      principal; a nota de graça está indicada na nota de conferência. */
@@ -1717,32 +1715,48 @@ function applyStudy(id,bars,opts){
 })();
 
 
-/* --- Pozzoli notação antiga (p. 85): transcrição nota a nota da
-   imagem original do Word. Cada exercício numerado tem um compasso
-   de notas na caixa e um compasso-resposta (nota + pausas); nos
-   exercícios finais da página o segundo compasso também varia.
-   Grupos por tempo: Q semínima, E duas colcheias, S quatro
-   semicolcheias, e colcheia + pausa de colcheia, D colcheia
-   pontuada + semicolcheia, R pausa de semínima.
-   As páginas seguintes em notação antiga (p. 86–91, séries com
-   pausas, grupos derivados e valores pontuados) ainda NÃO foram
-   transcritas nota a nota nesta revisão — nenhum padrão inventado
-   é apresentado como se fosse delas. Os níveis extras abaixo são
-   material complementar criado para aprofundar o estudo. */
+/* --- Pozzoli notação antiga (p. 85–91): transcrição nota a nota das
+   imagens originais do Word, sistema a sistema ampliado. Cada
+   exercício numerado tem um compasso de notas na caixa e um
+   compasso-resposta como escrito (colcheia + pausas, salvo onde a
+   página escreve semínima + pausas); nos exercícios finais de cada
+   série o segundo compasso também varia, como escrito.
+   Contagens conferidas contra a numeração impressa: p. 85 = 10+15+20;
+   grupos derivados (p. 86–87) = 24+25+30; séries com pausas
+   (p. 88–89) = 25+30+40; valores pontuados (p. 90–91) = 20+25+30.
+   Total p. 86–91 = 249 exercícios; com a p. 85, 294.
+   Grupos por tempo: Q semínima, H mínima, Hd mínima pontuada,
+   Qd semínima pontuada, E duas colcheias, S quatro semicolcheias,
+   A colcheia + 2 semicolcheias, B 2 semicolcheias + colcheia,
+   C semicolcheia + colcheia + semicolcheia, D colcheia pontuada +
+   semicolcheia, F semicolcheia + colcheia pontuada,
+   e colcheia + pausa de colcheia, r pausa de colcheia + colcheia,
+   a pausa de colcheia + 2 semicolcheias, b 2 semicolcheias + pausa
+   de colcheia, s pausa de semicolcheia + 3 semicolcheias,
+   x colcheia solta, y pausa de colcheia, R pausa de semínima,
+   W pausa de mínima. Os valores de cada compasso somam a fórmula
+   (validado programaticamente na transcrição).
+   Os níveis extras abaixo são material complementar. */
 (function(){
-  var GRP={Q:"s@1",E:"s@.5 s@.5",S:"s@.25 s@.25 s@.25 s@.25",
-           e:"s@.5 -@.5",D:"s@.75 s@.25",R:"-@1"};
+  var GRP={Q:"s@1",H:"s@2",Hd:"s@3",Qd:"s@1.5",E:"s@.5 s@.5",
+           S:"s@.25 s@.25 s@.25 s@.25",A:"s@.5 s@.25 s@.25",
+           B:"s@.25 s@.25 s@.5",C:"s@.25 s@.5 s@.25",
+           D:"s@.75 s@.25",F:"s@.25 s@.75",e:"s@.5 -@.5",
+           r:"-@.5 s@.5",a:"-@.5 s@.25 s@.25",b:"s@.25 s@.25 -@.5",
+           s:"-@.25 s@.25 s@.25 s@.25",x:"s@.5",y:"-@.5",
+           R:"-@1",W:"-@2"};
   function pozBar(groups,beats,label){
     var spec=groups.split(" ").map(function(g){return GRP[g];}).join(" ");
     return barsFrom([spec],spec.split(" ").length,beats,label)[0];
   }
-  function pozSeries(list,beats,label){
+  function pozSeries(list,beats,label,resp){
     var bars=[],hand=0;
     list.forEach(function(item,i){
       var parts=item.split("|");
+      if(parts.length===1)parts.push(resp);
       parts.forEach(function(groups,bi){
         var bar=pozBar(groups.trim(),beats,label+" · "+(i+1)+(bi?" (2º compasso)":""));
-        /* mãos alternadas nota a nota, como se lê Pozzoli */
+        /* mãos alternadas nota a nota, como se lê Pozzoli (D/E) */
         var cols=groups.trim().split(" ").reduce(function(a,g){
           return a+GRP[g].split(" ").length;},0);
         var hands="";
@@ -1754,13 +1768,10 @@ function applyStudy(id,bars,opts){
         bar.hands=hands.slice(0,cols);
         bars.push(bar);
       });
-      if(parts.length===1){
-        var resp="Q"+(beats>1?" R".repeat(beats-1):"");
-        bars.push(pozBar(resp,beats,label+" · resposta "+(i+1)));
-      }
     });
     return bars;
   }
+  var R24="x y R",R34="x y R R",R44="x y R W";
   var p85_24=["Q S","S Q","E S","S E","S S",
               "Q Q|S e","Q S|E e","S E|E e","Q E|S e","E Q|S e"];
   var p85_34=["Q Q S","Q S Q","S Q Q","Q S S","Q E S","E Q S","S S E",
@@ -1770,22 +1781,102 @@ function applyStudy(id,bars,opts){
               "E E Q S","Q E E S","Q E S E","E S E S","S E S E","E E E S",
               "E E S E","E S S E","S D E S","Q Q Q Q|Q S e R","Q Q E Q|Q S e R",
               "Q E E Q|Q S e R","Q S E Q|Q E e R","S S E Q|E E e R"];
-  applyStudy("m9e2",pozSeries(p85_24,2,"2/4"),
-    {meterLabel:"2/4",bpm:60,baseBars:pozSeries(p85_24.slice(0,2),2,"2/4"),
+  applyStudy("m9e2",pozSeries(p85_24,2,"2/4",R24),
+    {meterLabel:"2/4",bpm:60,baseBars:pozSeries(p85_24.slice(0,2),2,"2/4",R24),
      title:"Pozzoli · Notação antiga em 2/4 (p. 85)",
-     pattern:"Série em 2/4 da p. 85 transcrita nota a nota da imagem original: exercícios 1–10, cada um com compasso de notas na caixa e compasso-resposta (nota e pausas); nos exercícios 6–10 o segundo compasso varia como escrito. Mãos alternadas D/E, contando em voz alta. Comece a 60 BPM."});
-  applyStudy("m9e3",pozSeries(p85_34,3,"3/4"),
-    {meterLabel:"3/4",bpm:60,baseBars:pozSeries(p85_34.slice(0,2),3,"3/4"),
+     pattern:"Série em 2/4 da p. 85 transcrita nota a nota da imagem original: exercícios 1–10, cada um com compasso de notas na caixa e compasso-resposta (colcheia, pausa de colcheia e pausa de semínima, como escrito); nos exercícios 6–10 o segundo compasso varia como escrito. Mãos alternadas D/E, contando em voz alta. Comece a 60 BPM."});
+  applyStudy("m9e3",pozSeries(p85_34,3,"3/4",R34),
+    {meterLabel:"3/4",bpm:60,baseBars:pozSeries(p85_34.slice(0,2),3,"3/4",R34),
      title:"Pozzoli · Notação antiga em 3/4 (p. 85)",
      pattern:"Série em 3/4 da p. 85 transcrita nota a nota: exercícios 1–15 com compasso-resposta. As combinações de semínima, colcheias e semicolcheias mudam de posição a cada exercício — leia o número do compasso e não decore a ordem."});
-  applyStudy("m9e4",pozSeries(p85_44,4,"4/4"),
-    {meterLabel:"4/4",bpm:60,baseBars:pozSeries(p85_44.slice(0,2),4,"4/4"),
+  applyStudy("m9e4",pozSeries(p85_44,4,"4/4",R44),
+    {meterLabel:"4/4",bpm:60,baseBars:pozSeries(p85_44.slice(0,2),4,"4/4",R44),
      title:"Pozzoli · Notação antiga em 4/4 (p. 85)",
-     pattern:"Série em 4/4 da p. 85 transcrita nota a nota: exercícios 1–20, incluindo a colcheia pontuada do exercício 15 e os segundos compassos variados dos exercícios 16–20. As páginas seguintes em notação antiga (p. 86–91) ainda não foram transcritas nota a nota — para continuar além daqui, use os níveis extras abaixo, que são material complementar."});
+     pattern:"Série em 4/4 da p. 85 transcrita nota a nota: exercícios 1–20, incluindo a colcheia pontuada do exercício 15 e os segundos compassos variados dos exercícios 16–20, conferidos nota a nota. A leitura continua nos exercícios seguintes deste módulo: grupos derivados (p. 86–87), séries com pausas (p. 88–89) e valores pontuados (p. 90–91)."});
+
+  /* ===== p. 86–91 transcritas nota a nota (249 exercícios) ===== */
+  var m9=MODULES.filter(function(m){return m.id==="m9";})[0];
+  function addPoz(id,title,desc,pattern,list,beats,label,resp){
+    var e=ex(id,title,desc,pattern,{bpm:60,steps:16,beats:beats});
+    m9.exercises.push(e);
+    applyStudy(id,pozSeries(list,beats,label,resp),
+      {meterLabel:label,bpm:60,
+       baseBars:pozSeries(list.slice(0,2),beats,label,resp)});
+  }
+  var deriv24=["A E","E A","A A","A S","S A","B B","B E","E B","B S","B A",
+    "E E|A e","A A|E e","B B|E e","S A|E e","S B|B e","A S|B e","C e|B e",
+    "C e|C e","A A|B e","S E|B e","C C|S e","C E|B e","S C|B e","B C|C e"];
+  var deriv34=["A E E","A A E","A A A","S A E","S S A","B E A","A S A","E E B",
+    "E B B","B B B","A A B","B B A","B E B","A A S","S A A","B S B","S E B",
+    "C C C","C C E","S C C","S S A","C B B","H B","C C C","C E E"];
+  var deriv44=["A E A E","E A E A","E A A E","A E E A","A A A E","E A E S",
+    "A E S S","E E A S","A S A S","S A S A","H A A","B B E E","B E B E",
+    "B E E B","B B S E","B S B B","B S S A","C C C C","C C C B","S B E B",
+    "E B e B","E E C C","S C C C","C C E S","C C C S","C B C S","H C C",
+    "B C C C","S C C S","Hd B"];
+  addPoz("m9e5","Pozzoli · Grupos derivados em 2/4 (p. 86)",
+    "Grupos derivados em 2/4: colcheia + 2 semicolcheias, 2 semicolcheias + colcheia e a síncope semicolcheia–colcheia–semicolcheia, exercício numerado a exercício numerado.",
+    "Exercícios 1–24 da p. 86 transcritos nota a nota, na caixa, mãos alternadas D/E. Cada exercício tem o compasso de notas e o compasso-resposta como escritos; do exercício 11 em diante o segundo compasso também varia. Conte 1 e 2 e em voz alta e comece a 60 BPM.",
+    deriv24,2,"2/4",R24);
+  addPoz("m9e6","Pozzoli · Grupos derivados em 3/4 (p. 86–87)",
+    "Os mesmos grupos derivados distribuídos por três tempos, incluindo a mínima do exercício 23.",
+    "Exercícios 1–25 das p. 86–87 transcritos nota a nota, na caixa, mãos alternadas D/E, com compasso-resposta como escrito. A síncope (semicolcheia–colcheia–semicolcheia) domina os exercícios finais — não antecipe a colcheia do meio.",
+    deriv34,3,"3/4",R34);
+  addPoz("m9e7","Pozzoli · Grupos derivados em 4/4 (p. 87)",
+    "Grupos derivados em 4/4, fechando com a mínima pontuada do exercício 30.",
+    "Exercícios 1–30 da p. 87 transcritos nota a nota, na caixa, mãos alternadas D/E, com compasso-resposta como escrito. Use o indicador de compasso para saber em qual exercício numerado você está (cada exercício ocupa 2 compassos).",
+    deriv44,4,"4/4",R44);
+  var rest24=["R Q","R E","R S","r r","r E","r S","a E","a A","a S","r a",
+    "a a","R r","R a","b a","s E","E s","s s","A s","b s","s a","r s",
+    "s r","R s","s S","b a|b R"];
+  var rest34=["R R Q|Q R R","R Q E|Q R R","Q R E|Q R R","R R E|Q R R",
+    "E R E|Q R R","r E E","R r E","R R r","R R S","r r S","S r r","A e r",
+    "R S r","R R a","R a A","a E a","a e a","B r a","a a a","b b b","b R a",
+    "R b a","Q s s","s s s","R R s","s a r","a R s","r a s","s R a","B R s"];
+  var rest44=["R Q R Q|Q R W","R E R E|Q R W","R Q Q R|Qd y W","R E E R|Q R W",
+    "W R E","E R R E","r r r r","R r r r","W r r","W R r","W r E","R r E r",
+    "R r E E","E R r E","r r E r","r R R r","R r R r","R S e r","r E r S",
+    "R r r S","W R a","R a e a","a e R a","a E a E","W a S","a a a S","B e a a",
+    "a S r E","a R R a","Q a E s","s s r E","r E r s","s e R s","a e R s",
+    "r s r s","a s a s","s b s E","s A r r","W R s","s a r s"];
+  addPoz("m9e8","Pozzoli · Séries com pausas em 2/4 (p. 88)",
+    "Séries com pausas em 2/4: a primeira nota de cada grupo vira pausa de igual valor, como mostra a legenda da p. 88.",
+    "Exercícios 1–25 da p. 88 transcritos nota a nota, na caixa, mãos alternadas D/E. Conte as pausas em voz alta sem tocar — o erro mais comum é encurtar o silêncio. Compasso-resposta como escrito; no exercício 25 o segundo compasso varia.",
+    rest24,2,"2/4",R24);
+  addPoz("m9e9","Pozzoli · Séries com pausas em 3/4 (p. 88–89)",
+    "Pausas de semínima, colcheia e semicolcheia combinadas em 3/4.",
+    "Exercícios 1–30 das p. 88–89 transcritos nota a nota, na caixa, mãos alternadas D/E. Nos exercícios 1–5 o compasso-resposta é semínima + pausas, como escrito; do 6 em diante, colcheia + pausas.",
+    rest34,3,"3/4",R34);
+  addPoz("m9e10","Pozzoli · Séries com pausas em 4/4 (p. 89)",
+    "A série com pausas em 4/4, incluindo pausas de mínima e a resposta com semínima pontuada do exercício 3.",
+    "Exercícios 1–40 da p. 89 transcritos nota a nota, na caixa, mãos alternadas D/E, com o compasso-resposta de cada um como escrito (semínima + pausas nos exercícios 1, 2 e 4; semínima pontuada + pausas no 3; colcheia + pausas nos demais).",
+    rest44,4,"4/4",R44);
+  var dot24=["Q D","D D","R D","D E","D S","S D","A D","B D","r D","a D",
+    "s D","C D","R D|S e","r r|D e","a a|D e","F F|D e","F B|D e","S F|B e",
+    "F D|B e","a a|F e"];
+  var dot34=["D D D","D e D","D E E","E D E","A D D","S D D","D D S","S D S",
+    "r r D","r D E","r E D","D e r","D B r","D A A","a D D","s D D","R r D",
+    "R a D","R s D","F F D","D r F","B F F","S r F","F e D|B e R","a a D|F e R"];
+  var dot44=["W R D","R D e D","D e R D","R D A A","W D A","S e R D","D D e B",
+    "D D D D","r D e D","B e a D","a a D D","a S D D","s s D D","r a S D",
+    "D e a D","s R R D","R F e F","D e F F","r F r F","a S F F","F R R s",
+    "D e R s","R s F D","D F a B","s S F D","F R s D","a F r F","E s F F",
+    "a a s D","D a D a"];
+  addPoz("m9e11","Pozzoli · Valores pontuados em 2/4 (p. 90)",
+    "Colcheia pontuada + semicolcheia e o inverso, semicolcheia + colcheia pontuada, em 2/4.",
+    "Exercícios 1–20 da p. 90 transcritos nota a nota, na caixa, mãos alternadas D/E. A semicolcheia depois do ponto cai bem no fim do tempo — conte a grade de semicolcheias (1 e & a) para não antecipar. Do exercício 13 em diante o segundo compasso varia, como escrito.",
+    dot24,2,"2/4",R24);
+  addPoz("m9e12","Pozzoli · Valores pontuados em 3/4 (p. 90–91)",
+    "Valores pontuados em 3/4, combinados com pausas e grupos derivados.",
+    "Exercícios 1–25 das p. 90–91 transcritos nota a nota, na caixa, mãos alternadas D/E, com compasso-resposta como escrito; nos exercícios 24 e 25 o segundo compasso varia.",
+    dot34,3,"3/4",R34);
+  addPoz("m9e13","Pozzoli · Valores pontuados em 4/4 (p. 91)",
+    "Fecha a notação antiga: valores pontuados em 4/4 misturados com pausas e síncopes.",
+    "Exercícios 1–30 da p. 91 transcritos nota a nota, na caixa, mãos alternadas D/E, com compasso-resposta como escrito. Depois desta série, os níveis extras abaixo (material complementar) levam a leitura para tercinas e polirritmia.",
+    dot44,4,"4/4",R44);
 
   /* ===== Níveis extras Pozzoli/polirritmia (material complementar,
      criado para esta versão; NÃO estão na apostila original) ===== */
-  var m9=MODULES.filter(function(m){return m.id==="m9";})[0];
   function timedBars(specs,beats,label){
     var bars=[];
     specs.forEach(function(spec){
@@ -1909,8 +2000,8 @@ function applyStudy(id,bars,opts){
 })();
 
 var SCORE_CHECK={
- m1e2:{meter:[2,4],written:120,note:"Conferido no Word (Exercício 2, Iniciação Rítmica): 51 compassos em 2/4, Moderate ♩=120, compassos 3–10 vazios na página, como escrito."},
- m1e3:{meter:[2,4],written:120,note:"Conferido no Word (Exercício 3, Iniciação Rítmica – Parte 2): compassos 1–20 em 2/4 com repetições e compassos vazios, Moderate ♩=120, semicolcheias de chimbal com caixa e bumbo variando."},
+ m1e2:{meter:[2,4],written:120,note:"Conferido no Word (Exercício 2, Iniciação Rítmica): 43 compassos com notas em 2/4, Moderate ♩=120; os compassos vazios da apostila foram removidos a pedido do autor."},
+ m1e3:{meter:[2,4],written:120,note:"Conferido no Word (Exercício 3, Iniciação Rítmica – Parte 2): compassos 1–5 e 16–20 em 2/4 com repetições (compassos vazios removidos a pedido do autor), Moderate ♩=120, semicolcheias de chimbal com caixa e bumbo variando."},
  m1e4:{written:120,note:"Transcrito integralmente da p. 9: 11 sistemas em 4/4, Moderate ♩=120, frases com flam descendo caixa → tom 1 → tom 2 → surdo. A nota de graça do flam soa antes da principal, com a mão indicada."},
  m1e5:{meter:[2,4],written:120,note:"Conferido no Word (Exercício 5, Valores Musicais): um compasso de notas e um de pausas por valor (semibreve à semifusa) e a leitura mista do fim da página, Moderate ♩=120."},
  m1e6:{written:120,note:"Conferido no Word (Exercício 6, Divisão em Semicolcheia – Parte 1): exercícios 01, 02 e 03, quatro compassos cada, Moderate ♩=120."},
@@ -1966,7 +2057,16 @@ var SCORE_CHECK={
  m9e1:{note:"Transcrito integralmente da p. 84: Série 1 com 71 compassos (1–19 em 2/4, 20–44 em 3/4, 45–71 em 4/4)."},
  m9e2:{note:"Transcrito nota a nota da p. 85 (série em 2/4, exercícios 1–10) a partir da imagem original do Word."},
  m9e3:{note:"Transcrito nota a nota da p. 85 (série em 3/4, exercícios 1–15) a partir da imagem original do Word."},
- m9e4:{note:"Transcrito nota a nota da p. 85 (série em 4/4, exercícios 1–20). As p. 86–91 em notação antiga ainda não foram transcritas nota a nota nesta revisão."},
+ m9e4:{note:"Transcrito nota a nota da p. 85 (série em 4/4, exercícios 1–20, incluindo os segundos compassos dos exercícios 16–20 conferidos nota a nota)."},
+ m9e5:{note:"Transcrito nota a nota da p. 86 (grupos derivados em 2/4, exercícios 1–24) a partir da imagem original do Word."},
+ m9e6:{note:"Transcrito nota a nota das p. 86–87 (grupos derivados em 3/4, exercícios 1–25)."},
+ m9e7:{note:"Transcrito nota a nota da p. 87 (grupos derivados em 4/4, exercícios 1–30)."},
+ m9e8:{note:"Transcrito nota a nota da p. 88 (séries com pausas em 2/4, exercícios 1–25), seguindo a legenda de grupos derivados da própria página."},
+ m9e9:{note:"Transcrito nota a nota das p. 88–89 (séries com pausas em 3/4, exercícios 1–30)."},
+ m9e10:{note:"Transcrito nota a nota da p. 89 (séries com pausas em 4/4, exercícios 1–40)."},
+ m9e11:{note:"Transcrito nota a nota da p. 90 (valores pontuados em 2/4, exercícios 1–20)."},
+ m9e12:{note:"Transcrito nota a nota das p. 90–91 (valores pontuados em 3/4, exercícios 1–25)."},
+ m9e13:{note:"Transcrito nota a nota da p. 91 (valores pontuados em 4/4, exercícios 1–30). Com isso, as p. 85–91 somam 294 exercícios numerados transcritos."},
  blues1:{written:120,note:"Transcrito da p. 94, Moderate ♩=120, Divisão em Colcheia: compassos 1–4 com staccato nos tempos."},
  blues2:{written:120,note:"Transcrito da p. 94, Tercinas: compassos 5–8, como escritos."},
  blues3:{written:120,note:"Transcrito da p. 94, Divisão em Colcheia / Condução / Chimbal com os pés: compassos 9–12."},
