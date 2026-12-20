@@ -1,0 +1,36 @@
+{
+  "background_color": "#0e141b",
+  "categories": [
+    "education",
+    "music"
+  ],
+  "description": "Método de bateria online para estudar tocando: 10 módulos, 162 exercícios com som, bateria que acende peça por peça e partitura que acompanha o play.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "Método de Bateria",
+  "orientation": "any",
+  "scope": "./",
+  "short_name": "Bateria",
+  "start_url": "./",
+  "theme_color": "#131e29"
+}

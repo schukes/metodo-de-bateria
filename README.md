@@ -22,20 +22,38 @@
 - **Explicação simples em cada exercício**: o que é e como tocar, passo a passo.
 - **Som de bateria** feito no próprio navegador: notas fortes, notas baixinhas, flam, notas ligadas e chimbal aberto chiando até fechar, como está na partitura da tela.
 - **Bateria desenhada** que acende na hora em que cada peça toca. Toque numa peça para ouvir o som dela.
-- **Controles de estudo**: velocidade, repetir sem parar, repetir só um trecho da partitura, contagem antes de começar, metrônomo e PDF de cada exercício ou do módulo todo.
+- **Tela de estudo limpa, pensada para o celular**: na frente ficam só o título, o play, a velocidade e a partitura. Os módulos e lições ficam escondidos no botão **Lições** e abrem numa gaveta; a explicação, a bateria que acende (menor, e dá para recolher) e as opções de estudo abrem só quando você toca nelas. No celular, o play fica grudado embaixo da tela, sempre ao alcance do polegar.
+- **Controles de estudo**: velocidade, repetir sem parar, repetir só um trecho da partitura, contagem antes de começar, metrônomo e PDF de cada exercício ou do módulo todo (em **Repetir um trecho, PDF e legenda**, embaixo da partitura).
 - Busca de exercícios, favoritos e marcação do que você já aprendeu.
 
 ## Como usar
 
 1. Abra o link do site no celular ou no computador.
-2. Escolha um módulo e um exercício.
+2. Toque no botão **Lições**, escolha um módulo e um exercício. A gaveta fecha sozinha e volta a tela de estudo.
 3. Aperte o play e ouça uma vez.
 4. Toque junto, seguindo a partitura e as peças que acendem. Comece devagar e só aumente a velocidade quando estiver firme.
 
 Estude de 20 a 30 minutos por dia. Só avance de exercício quando tocar devagar, no tempo e sem errar.
 
+## Baixar como app
+
+Dá para instalar o método como aplicativo, com **ícone de bateria** na tela inicial:
+
+- **Android (Chrome):** menu **⋮** → **Instalar app** (ou use o botão **Baixar como app** no site).
+- **iPhone/iPad (Safari):** **Compartilhar** → **Adicionar à Tela de Início**.
+- **Computador (Chrome/Edge):** ícone de instalar na barra de endereço, ou menu → **Instalar Método de Bateria**.
+
+Depois da primeira visita, o app **funciona sem internet**.
+
 ## Tecnologia
 
-Uma página só (`index.html`), sem depender de outros arquivos: HTML, CSS e JavaScript, com o som da bateria gerado no navegador. Publicado com GitHub Pages.
+HTML, CSS e JavaScript, com o som da bateria gerado no navegador. Publicado com GitHub Pages. Arquivos (todos na mesma pasta):
+
+- `index.html` — o site inteiro (módulos, exercícios, som e partituras)
+- `manifest.webmanifest` — dados do app instalável (nome, cores e ícones)
+- `sw.js` — faz o app funcionar offline depois da primeira visita
+- `icon-192.png`, `icon-512.png`, `maskable-512.png`, `apple-touch-icon.png` — ícones de bateria do app
+- `favicon.svg` — ícone da aba do navegador
+- `README.md` — este arquivo
 
 © 2025. Material só para estudo pessoal. Todos os direitos reservados.

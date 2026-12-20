@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23131e29'/%3E%3Cpath d='M30 12 47 34M70 12 53 34' stroke='%23f0b355' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='12' r='4.5' fill='%23f0b355'/%3E%3Ccircle cx='70' cy='12' r='4.5' fill='%23f0b355'/%3E%3Cellipse cx='16' cy='37' rx='13' ry='4' fill='%23e8a33d'/%3E%3Cellipse cx='84' cy='31' rx='15' ry='4.6' fill='%23e8a33d'/%3E%3Ccircle cx='39' cy='45' r='10' fill='%23edf3f8' stroke='%2357b6d9' stroke-width='3.4'/%3E%3Ccircle cx='61' cy='45' r='10' fill='%23edf3f8' stroke='%2357b6d9' stroke-width='3.4'/%3E%3Ccircle cx='50' cy='69' r='20' fill='%23edf3f8' stroke='%23e8a33d' stroke-width='4'/%3E%3Ccircle cx='50' cy='69' r='11' fill='none' stroke='%2357b6d9' stroke-width='3'/%3E%3Ccircle cx='50' cy='69' r='4.2' fill='%2317617d'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#131e29">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bateria">
 <title>Método de Bateria online</title>
 <meta name="description" content="Método de bateria online para estudar tocando: 10 módulos, 162 exercícios com som, bateria que acende peça por peça e partitura que acompanha o play.">
 <meta property="og:title" content="Método de Bateria online">
@@ -58,31 +63,62 @@ body{
 }
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:2.75rem}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:18px 16px 40px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px 40px}
 
-/* ---------- topo ---------- */
-.top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
-.top h1{margin:0;font-size:clamp(1.7rem,4.5vw,2.6rem);font-weight:900;letter-spacing:-.02em;line-height:1.05}
-.top .sub{margin:6px 0 0;color:var(--muted);font-size:1rem;max-width:56ch}
-.top .sub strong{color:var(--ink)}
-.progress-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px;min-width:230px;box-shadow:var(--shadow)}
+/* ---------- barra fina do topo ---------- */
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;
+  margin:0 -16px;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav-btn-top{flex:none;display:inline-flex;align-items:center;gap:7px;background:var(--teal);
+  color:var(--teal-ink);border-radius:99px;padding:6px 16px;font-weight:800;font-size:.95rem;min-height:2.75rem}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.brand h1{margin:0;font-size:1.18rem;font-weight:900;letter-spacing:-.01em;white-space:nowrap}
+.app-ico{flex:none;width:36px;height:36px;border-radius:10px}
+.progress-pill{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:99px;
+  padding:5px 12px;font-weight:800;font-size:.85rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+/* ---------- gaveta de módulos e lições ---------- */
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.drawer-head h2{margin:0;font-size:1.15rem;font-weight:900}
+.drawer-close{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:99px;
+  padding:5px 14px;font-weight:800;font-size:.88rem;min-height:2.6rem}
+#drawer .sub{margin:0 0 12px;color:var(--muted);font-size:.92rem;line-height:1.5}
+#drawer .sub strong{color:var(--ink)}
+.progress-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:12px}
 .progress-card .nums{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-weight:700;font-size:1.05rem}
 .progress-card .lbl{color:var(--muted);font-size:.82rem;margin-top:2px}
 .bar{height:10px;border-radius:99px;background:var(--chip);overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--hit));border-radius:99px;transition:width .4s ease}
-
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.search{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.drawer-tools{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
+.drawer-row{display:flex;flex-wrap:wrap;gap:9px}
+.search{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 14px}
 .search svg{flex:none;color:var(--muted)}
-.search input{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:1rem;min-height:2.9rem;outline:none}
+.search input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;font-size:1rem;min-height:2.9rem;outline:none}
 .search input::placeholder{color:var(--muted)}
-.tip{color:var(--muted);font-size:.9rem}
+.tip{color:var(--muted);font-size:.88rem;line-height:1.45}
 .theme-btn{flex:none;background:var(--panel)}
+.install-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);border-radius:99px;padding:6px 16px;font-weight:800;font-size:.9rem;min-height:2.6rem}
+.install-btn[hidden]{display:none}
+.install-overlay{position:fixed;inset:0;background:rgba(10,16,22,.62);display:grid;place-items:center;padding:16px;z-index:80}
+.install-overlay[hidden]{display:none}
+.install-box{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);max-width:480px;width:100%;max-height:calc(100dvh - 32px);overflow:auto;padding:20px}
+.install-box h2{margin:0 0 6px;font-size:1.25rem}
+.install-box p{margin:0 0 12px;color:var(--muted);line-height:1.5}
+.install-box .plat{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px}
+.install-box .plat.now{border-color:var(--gold);background:var(--panel2)}
+.install-box .plat h3{margin:0 0 4px;font-size:.98rem}
+.install-box .plat p{margin:0;font-size:.93rem}
+.install-box .close-btn{width:100%;background:var(--teal);color:var(--teal-ink);border-radius:12px;padding:10px 16px;font-weight:800;min-height:2.9rem;margin-top:4px}
+.scrim{position:fixed;inset:0;background:rgba(10,16,22,.55);z-index:55}
+.scrim[hidden]{display:none}
 
-/* ---------- layout ---------- */
-.layout{display:grid;grid-template-columns:372px minmax(0,1fr);gap:16px;align-items:start}
-aside{min-width:0}
-main{min-width:0;position:sticky;top:14px}
+/* ---------- layout: estudo na frente, lições na gaveta ---------- */
+.layout{display:grid;grid-template-columns:344px minmax(0,1fr);gap:16px;align-items:start;padding-top:14px}
+body.nav-closed .layout{grid-template-columns:minmax(0,1fr)}
+body.nav-closed #drawer{display:none}
+body.nav-closed main{max-width:900px;width:100%;margin:0 auto}
+#drawer{min-width:0;position:sticky;top:64px;max-height:calc(100dvh - 78px);overflow:auto;
+  padding-right:2px;scrollbar-width:thin}
+main{min-width:0}
 
 /* ---------- lista de módulos ---------- */
 .module{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
@@ -105,15 +141,15 @@ main{min-width:0;position:sticky;top:14px}
 .empty{color:var(--muted);padding:14px;text-align:center}
 
 /* ---------- player ---------- */
-.player{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
-.player-head{padding:16px 18px 4px}
+.player{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.player-head{padding:14px 18px 2px}
 .player-head .mod{color:var(--teal);font-weight:800;font-size:.85rem}
-.player-head h2{margin:3px 0 6px;font-size:clamp(1.3rem,3.4vw,1.8rem);font-weight:900;letter-spacing:-.01em;line-height:1.12}
+.player-head h2{margin:3px 0 2px;font-size:clamp(1.25rem,3.4vw,1.7rem);font-weight:900;letter-spacing:-.01em;line-height:1.12}
 .player-head p{margin:0;color:var(--muted);line-height:1.5;font-size:.97rem}
-.pattern-note{margin:10px 18px 0;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:.9rem;line-height:1.45}
+.pattern-note{margin:10px 0 0;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:.9rem;line-height:1.45}
 .pattern-note b{color:var(--accent)}
 
-.piece-map{margin:12px 18px 0;border:1px solid var(--line);border-radius:14px;padding:10px 12px 6px;background:var(--panel2)}
+.piece-map{margin:12px 0 0;border:1px solid var(--line);border-radius:14px;padding:10px 12px 6px;background:var(--panel2)}
 .piece-map h3{margin:0 0 2px;font-size:1rem;font-weight:900}
 .piece-map p{margin:0 0 4px;color:var(--muted);font-size:.86rem;line-height:1.45}
 .piece-map svg{width:100%;height:auto;display:block}
@@ -122,7 +158,7 @@ main{min-width:0;position:sticky;top:14px}
 .piece-map .pm-x{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
 .piece-map .pm-stem{stroke:var(--ink);stroke-width:1.8}
 .piece-map text{fill:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700}
-.stage{margin:14px 18px 0;background:radial-gradient(120% 130% at 50% 0%,var(--stage2),var(--stage) 70%);border-radius:16px;padding:6px 6px 2px;position:relative}
+.stage{margin:4px auto 0;max-width:380px;background:radial-gradient(120% 130% at 50% 0%,var(--stage2),var(--stage) 70%);border-radius:16px;padding:6px 6px 2px;position:relative}
 .stage svg{width:100%;height:auto;display:block}
 .piece{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .07s ease}
 .piece .glow{opacity:0;transition:opacity .16s ease}
@@ -139,7 +175,7 @@ main{min-width:0;position:sticky;top:14px}
 .count-overlay.show{display:grid}
 .count-overlay span{font-size:6rem;font-weight:900;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.55);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
 
-.indicators{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 18px 0}
+.indicators{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:12px 18px 0}
 .pill{border:2px solid var(--line);border-radius:99px;padding:5px 13px;font-weight:800;font-size:.85rem;color:var(--muted);transition:all .08s;min-height:2.2rem;display:inline-flex;align-items:center}
 .pill.on{background:var(--gold);border-color:var(--gold);color:#221503;transform:scale(1.07)}
 .beats{display:flex;gap:6px;margin-left:auto;align-items:center}
@@ -163,7 +199,7 @@ main{min-width:0;position:sticky;top:14px}
 .loop-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 8px}
 .loop-status{flex:1 1 230px;color:var(--muted);font-size:.88rem;line-height:1.4}
 .loop-status b{color:var(--accent)}
-.loop-fields{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:.88rem;font-weight:700}
+.loop-fields{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--muted);font-size:.88rem;font-weight:700}
 .loop-fields input{width:4em;min-height:2.5rem;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--ink);font:inherit;font-weight:800;text-align:center;padding:4px}
 .loop-bar .pdf-btn{white-space:nowrap}
 .loop-clear{border-color:var(--accent);color:var(--accent)}
@@ -197,8 +233,8 @@ main{min-width:0;position:sticky;top:14px}
 .score-note.now .accent-mark{fill:var(--hit)}
 
 /* controles */
-.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:16px 18px 6px}
-.play-btn{flex:none;width:68px;height:68px;border-radius:50%;background:linear-gradient(145deg,var(--gold),var(--hit));color:#221503;display:grid;place-items:center;box-shadow:0 8px 22px rgba(232,163,61,.45);transition:transform .1s}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:10px 18px 4px}
+.play-btn{flex:none;width:62px;height:62px;border-radius:50%;background:linear-gradient(145deg,var(--gold),var(--hit));color:#221503;display:grid;place-items:center;box-shadow:0 8px 22px rgba(232,163,61,.45);transition:transform .1s}
 .play-btn:active{transform:scale(.94)}
 .play-btn svg{width:30px;height:30px}
 .bpm{flex:1 1 220px;min-width:200px}
@@ -213,7 +249,7 @@ input[type=range]{flex:1;accent-color:var(--gold);height:42px;min-width:0}
 .presets button{border:1px solid var(--line);background:var(--panel2);border-radius:99px;padding:4px 13px;font-weight:800;font-size:.85rem;min-height:2.4rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
 .presets button.sel{background:var(--gold);border-color:var(--gold);color:#221503}
 
-.toggles{display:flex;flex-wrap:wrap;gap:8px;padding:10px 18px 4px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 2px}
 .tgl{border:2px solid var(--line);border-radius:99px;padding:6px 15px;font-weight:800;font-size:.88rem;color:var(--muted);min-height:2.6rem}
 .tgl[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--teal-ink)}
 
@@ -222,24 +258,37 @@ input[type=range]{flex:1;accent-color:var(--gold);height:42px;min-width:0}
 .done-btn{margin-left:auto;background:var(--good);color:var(--good-ink);border-radius:12px;padding:8px 18px;font-weight:800;min-height:2.9rem}
 .done-btn.is-done{background:var(--chip);color:var(--good);box-shadow:inset 0 0 0 2px var(--good)}
 
-footer{margin-top:26px;color:var(--muted);font-size:.9rem;line-height:1.6;text-align:center}
+footer{margin-top:20px;color:var(--muted);font-size:.9rem;line-height:1.6;text-align:center}
 footer a{color:var(--teal);font-weight:700}
 
 @media (max-width:900px){
-  .top{gap:8px;margin-bottom:10px}
-  .top h1{font-size:1.55rem}
-  .top .sub{font-size:.9rem;margin-top:3px}
-  .progress-card{padding:8px 12px}
-  .tip{display:none}
-  .toolbar{margin-bottom:10px}
-  .layout{grid-template-columns:1fr}
-  main{position:static;order:-1}
-  .wrap{padding:14px 10px 34px}
-  .player-head{padding:14px 14px 2px}
-  .pattern-note,.piece-map,.stage,.scorebox{margin-left:12px;margin-right:12px}
-  .indicators,.controls,.toggles,.player-foot{padding-left:14px;padding-right:14px}
-  .progress-card{min-width:0;flex:1}
+  .wrap{padding:0 10px 34px}
+  .topbar{margin:0 -10px;padding:7px 10px;gap:8px}
+  .layout{grid-template-columns:minmax(0,1fr);padding-top:10px}
+  #drawer{display:none;position:fixed;top:0;left:0;bottom:0;z-index:60;width:min(88vw,380px);
+    max-height:none;background:var(--bg);border-right:1px solid var(--line);
+    box-shadow:var(--shadow);padding:14px 14px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.nav-open #drawer{display:block;animation:drawer-in .22s ease}
+  body.nav-open{overflow:hidden}
+  @keyframes drawer-in{from{transform:translateX(-28px);opacity:.4}to{transform:none;opacity:1}}
+  .player-head{padding:12px 14px 0}
+  .indicators,.controls,.player-foot{padding-left:14px;padding-right:14px}
+  .scorebox{margin-left:12px;margin-right:12px}
   .count-overlay span{font-size:4.2rem}
+  .stage{max-width:300px}
+  .bpm-top .suggested{display:none}
+  /* play e velocidade sempre ao alcance do polegar, fixos embaixo */
+  .controls{position:fixed;left:10px;right:10px;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    z-index:35;background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    margin:0;padding:8px 12px;box-shadow:var(--shadow);flex-wrap:nowrap;gap:12px}
+  .wrap{padding-bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .play-btn{width:56px;height:56px}
+  .bpm{min-width:0}
+}
+@media (max-width:560px){
+  .brand h1{display:none}
+  .brand{flex:none}
+  .progress-pill{margin-left:auto}
 }
 /* ações da partitura / favoritos / repetições */
 .score-actions{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
@@ -267,45 +316,109 @@ footer a{color:var(--teal);font-weight:700}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
 }
+
+/* ---------- dobras: explicação, bateria menor, opções agrupadas ---------- */
+.fold{margin:10px 18px 0;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+.fold>summary{list-style:none;cursor:pointer;font-weight:800;font-size:.95rem;
+  padding:10px 14px;min-height:2.75rem;display:flex;align-items:center;gap:8px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"▾";margin-left:auto;color:var(--accent);font-size:1.05rem;transition:transform .18s}
+.fold[open]>summary::after{transform:rotate(180deg)}
+.fold-body{padding:0 14px 12px}
+.explain .fold-body p{margin:0;color:var(--muted);line-height:1.5;font-size:.97rem}
+.kit-box .fold-body{padding:0 10px 10px}
+.options .fold-body{padding-top:2px}
+.opt-label{color:var(--muted);font-weight:800;font-size:.85rem;margin:2px 0 7px}
+.study-row{padding:2px 18px 0}
+.study-row .tgl{margin-top:6px}
+.study-row .tgl[style*="display:none"],.study-row .tgl[style*="display: none"]{display:none}
+.pdf-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.score-more{margin:10px 0 2px;background:var(--panel2)}
+.score-more .loop-bar{margin-top:4px}
+@media (max-width:900px){
+  .fold{margin-left:12px;margin-right:12px}
+  .study-row{padding-left:14px;padding-right:14px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
-    <div>
+  <header class="topbar">
+    <button class="nav-btn-top" id="navBtn" type="button" aria-controls="drawer" aria-expanded="true" aria-label="Abrir ou fechar os módulos e lições">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span>Lições</span>
+    </button>
+    <div class="brand">
+      <svg class="app-ico" viewBox="0 0 100 100" role="img" aria-label="Ícone de bateria"><rect width="100" height="100" rx="20" fill="#131e29"/><path d="M30 12 47 34M70 12 53 34" stroke="#f0b355" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="12" r="4.5" fill="#f0b355"/><circle cx="70" cy="12" r="4.5" fill="#f0b355"/><ellipse cx="16" cy="37" rx="13" ry="4" fill="#e8a33d"/><ellipse cx="84" cy="31" rx="15" ry="4.6" fill="#e8a33d"/><circle cx="39" cy="45" r="10" fill="#edf3f8" stroke="#57b6d9" stroke-width="3.4"/><circle cx="61" cy="45" r="10" fill="#edf3f8" stroke="#57b6d9" stroke-width="3.4"/><circle cx="50" cy="69" r="20" fill="#edf3f8" stroke="#e8a33d" stroke-width="4"/><circle cx="50" cy="69" r="11" fill="none" stroke="#57b6d9" stroke-width="3"/><circle cx="50" cy="69" r="4.2" fill="#17617d"/></svg>
       <h1>Método de Bateria</h1>
-      <p class="sub">Do básico ao intermediário, em 10 módulos. <strong>1)</strong> Escolha um exercício. <strong>2)</strong> Aperte o <strong>play</strong> e ouça. <strong>3)</strong> Toque junto, seguindo as peças que acendem e a <strong>partitura</strong>. Estude de 20 a 30 minutos por dia, sempre começando devagar.</p>
     </div>
-    <div class="progress-card" aria-live="polite">
+    <span class="progress-pill" id="progressPill" aria-live="polite" title="Exercícios que você já marcou como feitos">0/162</span>
+  </header>
+
+  <div class="install-overlay" id="installOverlay" hidden>
+    <div class="install-box" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+      <h2 id="installTitle">Baixar como app</h2>
+      <p>Instale o Método de Bateria no seu aparelho: ele ganha um <strong>ícone de bateria</strong> na tela inicial, abre em tela cheia e <strong>funciona sem internet</strong> depois da primeira visita. É grátis e não ocupa quase nada.</p>
+      <div class="plat" data-plat="android">
+        <h3>Android (Chrome)</h3>
+        <p>Toque no menu <strong>⋮</strong> do navegador e depois em <strong>“Instalar app”</strong> ou <strong>“Adicionar à tela inicial”</strong>.</p>
+      </div>
+      <div class="plat" data-plat="ios">
+        <h3>iPhone / iPad (Safari)</h3>
+        <p>Toque no botão <strong>Compartilhar</strong> (o quadrado com a seta para cima) e depois em <strong>“Adicionar à Tela de Início”</strong>.</p>
+      </div>
+      <div class="plat" data-plat="desktop">
+        <h3>Computador (Chrome / Edge)</h3>
+        <p>Clique no <strong>ícone de instalar</strong> na barra de endereço, ou abra o menu do navegador e clique em <strong>“Instalar Método de Bateria”</strong>.</p>
+      </div>
+      <button class="close-btn" id="installClose" type="button">Entendi</button>
+    </div>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="layout">
+    <aside id="drawer" aria-label="Módulos e lições">
+      <div class="drawer-head">
+        <h2>Módulos e lições</h2>
+        <button class="drawer-close" id="navClose" type="button" aria-label="Fechar os módulos e lições">✕ Fechar</button>
+      </div>
+      <p class="sub">Do básico ao intermediário, em 10 módulos. <strong>1)</strong> Escolha um exercício. <strong>2)</strong> Aperte o <strong>play</strong> e ouça. <strong>3)</strong> Toque junto, seguindo as peças que acendem e a <strong>partitura</strong>. Estude de 20 a 30 minutos por dia, sempre começando devagar.</p>
+      <div class="progress-card" aria-live="polite">
       <div class="nums" id="progressNums">0 de 0 exercícios</div>
       <div class="lbl">exercícios que você já marcou como feitos</div>
       <div class="bar"><i id="progressBar"></i></div>
     </div>
-  </header>
-
-  <div class="toolbar">
-    <label class="search">
+      <div class="drawer-tools">
+        <label class="search">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       <input id="search" type="search" placeholder="Buscar: samba, paradiddle, virada…" aria-label="Buscar exercício">
     </label>
-    <button class="tgl fav-filter" id="tglFavOnly" aria-pressed="false">★ Favoritos</button>
-    <button class="tgl theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="Alternar entre modo claro e modo escuro">Modo escuro</button>
-    <span class="tip">Regra simples: só avance quando tocar devagar, no tempo e sem errar.</span>
-  </div>
-
-  <div class="layout">
-    <aside id="moduleList" aria-label="Módulos e exercícios"></aside>
+        <div class="drawer-row">
+          <button class="tgl fav-filter" id="tglFavOnly" aria-pressed="false">★ Favoritos</button>
+          <button class="tgl theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="Alternar entre modo claro e modo escuro">Modo escuro</button>
+        </div>
+        <button class="install-btn" id="installBtn" type="button">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/></svg>
+      Baixar como app
+    </button>
+        <span class="tip">Regra simples: só avance quando tocar devagar, no tempo e sem errar.</span>
+      </div>
+      <nav id="moduleList" aria-label="Lista de módulos e exercícios"></nav>
+    </aside>
 
     <main>
       <section class="player" id="player" aria-label="Exercício selecionado">
         <div class="player-head">
           <div class="mod" id="exModule"></div>
           <h2 id="exTitle"></h2>
-          <p id="exDesc"></p>
+          
         </div>
-        <div class="pattern-note" id="exPattern"></div>
-
-        <div class="piece-map" id="pieceMap" hidden>
+        <details class="fold explain" id="explainBox">
+          <summary>Explicação e como tocar</summary>
+          <div class="fold-body">
+            <p id="exDesc"></p>
+            <div class="pattern-note" id="exPattern"></div>
+            <div class="piece-map" id="pieceMap" hidden>
           <h3>Onde cada peça fica na partitura</h3>
           <p>De baixo para cima: bumbo, surdo, caixa, tom 2, tom 1, chimbal, prato de ataque e prato de condução. É sempre nesta posição, em todos os exercícios.</p>
           <svg viewBox="0 0 760 162" role="img" aria-label="Onde cada peça fica na partitura, de baixo para cima: bumbo, surdo, caixa, tom 2, tom 1, chimbal em x, prato de ataque com cabeça redonda e prato de condução em x, acima do chimbal.">
@@ -328,8 +441,86 @@ footer a{color:var(--teal);font-weight:700}
             </g>
           </svg>
         </div>
+          </div>
+        </details>
 
-        <div class="stage">
+        <div class="controls">
+          <button class="play-btn" id="playBtn" aria-label="Tocar exercício">
+            <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>
+          </button>
+          <div class="bpm">
+            <div class="bpm-top">
+              <span class="val" id="bpmVal">60</span><span class="unit">BPM</span>
+              <span class="suggested" id="bpmSuggested"></span>
+            </div>
+            <div class="bpm-row">
+              <button class="step-btn" id="bpmMinus" aria-label="Diminuir a velocidade">−</button>
+              <input type="range" id="bpmRange" min="40" max="180" step="1" value="60" aria-label="Velocidade, em BPM">
+              <button class="step-btn" id="bpmPlus" aria-label="Aumentar a velocidade">+</button>
+            </div>
+          </div>
+          
+        </div>
+        <div class="study-row"><button class="tgl" id="tglStudy" aria-pressed="true" style="display:none">Estudo completo</button></div>
+
+        <div class="scorebox" id="scoreBox">
+          <div class="score-head">
+            <h3>Partitura</h3>
+            <span id="scoreInfo"></span>
+            <span class="score-actions"><button class="pdf-btn" id="scoreFullBtn" type="button" aria-label="Partitura em tela cheia">Tela cheia</button></span>
+          </div>
+          <div class="score-scroll" id="scoreScroll" tabindex="0" aria-label="Partitura do exercício. Toque num compasso para repetir só ele. Toque em outro compasso para repetir um trecho maior.">
+            <div id="score"></div>
+          </div>
+          <details class="fold score-more" id="scoreMore">
+            <summary>Repetir um trecho, PDF e legenda</summary>
+            <div class="fold-body">
+              <div class="loop-bar" id="loopBar">
+            <span class="loop-status" id="loopStatus" aria-live="polite"></span>
+            <span class="loop-fields">
+              <label for="loopFrom">De</label>
+              <input id="loopFrom" type="number" min="1" step="1" inputmode="numeric" aria-label="Primeiro compasso do trecho que vai repetir">
+              <label for="loopTo">até</label>
+              <input id="loopTo" type="number" min="1" step="1" inputmode="numeric" aria-label="Último compasso do trecho que vai repetir">
+              <button class="pdf-btn" id="loopApplyBtn" type="button">Repetir este trecho</button>
+              <button class="pdf-btn loop-clear" id="loopClearBtn" type="button" hidden>Voltar ao exercício todo</button>
+            </span>
+          </div>
+              <div class="pdf-row">
+                <button class="pdf-btn" id="pdfExBtn" type="button">Baixar o PDF deste exercício</button>
+                <button class="pdf-btn" id="pdfModBtn" type="button">Baixar o PDF do módulo todo</button>
+              </div>
+              <div class="score-legend">
+            <span><b>×</b> acima da pauta = chimbal. O × mais alto é o prato de condução.</span>
+            <span>Cabeça redonda no topo = prato de ataque. Cabeça vazada (branca por dentro) = nota que dura 2 tempos.</span>
+            <span><b>( )</b> = nota fantasma: toque bem baixinho.</span>
+            <span><b>&gt;</b> = acento: toque essa nota mais forte.</span>
+            <span><b>D / E</b> = mão direita / mão esquerda. Nos exercícios de pedal, são os pés.</span>
+            <span>Círculo sobre o × = chimbal aberto. Deixe soar.</span>
+            <span>Arco entre duas notas = ligadura: toque uma vez só e deixe o som continuar.</span>
+            <span>Ponto em cima da nota = som curto e seco. Não deixe soar.</span>
+            <span>Notinha pequena antes da nota principal = flam: toque ela bem suave, um pouquinho antes. Flam é só das mãos: nunca vai no bumbo.</span>
+            <span>Haste para cima = mãos. Haste para baixo, embaixo da pauta = pés: bumbo e pedal do chimbal. Nos pés não tem pausa escrita: o espaço vazio é o silêncio.</span>
+            <span>Caixa no meio da pauta, tons em cima, surdo e bumbo embaixo, pedal do chimbal abaixo da pauta.</span>
+            <span>No play, a faixa dourada mostra a nota que está tocando agora.</span>
+          </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="indicators">
+          <span class="pill" id="pillR">D · mão direita</span>
+          <span class="pill" id="pillL">E · mão esquerda</span>
+          <span class="pill" id="pillFoot">Pé</span>
+          <span class="bar-ind" id="barIndicator" aria-live="polite"></span>
+          <div class="beats" id="beatDots"><span class="blbl">Tempos</span></div>
+          <span class="reps-pill" id="repsPill" aria-live="polite">Voltas tocadas: 0</span>
+        </div>
+
+        <details class="fold kit-box" id="kitBox" open>
+          <summary>Bateria que acende</summary>
+          <div class="fold-body">
+            <div class="stage">
           <svg id="kit" viewBox="0 0 640 372" role="img" aria-label="Bateria desenhada: as peças acendem quando soam. Toque numa peça para ouvir o som dela.">
             <defs>
               <radialGradient id="cym" cx="50%" cy="42%" r="65%">
@@ -444,83 +635,24 @@ footer a{color:var(--teal);font-weight:700}
           <div class="count-overlay" id="countOverlay"><span id="countNum"></span></div>
           <div class="stage-hint">Toque numa peça da bateria para ouvir o som dela. No play, cada peça acende na hora em que toca.</div>
         </div>
-
-        <div class="indicators">
-          <span class="pill" id="pillR">D · mão direita</span>
-          <span class="pill" id="pillL">E · mão esquerda</span>
-          <span class="pill" id="pillFoot">Pé</span>
-          <span class="bar-ind" id="barIndicator" aria-live="polite"></span>
-          <div class="beats" id="beatDots"><span class="blbl">Tempos</span></div>
-        </div>
-
-        <div class="controls">
-          <button class="play-btn" id="playBtn" aria-label="Tocar exercício">
-            <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>
-          </button>
-          <div class="bpm">
-            <div class="bpm-top">
-              <span class="val" id="bpmVal">60</span><span class="unit">BPM</span>
-              <span class="suggested" id="bpmSuggested"></span>
-            </div>
-            <div class="bpm-row">
-              <button class="step-btn" id="bpmMinus" aria-label="Diminuir a velocidade">−</button>
-              <input type="range" id="bpmRange" min="40" max="180" step="1" value="60" aria-label="Velocidade, em BPM">
-              <button class="step-btn" id="bpmPlus" aria-label="Aumentar a velocidade">+</button>
-            </div>
           </div>
-          <div class="presets" id="bpmPresets" aria-label="Andamentos rápidos"></div>
-        </div>
+        </details>
 
-        <div class="toggles">
-          <button class="tgl" id="tglLoop" aria-pressed="true">Repetir sem parar</button>
+        <details class="fold options" id="optionsBox">
+          <summary>Opções de estudo</summary>
+          <div class="fold-body">
+            <div class="opt-label">Velocidades rápidas (BPM)</div>
+            <div class="presets" id="bpmPresets" aria-label="Andamentos rápidos"></div>
+            <div class="toggles">
+              <button class="tgl" id="tglLoop" aria-pressed="true">Repetir sem parar</button>
           <button class="tgl" id="tglCount" aria-pressed="true">Contar antes de começar</button>
           <button class="tgl" id="tglMetro" aria-pressed="false">Metrônomo (clique do tempo)</button>
           <button class="tgl" id="tglScore" aria-pressed="true">Mostrar a partitura</button>
-          <button class="tgl" id="tglStudy" aria-pressed="true" style="display:none">Estudo completo</button>
+          
           <button class="tgl" id="tglTrainer" aria-pressed="false" title="A velocidade sobe 2 BPM a cada volta completa, até 30 BPM acima do começo">Acelerar aos poucos (+2 por volta)</button>
-          <span class="reps-pill" id="repsPill" aria-live="polite">Voltas tocadas: 0</span>
-        </div>
-
-        <div class="scorebox" id="scoreBox">
-          <div class="score-head">
-            <h3>Partitura</h3>
-            <span id="scoreInfo"></span>
-            <span class="score-actions">
-              <button class="pdf-btn" id="pdfExBtn" type="button">Baixar o PDF deste exercício</button>
-              <button class="pdf-btn" id="pdfModBtn" type="button">Baixar o PDF do módulo todo</button>
-              <button class="pdf-btn" id="scoreFullBtn" type="button" aria-label="Partitura em tela cheia">Tela cheia</button>
-            </span>
+            </div>
           </div>
-          <div class="loop-bar" id="loopBar">
-            <span class="loop-status" id="loopStatus" aria-live="polite"></span>
-            <span class="loop-fields">
-              <label for="loopFrom">De</label>
-              <input id="loopFrom" type="number" min="1" step="1" inputmode="numeric" aria-label="Primeiro compasso do trecho que vai repetir">
-              <label for="loopTo">até</label>
-              <input id="loopTo" type="number" min="1" step="1" inputmode="numeric" aria-label="Último compasso do trecho que vai repetir">
-              <button class="pdf-btn" id="loopApplyBtn" type="button">Repetir este trecho</button>
-              <button class="pdf-btn loop-clear" id="loopClearBtn" type="button" hidden>Voltar ao exercício todo</button>
-            </span>
-          </div>
-          <div class="score-scroll" id="scoreScroll" tabindex="0" aria-label="Partitura do exercício. Toque num compasso para repetir só ele. Toque em outro compasso para repetir um trecho maior.">
-            <div id="score"></div>
-          </div>
-          <div class="score-legend">
-            <span><b>×</b> acima da pauta = chimbal. O × mais alto é o prato de condução.</span>
-            <span>Cabeça redonda no topo = prato de ataque. Cabeça vazada (branca por dentro) = nota que dura 2 tempos.</span>
-            <span><b>( )</b> = nota fantasma: toque bem baixinho.</span>
-            <span><b>&gt;</b> = acento: toque essa nota mais forte.</span>
-            <span><b>D / E</b> = mão direita / mão esquerda. Nos exercícios de pedal, são os pés.</span>
-            <span>Círculo sobre o × = chimbal aberto. Deixe soar.</span>
-            <span>Arco entre duas notas = ligadura: toque uma vez só e deixe o som continuar.</span>
-            <span>Ponto em cima da nota = som curto e seco. Não deixe soar.</span>
-            <span>Notinha pequena antes da nota principal = flam: toque ela bem suave, um pouquinho antes. Flam é só das mãos: nunca vai no bumbo.</span>
-            <span>Haste para cima = mãos. Haste para baixo, embaixo da pauta = pés: bumbo e pedal do chimbal. Nos pés não tem pausa escrita: o espaço vazio é o silêncio.</span>
-            <span>Caixa no meio da pauta, tons em cima, surdo e bumbo embaixo, pedal do chimbal abaixo da pauta.</span>
-            <span>No play, a faixa dourada mostra a nota que está tocando agora.</span>
-          </div>
-        </div>
-
+        </details>
 
         <div class="player-foot">
           <button class="nav-btn" id="prevBtn">← Anterior</button>
@@ -2528,6 +2660,7 @@ function updateLoopUI(){
   if(document.activeElement!==from)from.value=loopSel?loopSel.a+1:"";
   if(document.activeElement!==to)to.value=loopSel?loopSel.b+1:"";
   $("loopClearBtn").hidden=!loopSel;
+  var sm=$("scoreMore");if(sm&&loopSel)sm.open=true;
   var st=$("loopStatus");
   if(!loopSel){
     st.innerHTML="<b>Repetir um trecho:</b> toque num compasso da partitura para repetir só ele. Toque em outro compasso para repetir um trecho maior. Ou escreva os números ao lado.";
@@ -3318,6 +3451,7 @@ function renderList(){
 }
 function updateProgress(){
   $("progressNums").textContent=done.size+" de "+flat.length+" exercícios";
+  var pill=$("progressPill");if(pill)pill.textContent=done.size+"/"+flat.length;
   $("progressBar").style.width=(flat.length?done.size/flat.length*100:0)+"%";
 }
 
@@ -3359,8 +3493,12 @@ function selectExercise(e,scroll){
   reps=0;$("repsPill").textContent="Voltas tocadas: 0";
   updateDoneBtn();updateFavBtn();
   renderList();
-  if(scroll&&window.innerWidth<=900)
-    $("player").scrollIntoView({behavior:"smooth",block:"start"});
+  if(scroll&&window.innerWidth<=900){
+    document.body.classList.remove("nav-open");
+    var scrim=$("scrim");if(scrim)scrim.hidden=true;
+    var nb=$("navBtn");if(nb)nb.setAttribute("aria-expanded","false");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
 }
 function updateDoneBtn(){
   var isDone=done.has(current.id);
@@ -3874,6 +4012,143 @@ try{
 
 updateProgress();
 selectExercise(flat[0],false);
+})();
+</script>
+<script>
+/* ---------- gaveta de módulos e lições ----------
+   No celular ela fica escondida e abre por cima da tela de estudo.
+   No computador ela fica ao lado, e o botão Lições esconde/mostra
+   para a partitura ganhar a largura toda. */
+(function(){
+  var btn=document.getElementById("navBtn"),
+      closeBtn=document.getElementById("navClose"),
+      scrim=document.getElementById("scrim"),
+      drawer=document.getElementById("drawer");
+  if(!btn||!drawer) return;
+  function mobile(){ return window.innerWidth<=900; }
+  function visible(){
+    return mobile() ? document.body.classList.contains("nav-open")
+                    : !document.body.classList.contains("nav-closed");
+  }
+  function sync(){
+    btn.setAttribute("aria-expanded",visible()?"true":"false");
+    if(scrim) scrim.hidden=!(mobile()&&visible());
+  }
+  function rebreak(){
+    /* a partitura se requebra na largura nova */
+    setTimeout(function(){ window.dispatchEvent(new Event("resize")); },260);
+  }
+  function open(){
+    if(mobile()) document.body.classList.add("nav-open");
+    else document.body.classList.remove("nav-closed");
+    sync(); rebreak();
+    if(mobile()&&closeBtn) closeBtn.focus();
+  }
+  function close(refocus){
+    if(mobile()) document.body.classList.remove("nav-open");
+    else document.body.classList.add("nav-closed");
+    sync(); rebreak();
+    if(refocus) btn.focus();
+  }
+  btn.addEventListener("click",function(){ visible()?close(false):open(); });
+  if(closeBtn) closeBtn.addEventListener("click",function(){ close(true); });
+  if(scrim) scrim.addEventListener("click",function(){ close(true); });
+  document.addEventListener("keydown",function(ev){
+    if(ev.key==="Escape"&&mobile()&&visible()) close(true);
+  });
+  var wasMobile=mobile();
+  window.addEventListener("resize",function(){
+    if(mobile()!==wasMobile){ wasMobile=mobile(); sync(); }
+  });
+  sync();
+})();
+</script>
+<script>
+/* ---------- baixar como app (PWA) ----------
+   Os arquivos do app (manifesto, ícones e o que faz funcionar offline)
+   podem estar na mesma pasta da página (site publicado) ou em assets/.
+   O código descobre onde estão e liga tudo sozinho. */
+(function(){
+  var btn=document.getElementById("installBtn");
+  var overlay=document.getElementById("installOverlay");
+  var closeBtn=document.getElementById("installClose");
+  if(!btn||!overlay) return;
+
+  function jaInstalado(){
+    return (window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)
+      || window.navigator.standalone===true;
+  }
+  if(jaInstalado()){ btn.hidden=true; }
+
+  function ligarArquivos(base){
+    var head=document.head;
+    function link(rel,href,extra){
+      var el=document.createElement("link"); el.rel=rel; el.href=href;
+      if(extra) for(var k in extra) el.setAttribute(k,extra[k]);
+      head.appendChild(el);
+    }
+    link("manifest",base+"manifest.webmanifest");
+    link("apple-touch-icon",base+"apple-touch-icon.png",{sizes:"180x180"});
+    link("icon",base+"icon-192.png",{type:"image/png",sizes:"192x192"});
+    /* offline: só registra quando o sw.js está na pasta da página,
+       que é onde ele pode cuidar do site inteiro */
+    if(base===""&&"serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+      navigator.serviceWorker.register("sw.js").catch(function(){});
+    }
+  }
+  function existe(url){
+    if(!window.fetch) return Promise.reject();
+    return fetch(url,{method:"HEAD"}).then(function(r){
+      var tipo=(r.headers.get("content-type")||"").toLowerCase();
+      if(!r.ok||tipo.indexOf("html")>-1) throw new Error("nao");
+      return true;
+    });
+  }
+  if(window.self!==window.top){
+    /* dentro de uma prévia embutida: arquivos em assets/, sem sondar */
+    ligarArquivos("assets/");
+  }else{
+    existe("manifest.webmanifest").then(function(){ ligarArquivos(""); })
+    .catch(function(){
+      return existe("assets/manifest.webmanifest").then(function(){ ligarArquivos("assets/"); });
+    })
+    .catch(function(){ ligarArquivos(""); });
+  }
+
+  /* quando o navegador oferece a instalação, o botão instala de verdade */
+  var convite=null;
+  window.addEventListener("beforeinstallprompt",function(ev){
+    ev.preventDefault(); convite=ev; if(!jaInstalado()) btn.hidden=false;
+  });
+  window.addEventListener("appinstalled",function(){
+    convite=null; btn.hidden=true; overlay.hidden=true;
+  });
+
+  /* destaca a instrução do aparelho da pessoa */
+  var ua=navigator.userAgent||"";
+  var plat=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)
+    ? "ios" : (/android/i.test(ua) ? "android" : "desktop");
+  var boxes=overlay.querySelectorAll(".plat");
+  for(var i=0;i<boxes.length;i++){
+    if(boxes[i].getAttribute("data-plat")===plat) boxes[i].classList.add("now");
+  }
+
+  btn.addEventListener("click",function(){
+    if(convite){
+      /* mostra a janelinha de instalação do próprio navegador */
+      convite["prompt"]();
+      if(convite.userChoice) convite.userChoice.then(function(){ convite=null; });
+    }else{
+      overlay.hidden=false;
+      if(closeBtn) closeBtn.focus();
+    }
+  });
+  function fechar(){ overlay.hidden=true; btn.focus(); }
+  if(closeBtn) closeBtn.addEventListener("click",fechar);
+  overlay.addEventListener("click",function(ev){ if(ev.target===overlay) fechar(); });
+  document.addEventListener("keydown",function(ev){
+    if(ev.key==="Escape"&&!overlay.hidden) fechar();
+  });
 })();
 </script>
 </body>
