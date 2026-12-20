@@ -18,6 +18,7 @@
   9. Pozzoli — leitura de ritmo
   10. Aprendendo Ritmos (blues, funk, louvor, samba, sertanejo e rock)
 - **162 exercícios** para ouvir e tocar junto, com a partitura de cada um.
+- **Partitura legível**: mãos com haste para cima, pés (bumbo e pedal) com haste para baixo, sem monte de pausas. Flam só das mãos, nunca no bumbo.
 - **Explicação simples em cada exercício**: o que é e como tocar, passo a passo.
 - **Som de bateria** feito no próprio navegador: notas fortes, notas baixinhas, flam e notas ligadas, como está na partitura da tela.
 - **Bateria desenhada** que acende na hora em que cada peça toca. Toque numa peça para ouvir o som dela.

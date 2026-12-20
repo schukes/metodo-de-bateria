@@ -150,7 +150,7 @@ main{min-width:0;position:sticky;top:14px}
 .score-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:6px}
 .score-head h3{margin:0;font-size:1rem;font-weight:900}
 .score-head span{color:var(--muted);font-size:.82rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
-.score-scroll{overflow:auto;max-height:560px;-webkit-overflow-scrolling:touch;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:4px 2px}
+.score-scroll{overflow:auto;max-height:min(78vh,920px);-webkit-overflow-scrolling:touch;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:4px 2px}
 .score-scroll:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #score svg{display:block;height:auto;max-width:none;touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none}
 .loop-sel{fill:var(--gold);fill-opacity:0;stroke:var(--accent);stroke-width:2;stroke-opacity:0;pointer-events:none}
@@ -503,14 +503,15 @@ footer a{color:var(--teal);font-weight:700}
           </div>
           <div class="score-legend">
             <span><b>×</b> acima da pauta = chimbal. O × mais alto é o prato de condução.</span>
-            <span>Cabeça redonda no topo = prato de ataque.</span>
+            <span>Cabeça redonda no topo = prato de ataque. Cabeça vazada (branca por dentro) = nota que dura 2 tempos.</span>
             <span><b>( )</b> = nota fantasma: toque bem baixinho.</span>
             <span><b>&gt;</b> = acento: toque essa nota mais forte.</span>
             <span><b>D / E</b> = mão direita / mão esquerda. Nos exercícios de pedal, são os pés.</span>
             <span>Círculo sobre o × = chimbal aberto. Deixe soar.</span>
             <span>Arco entre duas notas = ligadura: toque uma vez só e deixe o som continuar.</span>
             <span>Ponto em cima da nota = som curto e seco. Não deixe soar.</span>
-            <span>Notinha pequena antes da nota principal = flam: toque ela bem suave, um pouquinho antes.</span>
+            <span>Notinha pequena antes da nota principal = flam: toque ela bem suave, um pouquinho antes. Flam é só das mãos: nunca vai no bumbo.</span>
+            <span>Haste para cima = mãos. Haste para baixo, embaixo da pauta = pés: bumbo e pedal do chimbal. Nos pés não tem pausa escrita: o espaço vazio é o silêncio.</span>
             <span>Caixa no meio da pauta, tons em cima, surdo e bumbo embaixo, pedal do chimbal abaixo da pauta.</span>
             <span>No play, a faixa dourada mostra a nota que está tocando agora.</span>
           </div>
@@ -1013,71 +1014,71 @@ var MODULES=[
   /* Blues */
   ex("blues1","Blues 1 · Groove clássico (4/4)",
    "O ritmo básico do blues: firme, constante e com balanço. As colcheias são tocadas uma longa e uma curta, como um gingado.",
-   "Chimbal em colcheias com swing, caixa no 2 e no 4, bumbo no 1 e no 3.",
-   {steps:8,bpm:80,swing:true,t:{hat:"x.x.x.x.",snare:"..X...X.",kick:"X...X..."}}),
+   "Chimbal em colcheias com swing (uma longa, uma curta), caixa no 2 e no 4, bumbo no 1 e no 3.",
+   {steps:8,bpm:80,swing:true,t:{hat:"xxxxxxxx",snare:"..X...X.",kick:"X...X..."}}),
   ex("blues2","Blues 2 · Tercinas",
    "O blues com tercinas: cada tempo dividido em 3 notas iguais. É o balanço mais típico do estilo.",
-   "Chimbal em colcheias com swing, caixa no 2 e no 4 com fantasmas ao redor, bumbo no 1 e no 3.",
-   {bpm:80,t:{hat:"x.x.x.x.x.x.x.x.",snare:"..g.X.g...g.X.g.",kick:"X.......X......."}}),
+   "Chimbal em tercinas (3 notas por tempo), caixa no 2 e no 4, bumbo no 1 e no 3. Conte 1-2-3, 2-2-3.",
+   {steps:12,bpm:80,t:{hat:"xxxxxxxxxxxx",snare:"...X.....X..",kick:"X.....X....."}}),
   ex("blues3","Blues 3 · Condução e chimbal com os pés",
-   "A mão direita passa para o prato de condução e o pé esquerdo marca o chimbal nos tempos.",
-   "Chimbal em colcheias swingadas com acento nas cabeças, caixa no 2 e no 4, bumbo no 1 e no 3. Compare com o swing desligado tocando reto.",
-   {steps:8,bpm:90,swing:true,t:{hat:"XxXxXxXx",snare:"..X...X.",kick:"X...X..."}}),
+   "A mão direita passa para o prato de condução e o pé esquerdo marca o chimbal junto com a caixa, nos tempos 2 e 4.",
+   "Condução em colcheias com swing, pedal do chimbal no 2 e no 4, caixa no 2 e no 4, bumbo no 1 e no 3.",
+   {steps:8,bpm:90,swing:true,t:{ride:"xxxxxxxx",hatPedal:"..x...x.",snare:"..X...X.",kick:"X...X..."}}),
   ex("blues4","Blues 4 · Tercina na condução + fills",
-   "Tercinas no prato de condução, pé esquerdo no chimbal e viradas no fim para fechar a frase.",
-   "Chimbal em colcheias com swing, caixa no 2 e no 4, bumbo no 1, no “&” do 2 e no 3.",
-   {steps:8,bpm:85,swing:true,t:{hat:"x.x.x.x.",snare:"..X...X.",kick:"X..X X...".replace(/ /g,"")}}),
+   "Tercinas no prato de condução, pé esquerdo no chimbal nos tempos 2 e 4 e viradas no fim para fechar a frase.",
+   "Condução em tercinas, pedal do chimbal no 2 e no 4, caixa no 2 e no 4, bumbo no 1 e no 3.",
+   {steps:12,bpm:85,t:{ride:"xxxxxxxxxxxx",hatPedal:"...x.....x..",snare:"...X.....X..",kick:"X.....X....."}}),
   /* Funk / Dance */
   ex("funk1","Funk 1 · Groove básico",
    "O ritmo básico do funk: forte, dançante e bem encaixado. O segredo é tocar relaxado, sem endurecer.",
-   "Chimbal em colcheias com acento forte no primeiro tempo, caixa no 2 e no 4, bumbo sincopado no 1 e no meio do compasso.",
-   {steps:8,bpm:95,t:{hat:"Xxxxxxxx",snare:"..X...X.",kick:"X...X..X".slice(0,8)}}),
+   "Chimbal em semicolcheias com acento no 1, caixa no 2 e no 4, bumbo sincopado: no 1, no “e” do 2, no “e” do 3 e na última notinha do compasso.",
+   {bpm:95,t:{hat:"Axxxxxxxxxxxxxxx",snare:"....X.......X...",kick:"X.....X...X....X"}}),
   ex("funk2","Funk 2 · Semicolcheias no chimbal",
-   "O chimbal do funk com 4 notas por tempo. A mão não para: relaxe o pulso.",
-   "Chimbal em semicolcheias, caixa no 2 e no 4 cercada de fantasmas, bumbo sincopado.",
-   {bpm:90,t:{hat:"XgxgXgxgXgxgXgxg",snare:"g.g.X.gg.g.X.g.g",kick:"X......X..X....."}}),
+   "O chimbal do funk com 4 notas por tempo e notas fantasmas na caixa entre as batidas fortes. A mão não para: relaxe o pulso.",
+   "Chimbal em semicolcheias, caixa no 2 e no 4 cercada de fantasmas, bumbo sincopado no 1, no “e” do 2, no “e” do 3 e no “e” do 4.",
+   {bpm:90,t:{hat:"Axxxxxxxxxxxxxxx",snare:".g.gX.g.g.gX.g.g",kick:"X.....X...X...X."}}),
   ex("funk3","Funk 3 · Pausa do pedal",
-   "Aqui o pedal do chimbal faz uma pausa antes da caixa. O silêncio do pé também faz parte do ritmo.",
-   "Chimbal em colcheias, caixa no 2 e no 4, bumbo deslocado para os contratempos do 2 e do 4.",
-   {steps:8,bpm:95,t:{hat:"xxxxxxxx",snare:"..X...X.",kick:"X..X..XX".slice(0,8)}}),
+   "Aqui o pedal do chimbal marca só os tempos 1 e 3 e faz pausa antes da caixa. O silêncio do pé também faz parte do ritmo.",
+   "Chimbal em colcheias, pedal do chimbal no 1 e no 3 (pausa antes da caixa), caixa no 2 e no 4, bumbo no 1, no “e” do 2, no 3 e no “e” do 4.",
+   {steps:8,bpm:95,t:{hat:"xxxxxxxx",hatPedal:"x...x...",snare:"..X...X.",kick:"X..XX..X"}}),
   ex("funk4","Funk 4 · Fills em crescendo",
-   "Virada na caixa que começa bem baixinho e vai crescendo até ficar forte. Esse crescimento se chama crescendo.",
-   "Chimbal em semicolcheias, bumbo forte no 1 e no 3, caixa no 2 e no 4, notas fantasmas leves entre os acentos.",
-   {bpm:110,t:{hat:"xgxgxgxgxgxgxgxg",kick:"X.......X.......",snare:"..g.X.g...g.X.g."}}),
+   "Primeiro o groove, depois a virada na caixa que começa bem baixinho e vai crescendo até ficar forte. Esse crescimento se chama crescendo.",
+   "Groove de funk por um compasso e, no seguinte, caixa em semicolcheias crescendo do sussurro até o forte.",
+   {bpm:110,t:{hat:"Axxxxxxxxxxxxxxx",snare:"....X.......X...",kick:"X.....X...X....X"}}),
   /* Harpa Cristã */
   ex("harpa1","Harpa Cristã 1 · Marchinha (2/4) e valsa (3/4)",
    "Levadas para acompanhar cânticos: a marchinha, com 2 tempos por compasso, e a valsa, com 3 tempos.",
-   "Bumbo no 1 e no 3, caixa no 2 e no 4, chimbal em colcheias contínuas.",
-   {steps:8,bpm:75,t:{kick:"X...X...",snare:"..X...X.",hat:"x.x.x.x."}}),
-  ex("harpa2","Sertanejo e pop rock",
-   "Sertanejo e pop rock, com 2 notas por tempo no chimbal. Dois ritmos parecidos: repare no que muda no bumbo.",
-   "Bumbo no 1 e no 3, caixa no 2 e no 4 com fantasmas suaves, chimbal em colcheias.",
-   {bpm:75,t:{hat:"x.x.x.x.x.x.x.x.",kick:"X.......X.......",snare:"....X.g.....X.g."}}),
+   "Marchinha: bumbo no 1, caixa no 2, chimbal em colcheias e pedal junto com o bumbo. Valsa: bumbo no 1, caixa no 2 e no 3.",
+   {steps:4,beats:2,bpm:75,t:{kick:"X...",snare:"..X.",hat:"xxxx",hatPedal:"x..."}}),
+  ex("harpa2","Harpa Cristã 2 · Levada de louvor (4/4)",
+   "A levada mais usada nos cânticos de louvor: condução leve, bumbo com balanço e caixa firme. Toque pensando em acompanhar quem canta.",
+   "Condução em colcheias, pedal do chimbal no 2 e no 4, caixa no 2 e no 4, bumbo no 1, no “e” do 2 e no 3.",
+   {steps:8,bpm:75,t:{ride:"xxxxxxxx",hatPedal:"..x...x.",snare:"..X...X.",kick:"X..XX..."}}),
   ex("harpa3","Harpa Cristã 3 · Ritmo 3/4",
    "Ritmo de 3 tempos por compasso, comum em cânticos mais lentos. Calmo e confortável de tocar.",
-   "Bumbo no 1, caixa no 2 e no 3, chimbal em colcheias.",
+   "Bumbo no 1, caixa no 2 e no 3, chimbal em colcheias. Conte 1, 2, 3.",
    {steps:6,beats:3,bpm:70,t:{kick:"X.....",snare:"..X.X.",hat:"xxxxxx"}}),
-  ex("harpa4","Balada, ritmo jovem e blues rock",
-   "Três levadas: balada, ritmo jovem e blues rock. Toque uma de cada vez.",
-   "Mesmo padrão do ritmo básico 4/4, agora com condução no prato. Toque e varie o BPM com o controle deslizante.",
-   {steps:8,bpm:70,t:{kick:"X...X...",snare:"..X...X.",ride:"x.x.x.x."}}),
+  ex("harpa4","Harpa Cristã 4 · Balada de louvor",
+   "Balada lenta de louvor: condução suave, caixa firme e bumbo com balanço, sem pressa.",
+   "Condução em colcheias, pedal do chimbal no 2 e no 4, caixa no 2 e no 4, bumbo no 1, no “e” do 2 e no 3. No fim, o chimbal abre no “e” do 4.",
+   {steps:8,bpm:70,t:{ride:"xxxxxxx.",hatOpen:".......o",hatPedal:"..x...x.",snare:"..X...X.",kick:"X..XX..X"}}),
   /* Samba */
   ex("samba1","Samba 1 · Básico no chimbal e caixa",
-   "A levada básica do samba, com 2 tempos por compasso. Chimbal, bumbo e caixa marcando o balanço do estilo.",
-   "Dois compassos de 2/4: chimbal em semicolcheias com acentos sincopados, caixa com toques secos no contratempo e bumbo no tempo 1 de cada compasso.",
-   {steps:16,bpm:90,t:{hat:"X.xxX.xxX.xxX.xx",snare:"..x...x...x...x.",kick:"X.......X......."}}),
+   "A levada básica do samba na bateria, com 2 tempos por compasso. O bumbo imita o surdo: forte no tempo 2 e suave no tempo 1.",
+   "Chimbal em semicolcheias com acento nos “e”, caixa seca nas síncopas e bumbo de surdo: suave no 1, forte no 2.",
+   {steps:8,beats:2,bpm:90,t:{hat:"xxAxxxxx",snare:"...x..x.",kick:"m...X..."}}),
   ex("samba2","Samba 2 · Pedal nos contratempos",
-   "A mesma levada de samba, agora com o pé esquerdo marcando o chimbal entre os tempos, nos “e”.",
-   "Levada base com abertura de chimbal no fim de cada compasso de 2/4, caixa no contratempo, bumbo no 1.",
-   {steps:16,bpm:90,t:{hat:"X.xxX.x.X.xxX.x.",hatOpen:".......o.......o",snare:"..x...x...x...x.",kick:"X.......X......."}}),
+   "A mesma levada de samba, agora com o pé esquerdo marcando o chimbal nos “e”, entre os tempos.",
+   "Levada de samba igual à anterior, com o pedal do chimbal pisando nos “e” de cada tempo.",
+   {steps:8,beats:2,bpm:90,t:{hat:"xxAxxxxx",hatPedal:"..x...x.",snare:"...x..x.",kick:"m...X..."}}),
   ex("samba3","Samba 3 · Refazer com caixa",
-   "Depois de aprender o desenho, refaça o exercício tocando com a caixa.",
-   "Chimbal sincopado em semicolcheias, caixa seca no contratempo e bumbo deslocado para o “&” de cada tempo.",
-   {steps:16,bpm:90,t:{hat:"X.xxX.xxX.xxX.xx",snare:"..x...x...x...x.",kick:"..X...X...X...X."}}),
+   "Depois de aprender o desenho, refaça o exercício com a caixa mais cheia, preenchendo os espaços.",
+   "Chimbal em semicolcheias, caixa preenchendo entre as síncopas e bumbo de surdo: suave no 1, forte no 2.",
+   {steps:8,beats:2,bpm:90,t:{hat:"xxAxxxxx",snare:".x.x.xx.",kick:"m...X..."}}),
   ex("samba4","Samba 4 · Divisões no aro da caixa",
-   "As notas rápidas agora vão no aro da caixa, que é a borda de metal dela. O som fica seco e estalado.",
-   "Levada base com fantasmas preenchendo a caixa entre os toques secos, chimbal sincopado e bumbo no 1.",
-   {steps:16,bpm:90,t:{hat:"X.xxX.xxX.xxX.xx",snare:"g.xg.gxg.xg.gxg.",kick:"X.......X......."}}),
+   "As notas rápidas agora vão na caixa bem baixinhas, com os acentos no aro, que é a borda de metal dela. O som fica seco e estalado.",
+   "Caixa em semicolcheias bem baixinhas com acento nas síncopas, chimbal marcando e bumbo de surdo no 2.",
+   {steps:8,beats:2,bpm:90,t:{hat:"xxAxxxxx",snare:"gggXggXg",kick:"m...X..."}}),
   /* Sertanejo */
   ex("sert1","Sertanejo 1 · Padrão básico",
    "A levada clássica do sertanejo: simples, com balanço, feita para acompanhar violão e viola.",
@@ -1085,39 +1086,33 @@ var MODULES=[
    {steps:8,bpm:85,t:{kick:"X...X...",snare:"..X...X.",hat:"xxxxxxxx"}}),
   ex("sert2","Sertanejo 2 · Notas fantasmas",
    "O sertanejo com notas fantasmas: sussurros na caixa entre as batidas fortes, deixando a levada mais leve.",
-   "Padrão básico com fantasmas na caixa entre o 2 e o 4, chimbal fechado em colcheias.",
-   {bpm:85,t:{hat:"x.x.x.x.x.x.x.x.",kick:"X.......X.......",snare:"....X.g.....X.g."}}),
+   "Chimbal em semicolcheias, caixa no 2 e no 4 com sussurros antes e depois, bumbo no 1 e no 3.",
+   {bpm:85,t:{hat:"xxxxxxxxxxxxxxxx",kick:"X.......X.......",snare:"...gX..g...gX..g"}}),
   ex("sert3","Sertanejo 3 · Semicolcheias",
    "O chimbal acelera: 4 notas por tempo, com caixa e bumbo firmes nos lugares de sempre.",
-   "Bumbo no 1, no “&” do 2, no 3 e no “&” do 4; caixa no 2 e no 4; chimbal em colcheias.",
-   {steps:8,bpm:90,t:{kick:"X..XX..X",snare:"..X...X.",hat:"xxxxxxxx"}}),
+   "Chimbal em semicolcheias, caixa no 2 e no 4, bumbo no 1, no “e” do 2, no 3 e no “e” do 4.",
+   {bpm:90,t:{hat:"xxxxxxxxxxxxxxxx",snare:"....X.......X...",kick:"X.....X.X.....X."}}),
   ex("sert4","Sertanejo 4 · Semicolcheias com bumbo extra",
-   "Igual ao anterior, mas o bumbo ganha uma batida extra, reforçada, um pouquinho antes da caixa.",
-   "Levada com abertura de chimbal no “&” do 4, bumbo com balanço e caixa no 2 e no 4.",
-   {steps:8,bpm:100,t:{hat:"xxxxxxx.",hatOpen:".......o",kick:"X..XX...",snare:"..X...X."}}),
+   "Igual ao anterior, mas o bumbo ganha uma batida extra um pouquinho antes da caixa, e o chimbal abre no fim do compasso.",
+   "Chimbal em semicolcheias abrindo no “e” do 4, bumbo extra antes da caixa, caixa no 2 e no 4.",
+   {bpm:100,t:{hat:"xxxxxxxxxxxxxx.x",hatOpen:"..............o.",kick:"X..X....X..X...X",snare:"....X.......X..."}}),
   /* Rock */
   ex("rock1","Rock 1 · Condução em colcheias",
    "O ritmo básico do rock: prato de condução marcando, bumbo e caixa fortes. Energia com tempo firme.",
-   "Bumbo no 1 e no 3, caixa forte no 2 e no 4, chimbal em colcheias.",
-   {steps:8,bpm:100,t:{kick:"X...X...",snare:"..X...X.",hat:"xxxxxxxx"}}),
+   "Condução em colcheias, bumbo no 1 e no 3, caixa forte no 2 e no 4.",
+   {steps:8,bpm:100,t:{ride:"xxxxxxxx",kick:"X...X...",snare:"..X...X."}}),
   ex("rock2","Rock 2 · Bumbo dobrado",
    "A variação com o bumbo dobrado: duas batidas seguidas um pouquinho antes do tempo 3.",
-   "Groove de rock com chimbal aberto nos contratempos do 2 e do 4, caixa forte no 2 e no 4.",
-   {steps:8,bpm:105,t:{hat:"xx.xx..x",hatOpen:"..o...o.",kick:"X...X...",snare:"..X...X."}}),
+   "Condução em colcheias, caixa forte no 2 e no 4, bumbo no 1, dobrado antes do 3 e no 3.",
+   {bpm:105,t:{ride:"x.x.x.x.x.x.x.x.",snare:"....X.......X...",kick:"X.....XXX......."}}),
   ex("rock3","Rock 3 · Fills em sextinas",
    "Viradas rápidas em sextinas, 6 notas por tempo, descendo da caixa para os tons.",
-   "Chimbal em semicolcheias, caixa forte no 2 e no 4 com fantasmas, bumbo no 1 e no 3 com reforço no fim do compasso.",
-   {bpm:100,t:{hat:"XgxgXgxgXgxgXgxg",snare:"..g.X.g...g.X.g.",kick:"X.......X.....XX".slice(0,16)}}),
+   "Primeiro o groove com condução em tercinas de colcheia. Depois a virada em sextinas: caixa, tom 1, tom 2 e surdo, 6 notas em cada tempo.",
+   {steps:24,bpm:100,t:{ride:"x.x.x.x.x.x.x.x.x.x.x.x.",snare:"......X...........X.....",kick:"X...........X..........."}}),
   ex("rock4","Rock 4 · Groove e virada",
    "Ritmo e virada juntos: a levada anda firme e a virada desce pelos tambores no fim da frase.",
-   "Groove de rock por um compasso e meio e virada descendo caixa → tons → surdo com bumbo junto, voltando com crash.",
-   {steps:32,beats:8,bpm:100,t:{
-     crash:"X...............................",
-     hat:"xxxxxxxxxxxxxxxx................",
-     snare:"....X.......X.......X...xxxx....",
-     tom1:"............................xx..",
-     floor:"..............................xx",
-     kick:"X.......X.......X.......X.x.x.x."}})
+   "Groove de rock na condução por um compasso e virada descendo caixa, tons e surdo no compasso seguinte.",
+   {steps:8,bpm:100,t:{ride:"xxxxxxxx",kick:"X...X...",snare:"..X...X."}})
  ]}
 ];
 
@@ -1184,9 +1179,13 @@ function barsFrom(spec,steps,beats,label){
           tracks[piece].substring(step+1);
       }
     });
-    var grace=flams.map(function(step){
+    var grace=[];
+    flams.forEach(function(step){
       var main=hands[step]||"R";
-      return {s:step,off:-0.06,p:"snare",v:.3,h:main==="R"?"L":"R"};
+      var hand=["snare","tom1","tom2","floor"].filter(function(p){
+        return tracks[p]&&velOf(tracks[p][step])>0;})[0];
+      if(!hand)return; /* flam é das mãos: sem mão na coluna, sem flam */
+      grace.push({s:step,off:-0.06,p:hand,v:.3,h:main==="R"?"L":"R"});
     });
     return sbar(steps,beats,label,tracks,hands,
       {grace:grace,staccato:staccato,dyn:dyn,durs:durs,voice:voice,marks:marks});
@@ -1243,6 +1242,7 @@ function applyStudy(id,bars,opts){
   if(opts.bpm)e.bpm=opts.bpm;
   if(opts.writtenBpm!==undefined)e.writtenBpm=opts.writtenBpm;
   if(opts.voice)e.voice=opts.voice;
+  if(opts.swing!==undefined)e.swing=opts.swing;
 }
 
 /* --- Módulo 1, Exercício 1: quadro das peças + 10 compassos. */
@@ -1387,8 +1387,10 @@ function applyStudy(id,bars,opts){
       t[pc][i*stepsPer]="x";
       var main=i%2===0?"R":"L";
       hands[i*stepsPer]=main;
-      /* flam escrito: nota de graça da outra mão, bem junto da principal */
-      if(flam)grace.push({s:i*stepsPer,off:-0.06,p:pc,v:.3,h:main==="R"?"L":"R"});
+      /* flam é das mãos: notinha suave só antes da caixa.
+         Nos tons e no surdo a nota vai limpa, sem flam. */
+      if(flam&&pc==="snare")
+        grace.push({s:i*stepsPer,off:-0.06,p:pc,v:.3,h:main==="R"?"L":"R"});
     });
     Object.keys(t).forEach(function(pc){t[pc]=t[pc].join("");});
     return sbar(16,4,"4/4",t,hands.join(""),{grace:grace});
@@ -1414,7 +1416,7 @@ function applyStudy(id,bars,opts){
   ];
   bars9.forEach(function(b,i){b.label="4/4 · frase "+(i+1);});
   applyStudy("m1e4",bars9,{meterLabel:"4/4",bpm:120,baseBars:bars9.slice(0,2),
-    pattern:"1) São 11 frases curtas, uma depois da outra. 2) Cada frase começa na caixa e desce: tom 1, tom 2 e surdo. 3) Repare no flam: uma notinha bem suave toca um pouquinho antes da nota principal. Toque devagar, uma frase de cada vez."});
+    pattern:"1) São 11 frases curtas, uma depois da outra. 2) Cada frase começa na caixa e desce: tom 1, tom 2 e surdo. 3) Repare no flam na caixa: uma notinha bem suave, com a outra mão, toca um pouquinho antes da nota principal. Nos tons e no surdo não tem flam. Toque devagar, uma frase de cada vez."});
   /* Valores das notas: grade fina (32 passos por compasso) para
      caber a nota mais curta; semibreve e mínima soam no ataque. */
   var bars11=[];
@@ -1490,7 +1492,7 @@ function applyStudy(id,bars,opts){
    Fórmula 4/4 e andamento de referência de 120 BPM.
    Ligaduras do chimbal/pedal soam sem novo ataque (sufixo T). */
 (function(){
-  applyStudy("m2e1",barsFrom(["v:down hk hk hAs hs hk hk hAs hs","v:down hk hk hAs hs hk hk hAs hs","v:down hk hk hAs hs hks hk hAs hs","v:down hk hk hAs hs hks hk hAs hs","v:down hks hk hAs hs hks hk hAs hs","v:down hks hk hAs hs hks hk hAs hs"],8,4,"2/4"),{meterLabel:"2/4",bpm:120,pattern:"São 3 exercícios, com 2 compassos cada. 1) Chimbal em colcheias: 2 notas por tempo, contando 1 e 2 e 3 e 4 e. 2) O bumbo toca dobrado nos tempos 1 e 3 e a caixa dobrada nos tempos 2 e 4, com acento no chimbal junto da caixa. 3) No exercício 02 entra caixa junto do bumbo do tempo 3. No 03, também no tempo 1. Cada compasso tem 8 notas rápidas: conte 1 e 2 e 3 e 4 e."});
+  applyStudy("m2e1",barsFrom(["v:down hk hk hAs hs hk hk hAs hs","v:down hk hk hAs hs hk hk hAs hs","v:down hk hk hAs hs hks hk hAs hs","v:down hk hk hAs hs hks hk hAs hs","v:down hks hk hAs hs hks hk hAs hs","v:down hks hk hAs hs hks hk hAs hs"],8,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"São 3 exercícios, com 2 compassos cada. 1) Chimbal em colcheias: 2 notas por tempo, contando 1 e 2 e 3 e 4 e. 2) O bumbo toca dobrado nos tempos 1 e 3 e a caixa dobrada nos tempos 2 e 4, com acento no chimbal junto da caixa. 3) No exercício 02 entra caixa junto do bumbo do tempo 3. No 03, também no tempo 1. Cada compasso tem 8 notas rápidas: conte 1 e 2 e 3 e 4 e."});
   applyStudy("m2e2",barsFrom(["sAp s s s sAp s s s sAp s s s sAp s s s | RLRLRLRLRLRLRLRL", "sp sA s s sp sA s s sp sA s s sp sA s s | RLRLRLRLRLRLRLRL", "sp s sA s sp s sA s sp s sA s sp s sA s | RLRLRLRLRLRLRLRL", "sp s s sA sp s s sA sp s s sA sp s s sA | RLRLRLRLRLRLRLRL", "s!p s s sA s!p s s sA s!p s s sA s!p s s sA | RLRLRLRLRLRLRLRL", "s!p s sA s s!p s sA s s!p s sA s s!p s sA s | RLRLRLRLRLRLRLRL", "s!p s sA s sp s sA s s!p s s sA s!p s s s | RLRLRLRLRLRLRLRL", "s!p s s sA sp s s s s!p s s sA sp s s s | RLRLRLRLRLRLRLRL", "s!p s s sA s!p s sA s s!p s s sA sp sA sA s | RLRLRLRLRLRLRLRL"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"1) Toque semicolcheias na caixa sem parar: 4 notas por tempo, contando 1 e & a. 2) O pé esquerdo marca os tempos no pedal do chimbal. 3) A cada linha, o acento muda de posição. Nas linhas 5 a 9 são dois acentos por grupo. As notas sem acento ficam bem suaves."});
   applyStudy("m2e3",barsFrom(["hk k k k hs - - - hk k k k hs - - -", "hk k hk k hs - h - hk k hk k hs - h -", "hk hk hk hk hs h h h hk hk hk hk hs h h h", "hk k k - hs - - - hk k k - hs - - -", "hk k hk - hs - h - hk k hk - hs - h -", "hk hk hk h hs h h h hk hk hk h hs h h h", "hk k - - hs - - - hk k - - hs - - -", "hk k h - hs - h - hk k h - hs - h -", "hk hk h h hs h h h hk hk h h hs h h h", "h k k k hs - - - h k k k hs - - -", "h k hk k hs - h - h k hk k hs - h -", "h hk hk hk hs h h h h hk hk hk hs h h h", "h - k k hs - - - h - k k hs - - -", "h - hk k hs - h - h - hk k hs - h -", "h h hk hk hs h h h h h hk hk hs h h h", "h - - k hs - - - h - - k hs - - -", "h - h k hs - h - h - h k hs - h -", "h h h hk hs h h h h h h hk hs h h h"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"São 18 compassos. 1) A caixa toca sempre nos tempos 2 e 4. 2) Cada desenho de bumbo aparece 3 vezes: com o chimbal tocando 1 nota por tempo, depois 2 e depois 4. 3) Conte em voz alta e mantenha o pé relaxado, sem travar o tornozelo."});
   applyStudy("m2e4",barsFrom(["hk k - k hs - - - hk k - k hs - - -", "hk k h k hs - h - hk k h k hs - h -", "hk hk h hk hs h h h hk hk h hk hs h h h", "hk - - k hs - - - hk - - k hs - - -", "hk - hk - hs - h - hk - hk - hs - h -", "hk h hk h hs h h h hk h hk h hs h h h", "h - k - hs - - - h - k - hs - - -", "h - hk - hs - h - h - hk - hs - h -", "h h hk h hs h h h h h hk h hs h h h", "h k k - hs - - - h k k - hs - - -", "h k hk - hs - h - h k hk - hs - h -", "h hk hk h hs h h h h hk hk h hs h h h", "h k - k hs - - - h k - k hs - - -", "h k h k hs - h - h k h k hs - h -", "h hk h hk hs h h h h hk h hk hs h h h", "hk - h - hs - h k hk - hk - hs - h -", "hk - h - hs - h k h k hk - hs - h -"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"São 15 compassos e um estudo final de 2 compassos. 1) A caixa continua nos tempos 2 e 4. 2) Cada desenho de bumbo aparece com o chimbal tocando 1, 2 e 4 notas por tempo. 3) Se o pé se perder, volte ao chimbal mais simples e tente de novo devagar."});
@@ -1499,7 +1501,7 @@ function applyStudy(id,bars,opts){
   applyStudy("m2e7",barsFrom(["hkp h hTsp h hTkp h hTsp h"],8,4,"4/4").slice(0,1).concat(barsFrom(["hkp h hp h hspT h h h hkp h hp h hspT h h h"],16,4,"4/4").slice(0,1),barsFrom(["pk hp spTk hp pTk hp spTk hp"],8,4,"4/4"),barsFrom(["hkp h hp - spT h h - hkp h hp - spT h h -", "hkp h hp h hspT h h h hkp h hp h hspT h h h"],16,4,"4/4")),{meterLabel:"4/4",bpm:120,pattern:"São 5 compassos. 1) Siga as curvas na partitura: onde tem curva, não toque de novo. 2) Conte os tempos em voz alta para não se perder no silêncio. 3) Comece devagar e só aumente quando estiver seguro."});
   applyStudy("m2e8",barsFrom(["hk h h h hs h h h hk h h h hs h h h", "hTkp h h h hs h h h hk h h h hs h h h", "hk h h h hs h hs h hk h h h hs h h h", "hTkp h h h hs h hs h hk h h h hs h h h", "hk h h h hs h h h hk h hk h hs h h h", "hTkp h h h hs h h h hk h hk h hs h h h", "hk h h h hs h hk h hk h h h hs h h h", "hTkp h h h hs h hk h hk h h h hs h h h", "hk h h h hs h hk h h h hk h hs h h h", "hTkp h h h hs h h h h h hk h hs h h h", "hk h h h hs h h hk hk h h h hs h h h", "hTkp h h h hs h h h hk h hk h hs h h h", "hk h h h hs h h hk h hk h h hs h h h", "hTkp h h h hs h h h h hk h h hs h h h", "hk h h h hs h h h hk h h hk hs h h h", "hTkp h h h hs h h h hk h hk h hs hk hk h", "hk h h h hs h h hk h hk h hk hs h h h", "hTkp h h h hs h h h h hk h hk hs h h h"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"São 18 compassos. 1) Chimbal em semicolcheias: conte 1 e & a em cada tempo. 2) Caixa nos tempos 2 e 4. 3) O bumbo muda a cada compasso e o pedal do chimbal entra ligado no começo dos compassos pares."});
   applyStudy("m2e9",barsFrom(["hk h h h hs h h h hk h h h hs h h h", "hk h h h hs h hs h hk h h h hs h h h", "hk h h h hs h h h hk h h h hs h h h", "hk h h h hs h hk h hk h h h hs h h h", "hk h h h hs h hk h h h h h hs h h h", "hk h h h hs h h hk hk h h h hs h h h", "hk h h h hs h h hk h hk hk h hs h h h", "hk h h h hs h h hk hk h h h hs hk h h", "hk h h h hs h h hk hk h h h hs hk h h"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"São 9 compassos. 1) Chimbal com 4 notas por tempo, sem parar. 2) Caixa nos tempos 2 e 4. 3) O bumbo muda a cada compasso: ouça o play uma vez antes de tocar junto."});
-  applyStudy("m2e10",barsFrom(["s p s s", "s s s p", "s s p s", "p s s s", "s p p s", "p s p p", "p s s p", "p s p s", "p p s s", "p p p s", "p p s p", "s s p p"],4,4,"2/4").concat(barsFrom(["hk - p p hs - p p hk - p p hs - p p", "hk p p - hs p p - hk p p - hs p p -", "hk p - p hs p - p hk p - p hs p - p", "hk p p p hs p p p hk p p p hs p p p"],16,4,"4/4")),{meterLabel:"4/4",bpm:120,pattern:"São 16 compassos. 1) Primeiro, caixa e pedal do chimbal tocando 1 nota por tempo. 2) Depois entram chimbal, bumbo e caixa, com o pedal tocando 4 notas por tempo. 3) Mantenha o volume igual do começo ao fim."});
+  applyStudy("m2e10",barsFrom(["s p s s", "s s s p", "s s p s", "p s s s", "s p p s", "p s p p", "p s s p", "p s p s", "p p s s", "p p p s", "p p s p", "s s p p"],4,4,"4/4").concat(barsFrom(["hk - p p hs - p p hk - p p hs - p p", "hk p p - hs p p - hk p p - hs p p -", "hk p - p hs p - p hk p - p hs p - p", "hk p p p hs p p p hk p p p hs p p p"],16,4,"4/4")),{meterLabel:"4/4",bpm:120,pattern:"São 16 compassos. 1) Primeiro, caixa e pedal do chimbal tocando 1 nota por tempo. 2) Depois entram chimbal, bumbo e caixa, com o pedal tocando 4 notas por tempo. 3) Mantenha o volume igual do começo ao fim."});
 })();
 
 /* --- Tercinas, sextinas e duplas. */
@@ -1508,7 +1510,7 @@ function applyStudy(id,bars,opts){
   applyStudy("m3e2",barsFrom(["s s p s s p", "s h h s h h", "p s s p s s", "p p s p p s", "s p s s p s", "p s h p s h", "hk p p hs p p", "hk - k hs - k"],6,4,"4/4"),{meterLabel:"4/4",bpm:120,baseBars:barsFrom(["s s p s s p","s h h s h h"],6,4,"4/4"),pattern:"São 8 compassos. 1) São 3 notas espalhadas em 2 tempos: conte os tempos e encaixe as notas entre eles. 2) Siga a ordem das peças na partitura, sem trocar. O exercício é esse passeio das notas pelas peças."});
   applyStudy("m3e3",barsFrom(["s s s s s s s s s s s s s s s s s s s s s s s s", "hk h h hk h h hs h h h h h hk h h hk h h hs h h h h h", "hk h h h h hk hs h h h h h hk h h h h hk hs h h h h h"],24,4,"4/4").concat(barsFrom(["chk - h k hs k h - hk - hk - hs - h -"],16,4,"4/4"),barsFrom(["s s s s s s t t t t t t u u u u u u f f f f f f"],24,4,"4/4"),barsFrom(["chk - h - hs - h k hk - hk - hs - h -"],16,4,"4/4"),barsFrom(["s s s s s s t t t t k k u u u u k k f f f f f f"],24,4,"4/4"),barsFrom(["chk h h hk hs h hk h hk h h hk hs h hk h"],16,4,"4/4"),barsFrom(["s t k f t k s t k f t k s t k f t k s t k f t k"],24,4,"4/4"),barsFrom(["chk h h hk hs h hk h hk hk h hk hs h hk h"],16,4,"4/4"),barsFrom(["s s s s s s t t t t k k u u u u k k f f f f f f"],24,4,"4/4"),barsFrom(["chk h h hk hs h hk h hk h h hk hs h hk h"],16,4,"4/4"),barsFrom(["s t k f t k s t k f t k s t k f t k s t k f t k"],24,4,"4/4"),barsFrom(["chk. - k - hs. k - - h - k - hs. - - -"],16,4,"4/4"),barsFrom(["sA s s s s sA sA s s s s sA sA s s s s sA sA s s s s sA | RLLRRLRLLRRLRLLRRLRLLRRL"],24,4,"4/4")),{meterLabel:"4/4",bpm:100,pattern:"1) Nos compassos 1 a 3, o ritmo anda com 6 notas por tempo no chimbal. 2) Nos compassos 4 a 13, o ritmo se reveza com viradas rápidas descendo pelos tambores. 3) Nos últimos compassos, treine a ordem de mãos D E E, D D E, com acentos."});
   applyStudy("m3e4",barsFrom(["s s s s s s s s t t t t t t t t u u u u u u u u f f f f f f f f | RLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRL", "s s s s s s s s t t t t t t t t u u u u u u u u f f f f f f f f | RRLLRRLLRRLLRRLLRRLLRRLLRRLLRRLL"],32,4,"4/4").concat(barsFrom(["hk h h h hs h h h hk h hk h hs h h h", "hk h h h hs h h h hk h hk h hs h h h", "hk h h h hs h h h hk h hk h hs h h h", "hk h h h hs h h h hk h hk h hs h h h", "hk h h h hs h h h hk h hk h hs h h h", "hk h h h hs h h h hk h hk h hs h h h", "hk h h h hs h h h hk h hk h hs h h h"],16,4,"4/4")),{meterLabel:"4/4",bpm:120,pattern:"1) Primeiro toque alternando as mãos, D E D E, descendo caixa, tom 1, tom 2 e surdo. 2) Depois o mesmo caminho com duplas: D D E E. 3) Nos compassos 3 a 9, o ritmo usa semicolcheias com as mãos alternadas e fusas com duplas. Deixe a baqueta quicar: não aperte a mão."});
-  applyStudy("m3e5",barsFrom(["hk hs hs hk hAs h hk hk hAs k h"],11,4,"4/4").concat(barsFrom(["hk hs hs hk ohAs k hk hs hs hk ohAs k h"],13,4,"4/4"),barsFrom(["hk s s h s s sA s s h s s hk s s h s s sA s s h s s"],24,4,"4/4"),barsFrom(["hk s s h s s h s s sA s s h s s h s s", "hk s s h s s h s s sA s s h s s h s s"],18,4,"4/4"),barsFrom(["hk hk ohAs! h s s hk hk ohAs! h s s"],12,4,"4/4"),barsFrom(["hk hk ohAs! h hk k k hk k k hsA h"],12,4,"4/4"),barsFrom(["hk s s hk k ohAs! h s s hk s s hk k ohAs! h s s"],18,4,"4/4")),{meterLabel:"4/4",bpm:100,pattern:"São 8 compassos. 1) As mãos tocam duplas, D D E E, entre chimbal e caixa. 2) Aparecem grupos de 6, de 9 e de 3 notas por tempo. 3) Repare nos acentos: um sinal de maior é acento normal, dois sinais é acento bem forte. Comece devagar."});
+  applyStudy("m3e5",barsFrom(["hk hs hs hk hAs h hk hk hAs k h"],11,4,"4/4").concat(barsFrom(["hk hs hs hk oAs k hk hs hs hk oAs k h"],13,4,"4/4"),barsFrom(["hk s s h s s sA s s h s s hk s s h s s sA s s h s s"],24,4,"4/4"),barsFrom(["hk s s h s s h s s sA s s h s s h s s", "hk s s h s s h s s sA s s h s s h s s"],18,4,"4/4"),barsFrom(["hk hk oAs! h s s hk hk oAs! h s s"],12,4,"4/4"),barsFrom(["hk hk oAs! h hk k k hk k k hsA h"],12,4,"4/4"),barsFrom(["hk s s hk k oAs! h s s hk s s hk k oAs! h s s"],18,4,"4/4")),{meterLabel:"4/4",bpm:100,pattern:"São 8 compassos. 1) As mãos tocam duplas, D D E E, entre chimbal e caixa. 2) Aparecem grupos de 6, de 9 e de 3 notas por tempo. 3) Repare nos acentos: um sinal de maior é acento normal, dois sinais é acento bem forte. Comece devagar."});
   applyStudy("m3e6",barsFrom(["hk - h - hk - hs - h - h - hk k hk k hk k hs - h - h -"],24,4,"4/4").concat(barsFrom(["hk - - k hk k hs h h hk h hk hs h h"],15,4,"4/4"),barsFrom(["hk - h - hk - hs - h - h - h k k h k k hs k hk - h -"],24,4,"4/4")),{meterLabel:"4/4",bpm:90,pattern:"São só 3 compassos, mas bem cheios. 1) Chimbal, caixa e bumbo tocam juntos. 2) Conte os tempos em voz alta para não se perder na troca de divisão. 3) Se embaralhar, diminua a velocidade e toque só o chimbal primeiro."});
   applyStudy("m3e7",barsFrom(["sA s s s s s | RLRRLL","sA s s s s s | RLRRLL"],6,3,"3/4").concat(barsFrom(["sA s s s s s | RLRRLL","sA s s s s s | RLRRLL"],6,1.5,"4/4"),barsFrom(["sA s s s s s | RLRRLL","sA s s s s s | RLRRLL"],6,0.75,"4/4"),
     barsFrom(["sA@.5 s@.5 s@1 s@1 | RLRL","sA@1 -@1 -@1 | R","sA@.5 s@.5 s@1 s@1 | LRLR","sA@1 -@1 -@1 | L"],4,3,"1a"),
@@ -1519,11 +1521,11 @@ function applyStudy(id,bars,opts){
 
 /* --- Paradiddle groove e frases. */
 (function(){
-  applyStudy("m4e1",barsFrom(["s s s s s s s s | RLRRLRLL"],8,4,"4/4").concat(barsFrom(["hk s hk k ohs! k hs s hk s hk k ohs! k hs s", "hk s k k ohs! k s s hk s k k ohs! k s s"],16,4,"4/4").concat(barsFrom(["s s s s s s s s | RRLRLLRL"],8,2,"2/4").concat(barsFrom(["s s s s s s s s s s s s | RLRLRRLRLRLL", "s s s s s s s s s s s s | RRLRLRLLRLRL"],12,4,"4/4").concat(barsFrom(["s s s s s s s s s s s s s s s s | RLRLRLRRLRLRLRLL", "s s s s s s s s s s s s s s s s | RRLRLRLRLLRLRLRL"],16,4,"4/4"))))),{meterLabel:"4/4",bpm:120,pattern:"1) Primeiro, só na caixa: D E D D, E D E E, devagar. 2) Depois os exercícios 01 e 02 na bateria completa, com acento bem forte no chimbal aberto. 3) No fim, o mesmo desenho em grupos de 6 e de 4 notas por tempo, com a ordem das mãos escrita em cima da partitura."});
+  applyStudy("m4e1",barsFrom(["s s s s s s s s | RLRRLRLL"],8,4,"4/4").concat(barsFrom(["hk s hk k os! k hs s hk s hk k os! k hs s", "hk s k k os! k s s hk s k k os! k s s"],16,4,"4/4").concat(barsFrom(["s s s s s s s s | RRLRLLRL"],8,2,"2/4").concat(barsFrom(["s s s s s s s s s s s s | RLRLRRLRLRLL", "s s s s s s s s s s s s | RRLRLRLLRLRL"],12,4,"4/4").concat(barsFrom(["s s s s s s s s s s s s s s s s | RLRLRLRRLRLRLRLL", "s s s s s s s s s s s s s s s s | RRLRLRLRLLRLRLRL"],16,4,"4/4"))))),{meterLabel:"4/4",bpm:120,pattern:"1) Primeiro, só na caixa: D E D D, E D E E, devagar. 2) Depois os exercícios 01 e 02 na bateria completa, com acento bem forte no chimbal aberto. 3) No fim, o mesmo desenho em grupos de 6 e de 4 notas por tempo, com a ordem das mãos escrita em cima da partitura."});
   applyStudy("m4e2",barsFrom(["hk s h h s h s s hk s h h s h s s | RLRRLRLLRLRRLRLL", "hk s hk hk s h s s hk s hk hk s h s s | RLRRLRLLRLRRLRLL", "hk s hk h s h s s hk s hk h s h s s | RLRRLRLLRLRRLRLL", "hk s h hk s h s s hk s h hk s h s s | RLRRLRLLRLRRLRLL", "hk s h h s hk s sk h s h h s hk s s | RLRRLRLLRLRRLRLL", "hk s h hk s hk s s hk s h hk s hk s s | RLRRLRLLRLRRLRLL", "h s h hk s hk s s h s h hk s hk s s | RLRRLRLLRLRRLRLL"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"São 7 compassos de ritmo, com 4 notas por tempo. 1) Siga a ordem das mãos: D E D D, E D E E. 2) Chimbal, caixa e bumbo mudam a cada compasso. 3) Mãos relaxadas e tempo firme: não corra."});
   applyStudy("m4e3",barsFrom(["hk s h h s h h s hk s h h s h h s | RLRRLLRLRLRRLLRL", "hk s hk hk s h h s hk s hk hk s h h s | RLRRLLRLRLRRLLRL", "hk s hk h s h h s hk s hk h s h h s | RLRRLLRLRLRRLLRL", "hk s h hk s h h s hk s h hk s h h s | RLRRLLRLRLRRLLRL", "hk s h h s hk h sk h s h h s hk h s | RLRRLLRLRLRRLLRL", "hk s h hk s hk h s hk s h hk s hk h s | RLRRLLRLRLRRLLRL", "h s h hk s hk h s h s h hk s hk h s | RLRRLLRLRLRRLLRL"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"São 7 compassos de ritmo, com 4 notas por tempo. 1) Siga a ordem das mãos escrita na partitura. 2) Chimbal, caixa e bumbo mudam a cada compasso. 3) Preste atenção no bumbo: ele precisa cair junto com a mão certa."});
   applyStudy("m4e4",barsFrom(["hk s s h s h h s hk s s h s h h s | RLLRLLRLRLLRLLRL", "hk s sk hk s h h s hk s sk k s h h s | RLLRLLRLRLLRLLRL", "hk s sk h s h h s hk s sk h s h h s | RLLRLLRLRLLRLLRL", "hk s s hk s h h s hk s s hk s h h s | RLLRLLRLRLLRLLRL", "hk s s h s hk h sk h s s h s hk h s | RLLRLLRLRLLRLLRL", "hk s s hk s hk h s hk s s k s hk h s | RLLRLLRLRLLRLLRL", "h s s hk s hk h s h s s hk s hk h s | RLLRLLRLRLLRLLRL", "sA s t t u u f f sA s t t u u f f"],16,4,"4/4").concat(barsFrom(["sA s s s s s sA s s s s s | RLRRLLRLRRLL"],12,4,"4/4")),{meterLabel:"4/4",bpm:120,pattern:"1) São 7 compassos de ritmo, com 4 notas por tempo. 2) Siga a ordem das mãos: D E E D, E D D E. 3) No fim, as viradas em grupos de 3 e de 6 notas descem pelos tambores. Treine a virada sozinha antes de juntar."});
-  applyStudy("m4e7",barsFrom(["hk h hs h k h k hk hs h - h s k k s h s s hk s hk hk s hk s s"],25,4,"4/4").concat(barsFrom(["hk h t hs h h k h k hs h"],11,4,"4/4").concat(barsFrom(["hk s hk hk s hk s s"],8,4,"4/4").concat(barsFrom(["hTkp h h chts h h chkp h h chts h h", "chk h p hs h p chk h p ohs h p"],12,4,"4/4")))),{meterLabel:"4/4",bpm:120,pattern:"1) Toque as frases: ritmo, virada descendo pelos tambores e batidas fortes no prato de ataque. 2) Siga os compassos na ordem da partitura. 3) Comece devagar e só avance quando voltar ao ritmo sem atrasar."});
+  applyStudy("m4e7",barsFrom(["hk h hs h k h k hk hs h - h s k k s h s s hk s hk hk s hk s s"],25,4,"4/4").concat(barsFrom(["hk h t hs h h k h k hs h"],11,4,"4/4").concat(barsFrom(["hk s hk hk s hk s s"],8,4,"4/4").concat(barsFrom(["hTkp h h chts h h chkp h h chts h h", "chk h p hs h p chk h p os h p"],12,4,"4/4")))),{meterLabel:"4/4",bpm:120,pattern:"1) Toque as frases: ritmo, virada descendo pelos tambores e batidas fortes no prato de ataque. 2) Siga os compassos na ordem da partitura. 3) Comece devagar e só avance quando voltar ao ritmo sem atrasar."});
 /* --- Compasso 7/8 e frases. */
 (function(){
   var hands16="RLRLRLRLRLRLRLRL";
@@ -1569,32 +1571,91 @@ function applyStudy(id,bars,opts){
   applyStudy("m8e4",barsFrom(["chk h hs h hk hk hs h", "chk h hs h hk hk hs h", "chk h hs h hk hk hs h", "chk h hs h hk hk hs h", "chk h hs h hk hk hs h", "chk h hs h hk hk hs h", "chk h hs h hk hk hs h", "chk h hs h hk hk hs h", "chk h hs h hk hk hs h", "s - s t - t u - u f f - f - - -", "s t u f s t u f s t u f s t u f", "f - f - s - s - f - f - s - s -", "hk h hs h hk hk s - s s - - - - - -", "hk h hs h s t u f s - - - - - - -", "hk h - - t u f s t u f s s s s -", "s s t t u u f f s s t t u u f f", "f t t t f s s s f t t t f t t t", "hk h hs h hk hk hs h sf sf sf - sf sf sf -"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"1) Toque o ritmo firme por vários compassos. 2) No fim, entre com a virada e volte ao ritmo sem atrasar. 3) Se perder o tempo 1 na volta, treine só a virada com o loop e tente de novo devagar."});
 })();
 
-/* --- Levadas: blues, funk, louvor, samba, sertanejo e rock. */
+/* --- Levadas: blues, funk, louvor, samba, sertanejo e rock.
+   Cada levada no padrão real do estilo: blues com swing/tercinas,
+   funk sincopado com fantasmas, louvor com condução e pedal,
+   samba com bumbo de surdo (forte no 2), sertanejo com caixa
+   no 2 e no 4, rock com condução e caixa forte. */
 (function(){
-  applyStudy("blues1",barsFrom(["h.k h h.s h h.k h h.s h", "h.k h h.s h h.k h h.s h", "h.k h h.s h h.k h h.s h", "h.k h h.s h h.k h h.s h"],8,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"São 4 compassos. 1) Chimbal com 2 notas por tempo, bem curtas e secas, marcando os tempos. 2) Bumbo nos tempos 1 e 3 e caixa nos tempos 2 e 4. 3) Conte 1 e 2 e 3 e 4 e, com o “e” um pouquinho atrasado: esse é o balanço do blues."});
-  applyStudy("blues2",barsFrom(["hk h h hs h h hk h h hs h h", "hk h h hs h h hk h h hs h h", "hk h h hs h h hk h h hs h h", "hk h h hs h h hk h h hs h h"],12,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"São 4 compassos. 1) Chimbal com 3 notas por tempo: conte 1-2-3, 2-2-3. 2) Bumbo nos tempos 1 e 3 e caixa nos tempos 2 e 4. 3) Mantenha o balanço relaxado, sem correr."});
-  applyStudy("blues3",barsFrom(["r.kp r r.sp r r.kp r r.sp r", "r.kp r r.sp r r.kp r r.sp r", "r.kp r r.sp r r.kp r r.sp r", "r.kp r r.sp r r.kp r r.sp r"],8,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"São 4 compassos. 1) Condução com 2 notas por tempo, curtas e secas, com o balanço longa-curta do blues. 2) Pé esquerdo no pedal do chimbal nos tempos. 3) Bumbo e caixa nos lugares de sempre."});
-  applyStudy("blues4",barsFrom(["rkp r r rsp r r rkp r r rsp r r", "rkp r r rsp r r rkp r r rsp r r", "rkp r r rsp r r rkp r r rsp r r", "rkp r r rsp r r rkp r r rsp r r"],12,4,"4/4").concat(barsFrom(["sf sf sf sf sf sf sf sf s t u f s t u f", "s s s s t t t t u u u u f f f f"],16,4,"4/4")),{meterLabel:"4/4",bpm:120,pattern:"1) Primeiro 4 compassos de ritmo: condução com 3 notas por tempo e pedal do chimbal nos tempos. 2) Depois as viradas dos últimos compassos. 3) Treine a virada sozinha e depois junte, voltando ao ritmo sem atrasar."});
-  applyStudy("funk1",barsFrom(["hk p h - hs pT h - hk p h - hs pT h -", "hk p h - hs pT h - hk p h - hs pT h -"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"São 2 compassos iguais. 1) Chimbal com 2 notas por tempo, com o pedal ligado sem tocar de novo. 2) Bumbo nos tempos 1 e 3 e caixa nos tempos 2 e 4. 3) Conte 1 e 2 e 3 e 4 e e mantenha tudo no mesmo volume."});
-  applyStudy("funk2",barsFrom(["hk hp h h hs hpT h h hk hp h h hs hpT h h", "hk hp h h hs hpT h h hk hp h h hs hpT h h"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"São 2 compassos. 1) Chimbal em semicolcheias: conte 1 e & a em cada tempo. 2) O pedal do chimbal fica ligado, como está na partitura. 3) Comece devagar e mantenha as notas todas do mesmo tamanho."});
-  applyStudy("funk3",barsFrom(["hk hp h h hs hpT h h hk hp h h hs hpT h h"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"1) Toque o desenho como está na partitura. 2) Repare no lugar onde o pé não toca: conte esse silêncio em voz alta. 3) Não preencha a pausa: ela é parte do desenho."});
-  applyStudy("funk4",barsFrom(["s1 s1 s2 s2 s3 s3 s4 s4 s5 s5 s6 s6 s7 s7 s8 s8"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"1) Caixa com 4 notas por tempo, sem parar. 2) Comece sussurrando e aumente o volume aos poucos, nota a nota. 3) Não acelere enquanto cresce: só o volume muda."});
-  applyStudy("harpa1",barsFrom(["hkp hs hk hs hkp hs hk hs", "hkp hs hk hs hkp hs hk hs", "hkp hs hk hs hkp hs hk hs", "hkp hs hk hs hkp hs hk hs", "hkp hs hk hs hkp hs hk hs", "hkp hs hk hs hkp hs hk hs", "hkp hs hk hs hkp hs hk hs"],8,4,"2/4").concat(barsFrom(["hk h hs h hs h", "hk h hs h hs h", "hk h hs h hs h", "hk h hs h hs h", "hk h hs h hs h", "hk h hs h hs h"],6,3,"3/4")),{meterLabel:"4/4",bpm:120,pattern:"1) Primeiro a marchinha em 2/4: conte 1 e 2 e. 2) Depois a valsa em 3/4: conte 1 e 2 e 3 e. 3) Toque com calma e volume moderado, pensando em acompanhar quem canta."});
-  applyStudy("harpa2",barsFrom(["hk h hk hp hk h hs hp", "hk h hk hp hk h hs hp", "hk h hk hp hk h hs hp", "hk h hk hp hk h hs hp", "hk h hk hp hk h hs hp", "hk h hk hp hk h hs hp"],8,4,"4/4").concat(barsFrom(["hk h hs h hk h hs h", "hk h hs h hk h hs h", "hk h hs h hk h hs h", "hk h hs h hk h hs h"],8,4,"4/4")),{meterLabel:"4/4",bpm:120,pattern:"1) Primeiro o sertanejo, depois o pop rock, como estão na partitura. 2) Chimbal com 2 notas por tempo. 3) Repare como o bumbo muda de um ritmo para o outro: é isso que muda o estilo."});
-  applyStudy("harpa3",barsFrom(["hk h hs h hs h", "hk h hs h hs h", "hk h hs h hs h", "hk h hs h hs h", "hk h hs h hs h", "hk h hs h hs h"],6,3,"3/4"),{meterLabel:"4/4",bpm:120,pattern:"1) Conte 1, 2, 3 em cada compasso. 2) Bumbo no tempo 1 e caixa nos tempos 2 e 3. 3) Toque leve, sem pressa, deixando a música respirar."});
-  applyStudy("harpa4",barsFrom(["hk h hs hk hk h hs h", "hk h hs hk hk h hs h", "hk h hs hk hk h hs h", "hk h hs hk hk h hs h"],8,4,"4/4").concat(barsFrom(["hk h hs hk h hk hs h", "hk h hs hk h hk hs h", "hk h hs hk h hk hs h", "hk h hs hk h hk hs h"],8,4,"4/4")).concat(barsFrom(["hk - - h s - h - hk - - h s - h -", "hk - - h s - h - hk - - h s - h -", "hk - - h s - h - hk - - h s - h -"],16,4,"4/4")),{meterLabel:"4/4",bpm:120,pattern:"1) Toque cada levada separada, devagar. 2) Depois use o controle de velocidade durante o play: suba e desça devagar, sem perder a firmeza. 3) Repare no que muda de uma levada para outra: bumbo, caixa ou chimbal."});
-  applyStudy("samba1",barsFrom(["hk - hp - hk - hsp -", "hk - hp - hk - hsp -"],8,2,"2/4"),{meterLabel:"4/4",bpm:120,pattern:"São 2 desenhos de samba, para repetir 10 vezes cada um. Conte 1 e 2 e e mantenha o balanço leve."});
-  applyStudy("samba2",barsFrom(["hk - hp - hk - hsp -", "hk - hp - hk - hsp -"],8,2,"2/4"),{meterLabel:"4/4",bpm:120,pattern:"São 2 desenhos de samba, para repetir 10 vezes cada um. O pedal do chimbal toca entre os tempos."});
-  applyStudy("samba3",barsFrom(["hk - hp - hk - hsp -"],8,2,"2/4"),{meterLabel:"4/4",bpm:120,pattern:"Toque o desenho repetindo 10 vezes. Depois refaça o mesmo desenho com a caixa."});
-  applyStudy("samba4",barsFrom(["rk - rp - rk - rsp -", "rk - rp - rk - rsp -", "rk - rp - rk - rsp -"],8,2,"2/4"),{meterLabel:"4/4",bpm:120,pattern:"São 3 desenhos, para repetir 10 vezes cada um, com as notas rápidas no aro da caixa."});
-  applyStudy("sert1",barsFrom(["hk h hk hp hk h hs hp", "hk h hk hp hk h hs hp", "hk h hk hp hk h hs hp", "hk h hk hp hk h hs hp", "hk h hk hp hk h hs hp", "hk h hk hp hk h hs hp"],8,4,"4/4").concat(barsFrom(["hk h h h hk h hs h", "hk h h h hk h hs h"],8,4,"4/4")),{meterLabel:"4/4",bpm:120,pattern:"1) Chimbal com 2 notas por tempo. 2) Siga o desenho de bumbo e caixa como está na partitura. 3) Toque relaxado e constante: no sertanejo, quem manda é a regularidade."});
-  applyStudy("sert2",barsFrom(["hk h hk hp h hk hs hp", "hk h hk hp h hk hs hp", "hk h hk hp h hk hs hp", "hk h hk hp h hk hs hp", "hk h hk hp h hk hs hp", "hk h hk hp h hk hs hp"],8,4,"4/4").concat(barsFrom(["hk h h h h h h h hk h h h hs h h h", "hk h h h h h h h hk h h h hs h h h"],16,4,"4/4")),{meterLabel:"4/4",bpm:120,pattern:"1) Mantenha a levada básica. 2) Acrescente os sussurros na caixa nos lugares da partitura. 3) Sussurro bem baixinho: se ele competir com a caixa forte, abaixe a baqueta."});
-  applyStudy("sert3",barsFrom(["hk h h h h h h h hk h h h hs h h h", "hk h h h h h h h hk h h h hs h h h"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"Chimbal com 4 notas por tempo, caixa nos tempos 2 e 4 e bumbo firme. Mão relaxada."});
-  applyStudy("sert4",barsFrom(["hk h h h h h h h hk h h h hs h h h", "hk h h h h h h h hk h h h hs h h h"],16,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"Chimbal com 4 notas por tempo e uma batida extra do bumbo antes da caixa. Conte em voz alta."});
-  applyStudy("rock1",barsFrom(["hk h hs h hk h hs h", "hk h hs h hk h hs h", "hk h hs h hk h hs h", "hk h hs h hk h hs h"],8,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"Pop rock: condução com 2 notas por tempo, bumbo nos tempos 1 e 3 e caixa forte nos tempos 2 e 4."});
-  applyStudy("rock2",barsFrom(["hk h hs hk hk h hs h", "hk h hs hk hk h hs h", "hk h hs hk hk h hs h", "hk h hs hk hk h hs h"],8,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"Balada: condução com 2 notas por tempo e o bumbo dobrado antes do tempo 3."});
-  applyStudy("rock3",barsFrom(["hk h hs hk h hk hs h", "hk h hs hk h hk hs h", "hk h hs hk h hk hs h", "hk h hs hk h hk hs h"],8,4,"4/4"),{meterLabel:"4/4",bpm:120,pattern:"Ritmo jovem: virada rápida descendo da caixa para os tons, sem perder o tempo."});
-  applyStudy("rock4",barsFrom(["hk - - h s - h - hk - - h s - h -", "hk - - h s - h - hk - - h s - h -", "hk - - h s - h - hk - - h s - h -"],16,4,"4/4").concat(barsFrom(["s s s s t t t t u u u u f f f f"],16,4,"4/4")),{meterLabel:"4/4",bpm:120,pattern:"Blues rock: ritmo firme na condução e, no fim, virada descendo pelos tambores."});
+  function rep(spec,n,steps,beats,label){
+    var a=[];for(var i=0;i<n;i++)a.push(spec);
+    return barsFrom(a,steps,beats,label);
+  }
+  /* Blues */
+  applyStudy("blues1",rep("hk h hs h hk h hs h",4,8,4,"4/4"),
+    {meterLabel:"4/4",bpm:80,swing:true,pattern:"São 4 compassos. 1) Chimbal em colcheias com swing: uma nota longa e uma curta, como um gingado. Conte 1 e 2 e 3 e 4 e, com o “e” um pouquinho atrasado. 2) Bumbo nos tempos 1 e 3 e caixa nos tempos 2 e 4. 3) Esse balanço longa-curta é a alma do blues: não toque reto."});
+  applyStudy("blues2",rep("hk h h hs h h hk h h hs h h",4,12,4,"4/4"),
+    {meterLabel:"4/4",bpm:80,swing:false,pattern:"São 4 compassos. 1) Chimbal em tercinas: 3 notas iguais em cada tempo. Conte 1-2-3, 2-2-3. 2) Bumbo nos tempos 1 e 3 e caixa nos tempos 2 e 4. 3) Mantenha o balanço relaxado, sem correr."});
+  applyStudy("blues3",rep("rk r rsp r rk r rsp r",4,8,4,"4/4"),
+    {meterLabel:"4/4",bpm:90,swing:true,pattern:"São 4 compassos. 1) A mão direita vai para o prato de condução, em colcheias com swing: uma longa, uma curta. 2) O pé esquerdo marca o pedal do chimbal junto com a caixa, nos tempos 2 e 4. 3) Bumbo nos tempos 1 e 3."});
+  applyStudy("blues4",rep("rk r r rsp r r rk r r rsp r r",4,12,4,"4/4")
+    .concat(barsFrom(["sf sf sf sf sf sf sf sf s t u f s t u f",
+                      "s s s s t t t t u u u u f f f f"],16,4,"4/4")),
+    {meterLabel:"4/4",bpm:85,swing:false,
+     baseBars:barsFrom(["rk r r rsp r r rk r r rsp r r"],12,4,"4/4")
+       .concat(barsFrom(["s s s s t t t t u u u u f f f f"],16,4,"4/4")),pattern:"1) Primeiro 4 compassos de ritmo: condução em tercinas (3 notas por tempo) e pedal do chimbal nos tempos 2 e 4. 2) Depois as viradas dos últimos compassos. 3) Treine a virada sozinha e depois junte, voltando ao ritmo sem atrasar."});
+  /* Funk */
+  applyStudy("funk1",rep("hAk h h h hs h hk h h hk h hs h h k",2,16,4,"4/4"),
+    {meterLabel:"4/4",bpm:95,pattern:"São 2 compassos iguais. 1) Chimbal em semicolcheias: conte 1 e & a em cada tempo, com acento no tempo 1. 2) Caixa forte nos tempos 2 e 4. 3) O bumbo é sincopado: no 1, no “e” do 2, no “e” do 3 e na última notinha do compasso. Conte em voz alta para encaixar o pé."});
+  applyStudy("funk2",rep("hAk hg h hg hs hg hk hg h hg hk hg hs hg hk hg",2,16,4,"4/4"),
+    {meterLabel:"4/4",bpm:90,pattern:"São 2 compassos. 1) Chimbal em semicolcheias sem parar: conte 1 e & a. 2) A caixa forte toca nos tempos 2 e 4, cercada de notas fantasmas bem baixinhas entre elas. 3) Bumbo sincopado no 1, no “e” do 2, no “e” do 3 e no “e” do 4. Pulso relaxado: funk com mão dura trava."});
+  applyStudy("funk3",rep("hkp h hs hk hkp h hs hk",2,8,4,"4/4"),
+    {meterLabel:"4/4",bpm:95,pattern:"São 2 compassos. 1) Chimbal em colcheias: conte 1 e 2 e 3 e 4 e. 2) O pedal do chimbal marca só os tempos 1 e 3 e faz pausa antes da caixa: conte esse silêncio do pé, sem preencher. 3) Caixa nos tempos 2 e 4 e bumbo no 1, no “e” do 2, no 3 e no “e” do 4."});
+  applyStudy("funk4",barsFrom(["hAk h h h hs h hk h h hk h hs h h k",
+    "s1 s1 s2 s2 s3 s3 s4 s4 s5 s5 s6 s6 s7 s7 s8 s8"],16,4,"4/4"),
+    {meterLabel:"4/4",bpm:110,
+     baseBars:barsFrom(["hAk h h h hs h hk h h hk h hs h h k",
+       "s1 s1 s2 s2 s3 s3 s4 s4 s5 s5 s6 s6 s7 s7 s8 s8"],16,4,"4/4"),pattern:"1) Primeiro um compasso de groove de funk, com chimbal em semicolcheias e bumbo sincopado. 2) Depois a virada: caixa em semicolcheias começando sussurrando e crescendo nota a nota até ficar forte. 3) Não acelere enquanto cresce: só o volume muda."});
+  /* Harpa Cristã / louvor */
+  applyStudy("harpa1",rep("hkp h hs h",4,4,2,"2/4")
+    .concat(rep("hk h hs h hs h",4,6,3,"3/4")),
+    {meterLabel:"2/4 → 3/4",bpm:75,
+     baseBars:barsFrom(["hkp h hs h"],4,2,"2/4")
+       .concat(barsFrom(["hk h hs h hs h"],6,3,"3/4")),pattern:"1) Primeiro a marchinha em 2/4: conte 1 e 2 e. Bumbo e pedal no tempo 1, caixa no tempo 2, chimbal em colcheias. 2) Depois a valsa em 3/4: conte 1 e 2 e 3 e. Bumbo no 1, caixa no 2 e no 3. 3) Toque com calma e volume moderado, pensando em acompanhar quem canta."});
+  applyStudy("harpa2",rep("rk r rsp rk rk r rsp r",3,8,4,"4/4")
+    .concat(barsFrom(["rk r rsp rk rk r rsp rk"],8,4,"4/4")),
+    {meterLabel:"4/4",bpm:75,pattern:"1) Condução em colcheias, leve e constante. 2) Pedal do chimbal e caixa juntos nos tempos 2 e 4. 3) Bumbo com balanço: no 1, no “e” do 2 e no 3. No último compasso ele entra também no “e” do 4, chamando a volta. Toque pensando em acompanhar quem canta."});
+  applyStudy("harpa3",rep("hk h hs h hs h",6,6,3,"3/4"),
+    {meterLabel:"3/4",bpm:70,pattern:"1) Conte 1, 2, 3 em cada compasso. 2) Bumbo no tempo 1 e caixa nos tempos 2 e 3, chimbal em colcheias. 3) Toque leve, sem pressa, deixando a música respirar."});
+  applyStudy("harpa4",rep("rk r rsp rk rk r rsp r",3,8,4,"4/4")
+    .concat(barsFrom(["rk r rsp rk rk r rsp ok"],8,4,"4/4")),
+    {meterLabel:"4/4",bpm:70,pattern:"1) Balada lenta: condução em colcheias, suave. 2) Pedal do chimbal e caixa nos tempos 2 e 4, bumbo no 1, no “e” do 2 e no 3. 3) No último compasso o chimbal abre no “e” do 4, com o bumbo junto: deixe soar e volte ao começo."});
+  /* Samba: bumbo de surdo, forte no 2 e suave no 1 */
+  applyStudy("samba1",rep("hkm h hA hs hAk! h hAs h",2,8,2,"2/4"),
+    {meterLabel:"2/4",bpm:90,pattern:"São 2 compassos de 2/4, para repetir. 1) Chimbal em semicolcheias com acento nos “e”: conte 1 e 2 e. 2) O bumbo imita o surdo do samba: suave no tempo 1 e forte no tempo 2. 3) A caixa toca seca nas síncopas, entre os tempos. Balanço leve, sem endurecer."});
+  applyStudy("samba2",rep("hkm h hAp hs hAk! h hAsp h",2,8,2,"2/4"),
+    {meterLabel:"2/4",bpm:90,pattern:"São 2 compassos de 2/4, para repetir. 1) Mantenha a levada de samba igual à anterior: bumbo de surdo forte no tempo 2. 2) Agora o pé esquerdo pisa no pedal do chimbal nos “e” de cada tempo. 3) Se o pé embaralhar, volte ao exercício anterior e tente de novo devagar."});
+  applyStudy("samba3",rep("hkm hs hA hs hAk! hs hAs h",2,8,2,"2/4"),
+    {meterLabel:"2/4",bpm:90,pattern:"1) Refaça a levada de samba com a caixa mais cheia, preenchendo os espaços entre as síncopas. 2) Chimbal em semicolcheias com acento nos “e”. 3) Bumbo de surdo: suave no 1, forte no 2. Mantenha o mesmo balanço."});
+  applyStudy("samba4",rep("hkmsg hsg hAsg hs hAk!sg hsg hAs hsg",2,8,2,"2/4"),
+    {meterLabel:"2/4",bpm:90,pattern:"1) A caixa toca semicolcheias bem baixinhas, como um sussurro contínuo. 2) Os acentos nas síncopas vão no aro da caixa, a borda de metal: som seco e estalado. 3) Chimbal marcando e bumbo de surdo forte no tempo 2. Comece devagar para acertar o aro sem bater na pele."});
+  /* Sertanejo */
+  applyStudy("sert1",rep("hk h hs h hk h hs h",3,8,4,"4/4")
+    .concat(barsFrom(["hk h hs hk hk h hs h"],8,4,"4/4")),
+    {meterLabel:"4/4",bpm:85,pattern:"1) Chimbal fechadinho em colcheias: conte 1 e 2 e 3 e 4 e. 2) Bumbo nos tempos 1 e 3 e caixa nos tempos 2 e 4. 3) No último compasso o bumbo entra também no “e” do 2. Toque relaxado e constante: no sertanejo, quem manda é a regularidade."});
+  applyStudy("sert2",rep("hk h h hg hs h h hg hk h h hg hs h h hg",2,16,4,"4/4"),
+    {meterLabel:"4/4",bpm:85,pattern:"1) Mantenha a levada básica, agora com chimbal em semicolcheias: conte 1 e & a. 2) Acrescente os sussurros na caixa um pouquinho antes e depois das batidas fortes dos tempos 2 e 4. 3) Sussurro bem baixinho: se ele competir com a caixa forte, abaixe a baqueta."});
+  applyStudy("sert3",rep("hk h h h hs h hk h hk h h h hs h hk h",2,16,4,"4/4"),
+    {meterLabel:"4/4",bpm:90,pattern:"1) Chimbal em semicolcheias: conte 1 e & a em cada tempo. 2) Caixa nos tempos 2 e 4. 3) Bumbo no 1, no “e” do 2, no 3 e no “e” do 4. Mão relaxada: nota rápida com mão dura trava."});
+  applyStudy("sert4",rep("hk h h hk hs h h h hk h h hk hs h h ok",2,16,4,"4/4"),
+    {meterLabel:"4/4",bpm:100,pattern:"1) Chimbal com 4 notas por tempo. 2) Repare na batida extra do bumbo um pouquinho antes da caixa: conte em voz alta para achar o lugar dela. 3) No fim do compasso o chimbal abre junto com o bumbo: deixe soar e volte ao tempo 1."});
+  /* Rock */
+  applyStudy("rock1",rep("rk r rs r rk r rs r",4,8,4,"4/4"),
+    {meterLabel:"4/4",bpm:100,pattern:"1) Condução em colcheias: conte 1 e 2 e 3 e 4 e. 2) Bumbo nos tempos 1 e 3 e caixa forte nos tempos 2 e 4. 3) Toque com firmeza, mas sem acelerar."});
+  applyStudy("rock2",rep("rk - r - rs - k k rk - r - rs - r -",2,16,4,"4/4"),
+    {meterLabel:"4/4",bpm:105,pattern:"1) Mantenha a condução em colcheias e a caixa forte nos tempos 2 e 4. 2) O bumbo toca dobrado um pouquinho antes do tempo 3, e de novo no 3: conte em voz alta para encaixar as duas batidas. 3) Não atrase a caixa por causa do pé."});
+  applyStudy("rock3",barsFrom(["rk - r - r - rsp - r - r - rk - r - r - rsp - r - r -"],24,4,"4/4")
+    .concat(barsFrom(["s s s s s s t t t t t t u u u u u u f f f f f f | RLRLRLRLRLRLRLRLRLRLRLRL"],24,4,"4/4")),
+    {meterLabel:"4/4",bpm:100,
+     baseBars:barsFrom(["rk - r - r - rsp - r - r - rk - r - r - rsp - r - r -"],24,4,"4/4")
+       .concat(barsFrom(["s s s s s s t t t t t t u u u u u u f f f f f f | RLRLRLRLRLRLRLRLRLRLRLRL"],24,4,"4/4")),
+     pattern:"1) Primeiro o groove: condução em tercinas de colcheia, caixa nos tempos 2 e 4, bumbo no 1 e no 3 e pedal do chimbal junto com a caixa. 2) Depois a virada em sextinas: 6 notas por tempo, descendo caixa, tom 1, tom 2 e surdo, alternando as mãos. 3) Comece bem devagar. Virada rápida só fica bonita quando está no tempo."});
+  applyStudy("rock4",rep("rk r rs r rk r rs r",1,8,4,"4/4")
+    .concat(barsFrom(["s s t t u u f f s s t t u u f f"],16,4,"4/4")),
+    {meterLabel:"4/4",bpm:100,
+     baseBars:barsFrom(["rk r rs r rk r rs r"],8,4,"4/4")
+       .concat(barsFrom(["s s t t u u f f s s t t u u f f"],16,4,"4/4")),
+     pattern:"1) Toque o groove de rock na condução, com bumbo e caixa fortes. 2) No compasso seguinte, entre com a virada descendo pelos tambores. 3) Volte ao ritmo no tempo 1, sem atrasar. Se atrasar, treine só a virada com o loop."});
 })();
 
 /* ===== Partituras dos exercícios =====
@@ -1632,7 +1693,10 @@ function applyStudy(id,bars,opts){
         t.snare[2*unit]="x";t.snare[6*unit]="x";
         kv.forEach(function(k){t.kick[k*unit]="x";});
         var handPiece=kind[1]==="A"?"hat":"ride";
-        t[handPiece]="xxxxxxxxxxxxxxxx".slice(0,steps);
+        var handGrid="................".slice(0,steps).split("");
+        var handStep=kind[0]==="2"?2*unit:unit;
+        for(var hi=0;hi<steps;hi+=handStep)handGrid[hi]="x";
+        t[handPiece]=handGrid.join("");
         if(kind[1]==="B"||kind[1]==="C"){
           t.hatPedal="................".slice(0,steps).split("");
           for(var i=0;i<steps;i+=2*unit)t.hatPedal[i]="x";
@@ -1683,28 +1747,6 @@ function applyStudy(id,bars,opts){
   });
   applyStudy("m7e10",bb,{meterLabel:"4/4",bpm:60,
     pattern:"São 6 exercícios, com 2 compassos cada, em tercinas: 3 notas por tempo. 1) Primeiro toque tudo na caixa, seguindo a ordem D e E escrita embaixo da pauta. 2) Depois troque: todo D vira pé direito no bumbo e todo E continua na mão esquerda, na caixa. 3) Comece a 60 BPM. A meta é chegar perto de 160 BPM, mas só com o som igual entre pé e mão."});
-  /* Samba / sertanejo / rock */
-  applyStudy("samba1",barsFrom(["hk h h hs hk h h hs","hk h h hs hk h h hs"],8,2,"2/4"),
-    {meterLabel:"2/4",bpm:120,pattern:"São 2 desenhos, para repetir 10 vezes cada um. 1) Chimbal com 2 notas por tempo. 2) Bumbo e caixa marcam o desenho do surdo do samba. 3) Conte 1 e 2 e e mantenha o balanço leve, sem endurecer."});
-  applyStudy("samba2",barsFrom(["hk h hp hs hk h hp hs","hk h hp hs hk h hp hs"],8,2,"2/4"),
-    {meterLabel:"2/4",bpm:120,pattern:"São 2 desenhos, para repetir 10 vezes cada um. 1) Mantenha a levada igual à anterior. 2) O pedal do chimbal toca nos “e”: conte 1 e 2 e e pise nos “e”. 3) Se o pé embaralhar, volte ao exercício anterior e tente de novo devagar."});
-  applyStudy("samba3",barsFrom(["hk h h hs hk h h hs"],8,2,"2/4"),
-    {meterLabel:"2/4",bpm:120,pattern:"1) Toque o desenho como está na partitura, repetindo 10 vezes. 2) Depois refaça o mesmo desenho com a caixa. 3) Mantenha o mesmo balanço nas duas versões."});
-  applyStudy("samba4",barsFrom(["rk h h hs rk h h hs","rk h h hs rk h h hs","rk h h hs rk h h hs"],8,2,"2/4"),
-    {meterLabel:"2/4",bpm:120,pattern:"São 3 desenhos, para repetir 10 vezes cada um. 1) Toque as divisões de colcheia no aro da caixa: na partitura, essas notas têm a cabeça em forma de losango. 2) Mantenha bumbo e chimbal como nos desenhos anteriores. 3) Comece devagar para acertar o aro sem bater na pele."});
-  applyStudy("sert3",barsFrom(["hk h h h hs h h h hk h h h hs h h h","hk h h h hs h h h hk h h h hs h h h"],16,4,"4/4"),
-    {meterLabel:"2/4",bpm:120,pattern:"1) Chimbal em semicolcheias: conte 1 e & a em cada tempo. 2) Caixa nos tempos 2 e 4 e bumbo no começo dos tempos. 3) Mão relaxada: nota rápida com mão dura trava."});
-  applyStudy("sert4",barsFrom(["hk h hk h hs h hk h hk h hk h hs h hk h","hk h hk h hs h hk h hk h hk h hs h hk h"],16,4,"4/4"),
-    {meterLabel:"2/4",bpm:120,pattern:"1) Chimbal com 4 notas por tempo. 2) Repare na batida extra do bumbo antes da caixa: conte em voz alta para achar o lugar dela. 3) Comece devagar e só junte tudo quando o pé estiver seguro."});
-  applyStudy("rock1",barsFrom(["rk r rs r rk r rs r","rk r rs r rk r rs r"],8,4,"2/4"),
-    {meterLabel:"2/4",bpm:120,pattern:"1) Condução com 2 notas por tempo: conte 1 e 2 e 3 e 4 e. 2) Bumbo nos tempos 1 e 3 e caixa forte nos tempos 2 e 4. 3) Toque com firmeza, mas sem acelerar."});
-  applyStudy("rock2",barsFrom(["rk r rs rk rk r rs r","rk r rs rk rk r rs r"],8,4,"2/4"),
-    {meterLabel:"2/4",bpm:120,pattern:"1) Mantenha a condução com 2 notas por tempo. 2) O bumbo toca dobrado antes do tempo 3: conte em voz alta para encaixar as duas batidas. 3) Caixa forte nos tempos 2 e 4, sem atrasar."});
-  applyStudy("rock3",barsFrom(["s s s s s s s s s s s s | RLRLRLRLRLRL","t t t t t t u u u u u u | RLRLRLRLRLRL"],12,4,"2/4"),
-    {meterLabel:"2/4",bpm:120,pattern:"1) Primeiro a virada só na caixa, contando 6 notas por tempo. 2) Depois descendo: caixa, tom 1 e tom 2. 3) Comece bem devagar. Virada rápida só fica bonita quando está no tempo."});
-  applyStudy("rock4",barsFrom(["rk r rs r rk r rs r"],8,4,"2/4")
-    .concat(barsFrom(["s s t t u u f f s s t t u u f f"],16,4,"2/4")),
-    {meterLabel:"2/4",bpm:120,pattern:"1) Toque o ritmo na condução, com bumbo e caixa fortes. 2) No fim, entre com a virada descendo pelos tambores. 3) Volte ao ritmo no tempo 1, sem atrasar. Se atrasar, treine só a virada com o loop."});
 })();
 
 
@@ -2481,6 +2523,7 @@ function scheduleStep(step,time){
   });
   current.grace.forEach(function(g){
     if(g.s!==step)return;
+    if(g.p==="kick"||g.p==="hatPedal")return; /* flam é das mãos */
     playPiece(g.p,time+g.off,g.v);
     visualQueue.push({time:time+g.off,pieces:[visualPiece(g.p)],hand:g.h});
   });
@@ -2762,28 +2805,38 @@ function renderScore(){
   function barWidth(bar){
     var timed=bar.durs&&bar.durs.some(function(d){
       return Math.abs(d-bar.beats/bar.steps)>.001;});
-    if(timed)return Math.max(96,bar.beats*74);
-    var sp=bar.steps<=4?34:bar.steps<=6?32:bar.steps<=8?30:bar.steps<=12?28:26;
-    return Math.max(84,bar.steps*sp);
+    if(timed)return Math.max(112,bar.beats*86,Math.min(bar.steps*15,700));
+    var sp=bar.steps<=4?42:bar.steps<=6?37:bar.steps<=8?34:
+      bar.steps<=12?31:bar.steps<=16?29:bar.steps<=24?27:25;
+    return Math.max(98,bar.steps*sp);
   }
-  var maxSteps=Math.max.apply(null,bars.map(function(b){return b.steps;}));
-  var barsPerSystem=measures<=2?measures:
-    maxSteps<=4?6:maxSteps<=8?4:maxSteps<=12?3:2;
-  var systems=Math.ceil(measures/barsPerSystem);
-  var x0=84,width=x0+26;
-  for(var sy=0;sy<systems;sy++){
-    var sysW=0;
-    for(var sb=sy*barsPerSystem;sb<Math.min(measures,(sy+1)*barsPerSystem);sb++)
-      sysW+=barWidth(bars[sb]);
-    width=Math.max(width,x0+sysW+26);
-  }
+  /* Quebra em linhas (sistemas) cabendo na largura da tela, sem
+     encolher a partitura: compasso denso ganha a linha inteira e,
+     no pior caso, a escala mínima legível é 0.62 com rolagem. */
+  var scEl=$("scoreScroll");
+  var budget=scoreForPdf?760:Math.max(300,Math.min(860,
+    (scEl&&scEl.clientWidth?scEl.clientWidth-10:760)));
+  var x0=72,packed=[],curSys=[],curW=0;
+  bars.forEach(function(bar){
+    var bw=barWidth(bar);
+    if(curSys.length&&x0+curW+bw+24>budget){packed.push(curSys);curSys=[];curW=0;}
+    curSys.push(bar);curW+=bw;
+  });
+  if(curSys.length)packed.push(curSys);
+  var systems=packed.length,width=x0+24;
+  packed.forEach(function(sysBars){
+    var sysW=sysBars.reduce(function(a,b){return a+barWidth(b);},0);
+    width=Math.max(width,x0+sysW+24);
+  });
   width=Math.ceil(width);
   var hasCymbal=["crash","ride","hat","hatOpen"].some(function(p){return e.tracks[p];});
   var hasLower=!!(e.tracks.kick||e.tracks.hatPedal);
   var staffTopBase=hasCymbal?64:46,staffBottomBase=staffTopBase+44;
   var rowH=staffBottomBase+(hasLower?40:26)+(e.hands?24:6);
   var height=Math.ceil(systems*rowH+(systems-1)*16+6);
-  var displayW=Math.round(Math.max(width,Math.min(760,width*1.12)));
+  var displayW=Math.round(width<=budget
+    ?Math.min(budget,width*1.18)
+    :width*Math.max(0.62,budget/width));
   scoreLayout={positions:[],spacing:28,rowH:rowH,barGeom:[]};
   var svg='<svg viewBox="0 0 '+width+' '+height+'" style="width:'+displayW+
     'px;max-width:100%;height:auto" role="img" aria-label="Partitura do exercício '+esc(e.title)+
@@ -2792,7 +2845,7 @@ function renderScore(){
 
   for(var sys=0;sys<systems;sys++){
     var rowY=sys*(rowH+16),staffTop=rowY+staffTopBase,staffBottom=rowY+staffBottomBase;
-    var sysBars=bars.slice(sys*barsPerSystem,(sys+1)*barsPerSystem);
+    var sysBars=packed[sys];
     var sysEndX=x0+sysBars.reduce(function(a,b){return a+barWidth(b);},0);
     for(var li=0;li<5;li++){
       var ly=staffTop+li*11;
@@ -2802,7 +2855,7 @@ function renderScore(){
     svg+='<rect class="clef" x="18" y="'+staffTop+'" width="5" height="44"/>'+
       '<rect class="clef" x="27" y="'+staffTop+'" width="5" height="44"/>';
     var lbl=sysBars[0].label||meter.label;
-    var prevLbl=sys>0?(bars[sys*barsPerSystem-1].label||meter.label):null;
+    var prevLbl=sys>0?(packed[sys-1][packed[sys-1].length-1].label||meter.label):null;
     if(sys===0||lbl!==prevLbl){
       var parts=String(lbl).split("/");
       if(parts.length===2){
@@ -2853,38 +2906,39 @@ function renderScore(){
     }
 
     /* voz do compasso: escrita ou inferida da escrita do método */
+    /* Duas vozes sempre que mãos e pés tocam no mesmo compasso:
+       mãos com haste para cima, pés (bumbo/pedal) com haste para
+       baixo. Voz única misturando tudo enchia a pauta de pausas. */
     var voice=bar.voice||e.voice||"";
-    if(!voice){
-      var hasPedal=!!e.tracks.hatPedal&&
-        /[xXAogm1-9-]/.test((e.tracks.hatPedal||"").slice(start,end));
-      var hasCym=["crash","ride","hat","hatOpen"].some(function(p){
-        return e.tracks[p]&&/[xXAogm1-9-]/.test(e.tracks[p].slice(start,end));});
-      var hasKick=e.tracks.kick&&
-        /[xXAogm1-9-]/.test(e.tracks.kick.slice(start,end));
-      if(hasPedal)voice="two";
-      else if(hasCym&&(hasKick||e.tracks.snare))voice="down";
-      else voice="up";
-    }
+    var barHas=function(p){return e.tracks[p]&&
+      /[xXAogm1-9-]/.test(e.tracks[p].slice(start,end));};
+    var hasUpper=PIECE_ORDER.some(function(p){
+      return SCORE_UPPER[p]&&barHas(p);});
+    var hasLowerBar=barHas("kick")||barHas("hatPedal");
+    if(hasUpper&&hasLowerBar)voice="two";
+    else if(!hasUpper&&hasLowerBar)voice="down";
+    else if(voice==="two")voice="up";
+    else if(!voice)voice="up";
     var voiceDefs=voice==="two"
       ?[{upper:true,pieces:PIECE_ORDER.filter(function(p){return SCORE_UPPER[p]&&e.tracks[p];})},
         {upper:false,pieces:PIECE_ORDER.filter(function(p){return !SCORE_UPPER[p]&&e.tracks[p];})}]
       :[{upper:voice!=="down",pieces:PIECE_ORDER.filter(function(p){return e.tracks[p];})}];
 
-    voiceDefs.forEach(function(vd){
+    var voiceAttacks=voiceDefs.map(function(vd){
+      var a=[];
+      for(var st=start;st<end;st++)
+        if(vd.pieces.some(function(p){
+          return velOf(e.tracks[p][st])>0||e.tracks[p][st]==="-";}))a.push(st);
+      return a;
+    });
+    var anyAttack=voiceAttacks.some(function(a){return a.length;});
+    if(!anyAttack)
+      svg+=scoreRestSvg(bx+barW/2,staffTop+22,bar.beats>=4?4:bar.beats);
+    voiceDefs.forEach(function(vd,vdIdx){
       var upper=vd.upper,pieces=vd.pieces;
       if(!pieces.length)return;
-      var attacks=[];
-      for(var st=start;st<end;st++){
-        var hit=pieces.some(function(p){
-          return velOf(e.tracks[p][st])>0||e.tracks[p][st]==="-";});
-        if(hit)attacks.push(st);
-      }
-      if(!attacks.length){
-        /* compasso sem notas: pausa de compasso inteiro */
-        if(voice!=="two"||upper)
-          svg+=scoreRestSvg(bx+barW/2,staffTop+22,bar.beats>=4?4:bar.beats);
-        return;
-      }
+      var attacks=voiceAttacks[vdIdx];
+      if(!attacks.length)return; /* voz vazia: sem pausa de compasso */
       var spb=bar.steps/bar.beats;
       var events=[],cursor=start;
       attacks.forEach(function(step,idx){
@@ -2892,11 +2946,22 @@ function renderScore(){
           durBeats:times[step-start]-times[cursor-start]});
         var next=idx+1<attacks.length?attacks[idx+1]:end;
         var gapBeats=(next<end?times[next-start]:bar.beats)-times[step-start];
-        var explicit=bar.durs&&Math.abs(durs[step-start]-bar.beats/bar.steps)>.001;
-        var written=explicit?durs[step-start]:Math.min(gapBeats,1);
-        /* nota ligada sustenta até o próximo ataque */
+        var timed=bar.durs&&bar.durs.some(function(d){
+          return Math.abs(d-bar.beats/bar.steps)>.001;});
+        var explicit=timed?durs[step-start]:0;
+        /* A nota vale até o próximo ataque da mesma voz (no máximo
+           2 tempos, cabeça vazada): pausa só aparece onde há
+           silêncio de verdade, não depois de cada nota. */
+        var written;
+        if(explicit>0)written=Math.min(explicit,gapBeats);
+        else written=Math.min(gapBeats,2);
         var tied=pieces.some(function(p){return e.tracks[p][step]==="-";});
         if(tied)written=Math.max(written,Math.min(gapBeats,2));
+        /* prato que sustenta pode valer 2 tempos sem pausa atrás */
+        var sustains=pieces.some(function(p){
+          return (p==="crash"||p==="ride"||p==="hatOpen")&&
+            velOf(e.tracks[p][step])>0;});
+        if(sustains&&!explicit)written=Math.max(written,Math.min(gapBeats,2));
         var pcs=[];
         pieces.forEach(function(p){
           var v=velOf(e.tracks[p][step]);
@@ -2937,6 +3002,7 @@ function renderScore(){
       notes.forEach(function(ev){
         var prev=chain[chain.length-1];
         if(ev.flag>0&&(!prev||(groupKey(ev)===groupKey(prev)&&
+            prev.durBeats>=prev.gapBeats-.001&&
             Math.abs(ev.time-(prev.time+prev.gapBeats))<.01))){
           chain.push(ev);
         }else{
@@ -2975,19 +3041,27 @@ function renderScore(){
             '" font-size="12" font-weight="800" text-anchor="middle">'+tup+'</text>';
       });
       /* pausas escritas / silêncio entre ataques */
+      /* Voz dos pés (bumbo/pedal) não leva pausa escrita: a nota
+         aparece no lugar dela embaixo da pauta e o espaço vazio já
+         mostra o silêncio. Pausa só na voz das mãos, onde ela faz
+         parte da leitura. */
+      var restY=staffTop+22;
       events.forEach(function(ev){
         if(ev.type!=="rest")return;
+        if(voice==="two"&&!upper)return;
         var remaining=ev.durBeats,t0=ev.time!==undefined?ev.time:times[ev.step-start];
         var guard=0;
         while(remaining>.001&&guard++<12){
-          var boundary=Math.floor(t0+1e-6)+1;
-          var chunk=Math.min(remaining,Math.max(.001,boundary-t0));
-          /* funde em valores musicais simples quando cabe no tempo */
-          [2,1.5,1,.75,.5,.375,.25,.125].forEach(function(v){
-            if(chunk>=v&&remaining>=v&&
-               Math.abs((t0%1))<.001)chunk=Math.min(remaining,v);});
-          var cx=bx+18+(barW-30)*((t0+chunk/2)/bar.beats)+(upper?-8:8);
-          svg+=scoreRestSvg(cx,upper?staffTop+22:staffBottom-6,chunk);
+          /* maior valor musical que cabe, sem atravessar o tempo:
+             silêncio de 2 tempos vira UMA pausa, não oito pausinhas */
+          var frac=t0-Math.floor(t0+1e-6);
+          var limit=frac>.001?Math.min(remaining,1-frac):remaining;
+          var chunk=limit;
+          var vals=[2,1.5,4/3,1,.75,2/3,.5,.375,1/3,.25,.1875,.125,.0625];
+          for(var vi=0;vi<vals.length;vi++)
+            if(vals[vi]<=limit+.001){chunk=vals[vi];break;}
+          var cx=bx+18+(barW-30)*((t0+chunk/2)/bar.beats);
+          svg+=scoreRestSvg(cx,restY,chunk);
           t0+=chunk;remaining-=chunk;
         }
       });
@@ -3049,7 +3123,7 @@ function renderScore(){
         (e.marks||[]).forEach(function(mk){
           if(mk.s!==ev.step)return;
           var y=noteY(mk.p);
-          svg+='<text class="accent-mark" x="'+ev.x+'" y="'+(y-16)+
+          svg+='<text class="accent-mark" x="'+ev.x+'" y="'+(y-27)+
             '" font-size="14" font-weight="800" text-anchor="middle">'+
             (mk.t==="O"?"o":"+")+'</text>';
         });
@@ -3063,14 +3137,15 @@ function renderScore(){
     /* notas de graça (flam, drag, ruff) */
     (e.grace||[]).forEach(function(g){
       if(g.s<start||g.s>=end)return;
-      var gx=stepX(g.s)-16,gy=noteY(g.p);
+      if(g.p==="kick"||g.p==="hatPedal")return; /* flam é das mãos */
+      var gx=stepX(g.s)-13,gy=noteY(g.p);
       svg+='<g><line class="stem" x1="'+(gx+4)+'" y1="'+(gy-2)+
         '" x2="'+(gx+4)+'" y2="'+(gy-22)+'"/>'+
         '<line class="stem" x1="'+(gx-2)+'" y1="'+(gy-8)+
         '" x2="'+(gx+10)+'" y2="'+(gy-18)+'"/>'+
         scoreHeadSvg(gx,gy,g.p,'g',true,false)+
-        '<text class="muted-text" x="'+gx+'" y="'+(gy-27)+
-        '" font-size="9" font-weight="800" text-anchor="middle">'+
+        '<text class="muted-text" x="'+gx+'" y="'+(gy-26)+
+        '" font-size="8.5" font-weight="800" text-anchor="middle">'+
         esc(stick(g.h||""))+'</text></g>';
     });
 
@@ -3261,6 +3336,15 @@ bindToggle("tglTrainer",function(){return trainerOn;},function(v){
 });
 bindToggle("tglScore",function(){return scoreOn;},function(v){
   scoreOn=v;$("scoreBox").style.display=v?"":"none";
+});
+/* girar o celular ou mudar a janela requebra as linhas da partitura */
+var scoreResizeT=null,scoreLastW=0;
+window.addEventListener("resize",function(){
+  clearTimeout(scoreResizeT);
+  scoreResizeT=setTimeout(function(){
+    var w=$("scoreScroll").clientWidth;
+    if(Math.abs(w-scoreLastW)>40){scoreLastW=w;if(scoreOn)renderScore();}
+  },180);
 });
 $("tglStudy").addEventListener("click",function(){
   if(!current.full)return;
