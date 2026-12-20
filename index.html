@@ -128,6 +128,10 @@ main{min-width:0;position:sticky;top:14px}
 .piece .glow{opacity:0;transition:opacity .16s ease}
 .piece.hit{transform:scale(1.055)}
 .piece.hit .glow{opacity:.85;transition:opacity .02s ease}
+.piece .hat-top,.piece .hat-bottom{transition:transform .09s ease}
+.piece.open .hat-top{transform:translateY(-10px)}
+.piece.open .hat-bottom{transform:translateY(4px)}
+.piece.open .glow{opacity:.85}
 .piece text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700;fill:#cfe0ee}
 .piece text.dark{fill:#4d6376}
 .stage-hint{color:#93a9bc;font-size:.78rem;text-align:center;padding:2px 8px 8px}
@@ -391,11 +395,11 @@ footer a{color:var(--teal);font-weight:700}
 
             <!-- chimbal -->
             <g class="piece" data-piece="hat">
-              <title>Chimbal — toque para ouvir</title>
+              <title>Chimbal — toque para ouvir fechado e aberto</title>
               <ellipse class="glow" cx="95" cy="150" rx="80" ry="30" fill="url(#glowG)"/>
-              <ellipse cx="95" cy="157" rx="63" ry="14" fill="url(#cym)" stroke="#8a5d10" stroke-width="2"/>
-              <ellipse cx="95" cy="146" rx="63" ry="14" fill="url(#cym)" stroke="#8a5d10" stroke-width="2"/>
-              <ellipse cx="95" cy="142" rx="20" ry="6" fill="#f4c96b" stroke="#8a5d10"/>
+              <ellipse class="hat-bottom" cx="95" cy="157" rx="63" ry="14" fill="url(#cym)" stroke="#8a5d10" stroke-width="2"/>
+              <ellipse class="hat-top" cx="95" cy="146" rx="63" ry="14" fill="url(#cym)" stroke="#8a5d10" stroke-width="2"/>
+              <ellipse class="hat-top" cx="95" cy="142" rx="20" ry="6" fill="#f4c96b" stroke="#8a5d10"/>
               <text x="95" y="196" text-anchor="middle" font-size="15">Chimbal</text>
             </g>
 
@@ -2201,13 +2205,16 @@ function variation(piece){
           tone:1+(rnd(3)-.5)*.12, off:rnd(4)*1.8};
 }
 var decayScale=1; /* <1 no staccato: decaimento curto/abafado */
-function env(g,t,peak,decay,attack){
+function env(g,t,peak,decay,attack,sustain){
   decay*=decayScale;
   peak=Math.max(peak,0.0002);
   g.gain.setValueAtTime(0.0001,t);
   g.gain.exponentialRampToValueAtTime(peak,t+(attack||0.002));
-  /* queda em dois estágios: tombo inicial + cauda natural */
-  g.gain.exponentialRampToValueAtTime(Math.max(peak*0.22,0.0002),t+decay*0.38);
+  /* queda em dois estágios: tombo inicial + cauda natural; prato
+     aberto sustenta mais alto no meio (sustain), como o chiado
+     contínuo dos dois pratos vibrando separados */
+  g.gain.exponentialRampToValueAtTime(
+    Math.max(peak*(sustain||0.22),0.0002),t+decay*(sustain?0.45:0.38));
   g.gain.exponentialRampToValueAtTime(0.0001,t+decay);
 }
 function out(node,verb,pan){
@@ -2231,7 +2238,7 @@ function noiseVoice(t,o){
   f.type=o.type||"bandpass";f.frequency.setValueAtTime(o.freq,t);
   if(o.freqEnd)f.frequency.exponentialRampToValueAtTime(o.freqEnd,t+o.decay*0.8);
   f.Q.value=o.q||0.8;
-  var g=AC.createGain();env(g,t,o.peak,o.decay,o.attack);
+  var g=AC.createGain();env(g,t,o.peak,o.decay,o.attack,o.sustain);
   s.connect(f);f.connect(g);out(g,o.verb||0,o.pan||0);
   s.start(t,o.off||0);s.stop(t+o.decay*decayScale+0.08);
   return g;
@@ -2242,7 +2249,7 @@ function toneVoice(t,o){
   osc.type=o.type||"sine";
   osc.frequency.setValueAtTime(o.freq,t);
   if(o.freqEnd)osc.frequency.exponentialRampToValueAtTime(o.freqEnd,t+(o.drop||o.decay*0.6));
-  var g=AC.createGain();env(g,t,o.peak,o.decay,o.attack);
+  var g=AC.createGain();env(g,t,o.peak,o.decay,o.attack,o.sustain);
   osc.connect(g);out(g,o.verb||0,o.pan||0);
   osc.start(t);osc.stop(t+o.decay+0.08);
   return g;
@@ -2256,18 +2263,24 @@ function cymbalPartials(t,v,vr,base,decay,level,pan,verb){
   });
   return gains;
 }
+/* fechar o chimbal (mão no prato fechado ou pé no pedal) corta o
+   chiado do aberto na hora, como os dois pratos se encostando;
+   devolve quantas aberturas foram cortadas */
 function chokeOpenHats(t){
+  var choked=0;
   openHatVoices=openHatVoices.filter(function(voice){
-    if(voice.until<t)return false;
+    if(voice.until<t||voice.start>t+0.001)return voice.until>=t;
+    choked++;
     voice.gains.forEach(function(g){
       try{
         if(g.gain.cancelAndHoldAtTime)g.gain.cancelAndHoldAtTime(t);
         else{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(0.0001,t);}
-        g.gain.exponentialRampToValueAtTime(0.0001,t+0.035);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+0.04);
       }catch(e){}
     });
     return false;
   });
+  return choked;
 }
 
 function playKick(t,v){
@@ -2305,27 +2318,60 @@ function playSnare(t,v){
 function playHat(t,v,open){
   var piece=open?"hatOpen":"hat",vr=variation(piece),pan=PAN[piece],amp=v*vr.gain;
   openHatVoices=openHatVoices.filter(function(voice){return voice.until>t-1;});
-  if(!open)chokeOpenHats(t); /* fechar corta a abertura anterior */
-  var decay=open?0.85+v*0.55:0.045+v*0.045;
-  var gains=[];
-  /* chiado do prato: ruído agudo com varredura descendente */
-  gains.push(noiseVoice(t,{type:"highpass",freq:(open?6800:7800)*vr.tone,
-    freqEnd:open?4600:0,peak:amp*(open?0.34:0.30),decay:decay,
-    pan:pan,verb:0.28,off:vr.off}));
-  gains.push(noiseVoice(t,{type:"bandpass",freq:10100*vr.tone,q:0.7,
-    peak:amp*0.26,decay:decay*0.85,pan:pan,verb:0.28,off:vr.off+0.3}));
+  if(open){
+    /* bater de novo no aberto não empilha dois chiados: o golpe
+       novo substitui o anterior, como no prato de verdade */
+    chokeOpenHats(t);
+    var decay=1.15+v*0.75,gains=[];
+    /* ataque da baqueta: o "t" que abre o som */
+    gains.push(noiseVoice(t,{pink:true,type:"bandpass",freq:5400*vr.tone,
+      q:1,peak:amp*0.36,decay:0.02,pan:pan,off:vr.off}));
+    /* chiado largo e alto dos pratos separados: corpo em torno de
+       6–8 kHz (não só o agudo fino), sustentado até fechar */
+    gains.push(noiseVoice(t,{type:"highpass",freq:5200*vr.tone,freqEnd:3600,
+      peak:amp*0.54,decay:decay,sustain:0.55,pan:pan,verb:0.32,off:vr.off}));
+    gains.push(noiseVoice(t,{type:"bandpass",freq:7200*vr.tone,q:0.55,
+      peak:amp*0.46,decay:decay*0.92,sustain:0.5,pan:pan,verb:0.32,
+      off:vr.off+0.3}));
+    gains.push(noiseVoice(t,{type:"bandpass",freq:10800*vr.tone,q:0.7,
+      peak:amp*0.30,decay:decay*0.7,sustain:0.42,pan:pan,verb:0.3,
+      off:vr.off+0.6}));
+    /* tremulação dos pratos se tocando ao vibrar (sizzle) */
+    gains.push(noiseVoice(t+0.028,{type:"bandpass",freq:8600*vr.tone,q:0.8,
+      peak:amp*0.20,decay:decay*0.55,sustain:0.4,pan:pan,verb:0.28,
+      off:vr.off+0.9}));
+    gains.push(noiseVoice(t+0.065,{type:"bandpass",freq:6400*vr.tone,q:0.8,
+      peak:amp*0.15,decay:decay*0.45,sustain:0.38,pan:pan,verb:0.28,
+      off:vr.off+1.2}));
+    gains=gains.concat(cymbalPartials(t,amp,vr,5600,decay*0.75,0.06,pan,0.3));
+    openHatVoices.push({gains:gains,start:t,until:t+decay});
+    return;
+  }
+  /* fechado: curto, seco e mais baixo que o aberto; se havia um
+     aberto soando, ouve-se também o "chick" dos pratos fechando */
+  var closedDecay=0.04+v*0.04;
+  if(chokeOpenHats(t))
+    noiseVoice(t,{type:"bandpass",freq:6900*vr.tone,q:0.9,peak:amp*0.30,
+      decay:0.055,pan:pan,verb:0.15,off:vr.off+0.45});
+  noiseVoice(t,{type:"highpass",freq:7800*vr.tone,peak:amp*0.27,
+    decay:closedDecay,pan:pan,verb:0.22,off:vr.off});
+  noiseVoice(t,{type:"bandpass",freq:10100*vr.tone,q:0.7,peak:amp*0.22,
+    decay:closedDecay*0.85,pan:pan,verb:0.22,off:vr.off+0.3});
   /* toque da baqueta no prato fechado */
-  if(!open)noiseVoice(t,{pink:true,type:"bandpass",freq:6400*vr.tone,q:1.1,
+  noiseVoice(t,{pink:true,type:"bandpass",freq:6400*vr.tone,q:1.1,
     peak:amp*0.20,decay:0.016,pan:pan,off:vr.off});
-  gains=gains.concat(cymbalPartials(t,amp,vr,8950,decay*0.8,0.045,pan,0.25));
-  if(open)openHatVoices.push({gains:gains,until:t+decay});
+  cymbalPartials(t,amp,vr,8950,closedDecay*0.8,0.04,pan,0.2);
 }
 function playHatPedal(t,v){
   var vr=variation("hatPedal"),pan=PAN.hatPedal,amp=v*vr.gain;
-  chokeOpenHats(t);
-  noiseVoice(t,{type:"bandpass",freq:6900*vr.tone,q:1,peak:amp*0.36,
-    decay:0.045,pan:pan,verb:0.15,off:vr.off});
-  toneVoice(t,{freq:9840*vr.pitch,peak:amp*0.05,decay:0.035,pan:pan,verb:0.12});
+  /* pé fechando: corta o aberto e faz o "chick" metálico */
+  var choked=chokeOpenHats(t);
+  noiseVoice(t,{type:"bandpass",freq:6900*vr.tone,q:0.9,
+    peak:amp*(choked?0.55:0.44),decay:0.06,pan:pan,verb:0.16,off:vr.off});
+  noiseVoice(t,{type:"highpass",freq:8200*vr.tone,peak:amp*0.20,
+    decay:0.04,pan:pan,verb:0.14,off:vr.off+0.3});
+  toneVoice(t,{freq:9840*vr.pitch,peak:amp*0.06,decay:0.04,pan:pan,verb:0.12});
+  toneVoice(t,{freq:7430*vr.pitch,peak:amp*0.045,decay:0.05,pan:pan,verb:0.12});
   noiseVoice(t,{pink:true,type:"lowpass",freq:520,peak:amp*0.22,
     decay:0.03,pan:pan,off:vr.off});
 }
@@ -2510,6 +2556,20 @@ function beatsPerBar(){
 }
 function beatCount(){return Math.max(1,Math.round(beatsPerBar()));}
 
+/* quanto tempo o chimbal fica aberto na tela: até o próximo golpe
+   que fecha (chimbal fechado ou pedal) ou reabre, no mesmo giro
+   do padrão — o desenho do kit acompanha o som */
+function openHatMs(step){
+  var ms=0;
+  for(var j=1;j<=current.steps;j++){
+    var s=(step+j)%current.steps;
+    ms+=stepDur((step+j-1)%current.steps)*1000;
+    var closes=["hat","hatPedal","hatOpen"].some(function(p){
+      var tr=current.tracks[p];return tr&&velOf(tr[s])>0;});
+    if(closes||ms>1600)break;
+  }
+  return Math.max(240,Math.min(1600,ms));
+}
 function scheduleStep(step,time){
   var pieces=[],hand=current.hands?current.hands[step]:".";
   PIECE_ORDER.forEach(function(p){
@@ -2518,14 +2578,17 @@ function scheduleStep(step,time){
     var stacc=(current.staccato||[]).some(function(st){
       return st.s===step&&st.p===p;});
     playPiece(p,time,v,stacc?{staccato:true}:null);
-    pieces.push(visualPiece(p));
+    pieces.push(p==="hatOpen"
+      ?{p:"hat",ms:openHatMs(step),open:true}
+      :{p:visualPiece(p),ms:175});
     if(p==="kick"||p==="hatPedal")hand=hand==="."?"F":hand;
   });
   current.grace.forEach(function(g){
     if(g.s!==step)return;
     if(g.p==="kick"||g.p==="hatPedal")return; /* flam é das mãos */
     playPiece(g.p,time+g.off,g.v);
-    visualQueue.push({time:time+g.off,pieces:[visualPiece(g.p)],hand:g.h});
+    visualQueue.push({time:time+g.off,
+      pieces:[{p:visualPiece(g.p),ms:175}],hand:g.h});
   });
   var bar=barAt(step),beatPos,barBeats;
   if(bar){
@@ -2562,12 +2625,25 @@ function schedulerTick(){
     if(nextStep>=range.end&&!loopOn&&!loopCommitted){endTime=nextTime;return;}
   }
 }
-function flashPiece(p){
+var openTimers={};
+function flashPiece(piece){
+  var p=typeof piece==="string"?piece:piece.p;
+  var ms=typeof piece==="string"?175:(piece.ms||175);
   var el=document.querySelector('.piece[data-piece="'+p+'"]');
   if(!el)return;
   el.classList.add("hit");
   clearTimeout(hitTimers[p]);
   hitTimers[p]=setTimeout(function(){el.classList.remove("hit");},175);
+  if(piece.open){
+    /* pratos separados e acesos enquanto o aberto soa; fecha no
+       mesmo passo em que o som fecha */
+    el.classList.add("open");
+    clearTimeout(openTimers[p]);
+    openTimers[p]=setTimeout(function(){el.classList.remove("open");},ms);
+  }else if(p==="hat"||p==="hatPedal"){
+    var hatEl=document.querySelector('.piece[data-piece="hat"]');
+    if(hatEl){hatEl.classList.remove("open");clearTimeout(openTimers.hat);}
+  }
 }
 function highlightStep(step){
   updateBarIndicator(step);
@@ -2607,6 +2683,8 @@ function clearHighlights(){
   ["pillR","pillL","pillFoot"].forEach(function(id){$(id).classList.remove("on");});
   Array.prototype.forEach.call(document.querySelectorAll("#beatDots i"),
     function(d){d.classList.remove("on");});
+  Array.prototype.forEach.call(document.querySelectorAll(".piece.open"),
+    function(d){d.classList.remove("open");});
   $("countOverlay").classList.remove("show");
 }
 function visualLoop(){
@@ -3445,6 +3523,7 @@ document.addEventListener("keydown",function(ev){
 });
 
 /* tocar nas peças do kit */
+var hatPreviewOpen=false;
 Array.prototype.forEach.call(document.querySelectorAll(".piece"),function(el){
   el.setAttribute("tabindex","0");
   el.setAttribute("role","button");
@@ -3453,8 +3532,19 @@ Array.prototype.forEach.call(document.querySelectorAll(".piece"),function(el){
   function hit(){
     ensureAudio();
     if(master)master.gain.setTargetAtTime(.92,AC.currentTime,.01);
-    playPiece(el.getAttribute("data-piece"),AC.currentTime+0.01,.95);
-    flashPiece(el.getAttribute("data-piece"));
+    var piece=el.getAttribute("data-piece");
+    if(piece==="hat"){
+      /* tocar no chimbal alterna fechado e aberto, para ouvir a
+         diferença; o desenho abre junto com o som */
+      hatPreviewOpen=!hatPreviewOpen;
+      if(hatPreviewOpen){
+        playPiece("hatOpen",AC.currentTime+0.01,.95);
+        flashPiece({p:"hat",ms:1500,open:true});
+        return;
+      }
+    }
+    playPiece(piece,AC.currentTime+0.01,.95);
+    flashPiece(piece);
   }
   el.addEventListener("click",hit);
   el.addEventListener("keydown",function(ev){

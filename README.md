@@ -20,7 +20,7 @@
 - **162 exercícios** para ouvir e tocar junto, com a partitura de cada um.
 - **Partitura legível**: mãos com haste para cima, pés (bumbo e pedal) com haste para baixo, sem monte de pausas. Flam só das mãos, nunca no bumbo.
 - **Explicação simples em cada exercício**: o que é e como tocar, passo a passo.
-- **Som de bateria** feito no próprio navegador: notas fortes, notas baixinhas, flam e notas ligadas, como está na partitura da tela.
+- **Som de bateria** feito no próprio navegador: notas fortes, notas baixinhas, flam, notas ligadas e chimbal aberto chiando até fechar, como está na partitura da tela.
 - **Bateria desenhada** que acende na hora em que cada peça toca. Toque numa peça para ouvir o som dela.
 - **Controles de estudo**: velocidade, repetir sem parar, repetir só um trecho da partitura, contagem antes de começar, metrônomo e PDF de cada exercício ou do módulo todo.
 - Busca de exercícios, favoritos e marcação do que você já aprendeu.
